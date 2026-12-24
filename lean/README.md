@@ -28,6 +28,8 @@ Lean v4.33.1 with Mathlib `0df444a3`, the version Prove2Me uses. The namespaces 
 | `Solutions/ExpSum/Density.lean` | the set of points that stay large has small density (Proposition 3.2) | none |
 | `Solutions/ExpSum/Pullback.lean` | one iterate at a time (Lemma 3.5), and the bound O(qⁿ) for q ≥ 2 | none |
 | `Solutions/ExpSum/Example.lean` | Theorem B applies to 2eᶻ cos z, and radii R₀ as in the definition of A(f) exist | none |
+| `Solutions/ExpSum/CriticalValues.lean` | not in the paper: if f′(w) has modulus at least mΛ(w) whenever Λ(w) ≥ L and Λ(f(w)) > M, then I(f) is a null set (`escaping_null_of_small_deriv`); the proof needs no Koebe theorem | none |
+| `Solutions/ExpSum/CriticalExample.lean` | not in the paper: λ(eᶻ + e^{(1+2πi)z}) with λ chosen so that its critical values −e^{c+k} lie on the negative real axis; they are unbounded, so f is not in class B, and I(f) is a null set (`example_critical`) | none |
 
 `Audit.lean` prints the axioms of the main theorems: `propext`, `Classical.choice` and `Quot.sound`. `check-statements.sh` checks that `theorem_A`, `corollary_1_1` and `theorem_B` prove exactly the statements in `Theorems/`.
 

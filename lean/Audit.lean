@@ -2,6 +2,7 @@ import Solutions.Zorich.TheoremA
 import Solutions.Zorich.Corollary
 import Solutions.Zorich.Example
 import Solutions.ExpSum.Example
+import Solutions.ExpSum.CriticalExample
 
 /-! Axioms of the main proved statements. Run `lake env lean Audit.lean`. Every line should list only
 `propext`, `Classical.choice` and `Quot.sound`. -/
@@ -14,3 +15,5 @@ import Solutions.ExpSum.Example
 #print axioms ZorichMap.escaping_null_exp
 #print axioms ExpSum.theorem_B
 #print axioms ExpSum.example_exp_cos
+#print axioms ExpSum.escaping_null_of_small_deriv
+#print axioms ExpSum.CritEx.example_critical
