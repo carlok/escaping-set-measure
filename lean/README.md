@@ -1,12 +1,15 @@
 # Lean files
 
-Lean v4.33.1 with Mathlib `0df444a3`, the version Prove2Me uses. The namespace is `ZorichMap`. The space ℝᵈ is `(ι → ℝ) × ℝ` with a finite index type `ι`, so d = |ι| + 1, and the norm is the maximum norm.
+Lean v4.33.1 with Mathlib `0df444a3`, the version Prove2Me uses. The namespaces are `ZorichMap` and `ExpSum`. For Zorich maps the space ℝᵈ is `(ι → ℝ) × ℝ` with a finite index type `ι`, so d = |ι| + 1, and the norm is the maximum norm.
 
 | File | Content | `sorry` |
 |---|---|---|
 | `Definitions/Def_ZorichMap.lean` | `IsZorichMap ρ h F`: F is the Zorich map built from the bi-Lipschitz map h | none |
 | `Theorems/ZorichMap_Main.lean` | the statement of Theorem A, as posted on Prove2Me | its proof |
 | `Solutions/Zorich/TheoremA.lean` | Theorem A with that statement (`theorem_A`), and Question 10.4 of the survey (`question_10_4`) | none |
+| `Theorems/ZorichMap_Attractor.lean`, `Solutions/Zorich/Corollary.lean` | the statement of Corollary 1.1, and its proof (`corollary_1_1`) | only the statement |
+| `Definitions/Def_ExpSum.lean` | `expSum`, `sector`, `maxMod`, `fastEscaping`: the terms used in Theorem B | none |
+| `Theorems/ExpSum_Main.lean`, `Solutions/ExpSum/TheoremB.lean` | the statement of Theorem B, and its proof (`theorem_B`) | only the statement |
 | `Solutions/Zorich/Lattice.lean` | an averaged bound for sums of 1/(1 + y²) over a shifted lattice (Lemma 2.3 of the paper) | none |
 | `Solutions/Zorich/Sieve.lean`, `Sieve2.lean` | the large sieve type inequality (Lemma 2.4) | none |
 | `Solutions/Zorich/Torus.lean`, `Equi.lean`, `Equi2.lean` | equidistribution on average (Proposition 2.6) | none |
@@ -16,8 +19,18 @@ Lean v4.33.1 with Mathlib `0df444a3`, the version Prove2Me uses. The namespace i
 | `Solutions/Zorich/Density.lean` | the direction of A∘h has bounded density | none |
 | `Solutions/Zorich/ZorichMap.lean` | periodicity, continuity and null preimages for Zorich maps | none |
 | `Solutions/Zorich/Final.lean` | the two parts of Theorem A | none |
+| `Solutions/Zorich/Basin.lean` | the attracting fixed point of F − (0, …, 0, a), and Corollary 1.1 | none |
 | `Solutions/Zorich/Example.lean` | for d = 2 the exponential map satisfies `IsZorichMap`; so I(l·eᶻ + b) is a null set for all complex l ≠ 0 and b (known, Eremenko and Lyubich) | none |
+| `Solutions/ExpSum/Divided.lean` | exponential sums on small discs: Taylor coefficients and divided differences ((3.4) and (3.5) of the paper) | none |
+| `Solutions/ExpSum/Area.lean` | separated points and discs; the change of variables with multiplicity | none |
+| `Solutions/ExpSum/Preimage.lean` | sublevel sets, valence, and preimages of small sets with the exponent 1/q (Lemma 3.3) | none |
+| `Solutions/ExpSum/Family.lean` | strips, cones and estimates on large discs (parts of Section 3.1) | none |
+| `Solutions/ExpSum/Density.lean` | the set of points that stay large has small density (Proposition 3.2) | none |
+| `Solutions/ExpSum/Pullback.lean` | one iterate at a time (Lemma 3.5), and the bound O(qⁿ) for q ≥ 2 | none |
+| `Solutions/ExpSum/Example.lean` | Theorem B applies to 2eᶻ cos z, and radii R₀ as in the definition of A(f) exist | none |
 
-`Audit.lean` prints the axioms of the main theorems: `propext`, `Classical.choice` and `Quot.sound`. `check-statements.sh` checks that `theorem_A` proves exactly the statement in `Theorems/`.
+`Audit.lean` prints the axioms of the main theorems: `propext`, `Classical.choice` and `Quot.sound`. `check-statements.sh` checks that `theorem_A`, `corollary_1_1` and `theorem_B` prove exactly the statements in `Theorems/`.
 
-Not formalised: Corollary 1.1, Theorem B, the remarks, and the existence of bi-Lipschitz maps from the cube onto the half-sphere for d ≥ 3, which is standard.
+In Theorem B the hypothesis b_j ≠ 0 of the paper is not needed, since it follows from f → 0 in the sector.
+
+Not formalised: the remarks, and the existence of bi-Lipschitz maps from the cube onto the half-sphere for d ≥ 3, which is standard.

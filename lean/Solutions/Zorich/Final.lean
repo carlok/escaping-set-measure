@@ -180,15 +180,22 @@ lemma exists_data [Nonempty ι] (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι → �
       ne_top_of_le_ne_top ENNReal.one_ne_top (le_self_add.trans h3)
     exact lt_of_lt_of_le (ENNReal.lt_add_right hfin h2.ne') h3
 
-/-- **Theorem (Zorich maps).** Let `F` be a Zorich map of `ℝ^ι × ℝ`, `A` an invertible linear map and `b` a vector.
-There is `R` such that almost every orbit of `z ↦ A (F z) + b` returns infinitely often to the ball of radius `R`. -/
-theorem recurrent_linear [Nonempty ι] (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι → ℝ) × ℝ)) (b : (ι → ℝ) × ℝ) :
-    ∃ R : ℝ, ∀ᵐ z : (ι → ℝ) × ℝ, ∃ᶠ k in atTop, ‖(fun w => A (F w) + b)^[k] z‖ ≤ R := by
+/-- The points whose whole orbit under `A F + b` stays above the height `M` form a null set, if `M` exceeds the height
+of `b` by a constant which does not depend on `b`. -/
+theorem exists_null_high [Nonempty ι] (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι → ℝ) × ℝ)) :
+    ∃ c₀ : ℝ, ∀ (b : (ι → ℝ) × ℝ) (M : ℝ), b.2 + c₀ < M →
+      volume {z : (ι → ℝ) × ℝ | ∀ k : ℕ, M ≤ ((fun w => A (F w) + b)^[k] z).2} = 0 := by
   have hρ := hF.ρ_pos
   have h4 : 0 < 4 * ρ := by positivity
   have hhaar : (volume : Measure ((ι → ℝ) × ℝ)).IsAddHaarMeasure := by
     rw [Measure.volume_eq_prod]; infer_instance
-  obtain ⟨D, hD1, hD2, hD3, hD4⟩ := hF.exists_data A b
+  obtain ⟨D₀, hD1', hD2', -, -⟩ := hF.exists_data A 0
+  refine ⟨max 1 (D₀.K * CP ι), fun b M hM => ?_⟩
+  set D : Data ι := { D₀ with b' := fun i => (4 * ρ)⁻¹ * (b.1 i + ρ), bd := b.2 } with hD
+  have hD1 : ∀ y, D.Hh y = (4 * ρ)⁻¹ • (A (F (aff ρ y, 0))).1 := hD1'
+  have hD2 : ∀ y, D.Hd y = (A (F (aff ρ y, 0))).2 := hD2'
+  have hD3 : D.b' = (fun i => (4 * ρ)⁻¹ * (b.1 i + ρ)) := rfl
+  have hD4 : D.bd = b.2 := rfl
   set f : (ι → ℝ) × ℝ → (ι → ℝ) × ℝ := fun w => A (F w) + b with hf
   set S : (ι → ℝ) × ℝ → (ι → ℝ) × ℝ := fun z => (aff ρ z.1, z.2) with hS
   have hconj : ∀ z, S (D.f z) = f (S z) := by
@@ -201,9 +208,11 @@ theorem recurrent_linear [Nonempty ι] (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι
       field_simp; ring
     · simp only [Prod.snd_add, Prod.smul_snd, smul_eq_mul]
   have hiter : ∀ k z, S (D.f^[k] z) = f^[k] (S z) := fun k z => (Function.Semiconj.iterate_right (f := S) hconj k) z
-  set M : ℝ := max (D.bd + 1) (D.bd + D.K * CP ι) + 1 with hM
-  have hM1 : D.bd + 1 < M := by have := le_max_left (D.bd + 1) (D.bd + D.K * CP ι); linarith
-  have hM2 : D.bd + D.K * CP ι < M := by have := le_max_right (D.bd + 1) (D.bd + D.K * CP ι); linarith
+  have hM1 : D.bd + 1 < M := by have := le_max_left 1 (D₀.K * CP ι); rw [hD4]; linarith
+  have hM2 : D.bd + D.K * CP ι < M := by
+    have h1 := le_max_right 1 (D₀.K * CP ι)
+    have h2 : D.K = D₀.K := rfl
+    rw [hD4, h2]; linarith
   set E : Set ((ι → ℝ) × ℝ) := {z | ∀ k : ℕ, M ≤ (D.f^[k] z).2} with hE
   have hfm : Measurable D.f := by
     unfold Data.f
@@ -251,31 +260,54 @@ theorem recurrent_linear [Nonempty ι] (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι
       rw [Measure.volume_eq_prod]
       exact MeasureTheory.QuasiMeasurePreserving.prodMap h5 (Measure.QuasiMeasurePreserving.id _)
     exact h6.preimage_null hnull
-  have hfnull : ∀ Z : Set ((ι → ℝ) × ℝ), volume Z = 0 → volume (f ⁻¹' Z) = 0 := by
-    intro Z hZ
-    have h1 : f ⁻¹' Z = F ⁻¹' (A ⁻¹' ((fun w => w + b) ⁻¹' Z)) := rfl
-    rw [h1]
-    refine hF.null_preimage ?_
-    rw [Measure.addHaar_preimage_continuousLinearEquiv, measure_preimage_add_right, hZ, mul_zero]
+  exact hE'0
+
+/-- Preimages of null sets under `A F + b` are null sets. -/
+lemma null_preimage_linear (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι → ℝ) × ℝ)) (b : (ι → ℝ) × ℝ) (Z : Set ((ι → ℝ) × ℝ))
+    (hZ : volume Z = 0) : volume ((fun w => A (F w) + b) ⁻¹' Z) = 0 := by
+  have hhaar : (volume : Measure ((ι → ℝ) × ℝ)).IsAddHaarMeasure := by
+    rw [Measure.volume_eq_prod]; infer_instance
+  have h1 : (fun w => A (F w) + b) ⁻¹' Z = F ⁻¹' (A ⁻¹' ((fun w => w + b) ⁻¹' Z)) := rfl
+  rw [h1]
+  refine hF.null_preimage ?_
+  rw [Measure.addHaar_preimage_continuousLinearEquiv, measure_preimage_add_right, hZ, mul_zero]
+
+/-- Almost every orbit of `A F + b` comes below the height `M` infinitely often. -/
+lemma ae_low (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι → ℝ) × ℝ)) (b : (ι → ℝ) × ℝ) {M : ℝ}
+    (h0 : volume {z : (ι → ℝ) × ℝ | ∀ k : ℕ, M ≤ ((fun w => A (F w) + b)^[k] z).2} = 0) :
+    ∀ᵐ z : (ι → ℝ) × ℝ, ∀ k : ℕ, ∃ j, ((fun w => A (F w) + b)^[j + k] z).2 < M := by
+  set f : (ι → ℝ) × ℝ → (ι → ℝ) × ℝ := fun w => A (F w) + b with hf
+  set E' : Set ((ι → ℝ) × ℝ) := {z | ∀ k : ℕ, M ≤ (f^[k] z).2} with hE'
   have hall : ∀ k : ℕ, volume (f^[k] ⁻¹' E') = 0 := by
     intro k
     induction k with
-    | zero => exact hE'0
+    | zero => exact h0
     | succ k ih =>
       have : f^[k + 1] ⁻¹' E' = f ⁻¹' (f^[k] ⁻¹' E') := by ext z; simp only [mem_preimage, Function.iterate_succ_apply]
-      rw [this]; exact hfnull _ ih
-  refine ⟨‖(A : ((ι → ℝ) × ℝ) →L[ℝ] ((ι → ℝ) × ℝ))‖ * rexp M + ‖b‖, ?_⟩
+      rw [this]; exact hF.null_preimage_linear A b _ ih
   have hae : ∀ᵐ z : (ι → ℝ) × ℝ, ∀ k : ℕ, f^[k] z ∉ E' := ae_all_iff.mpr fun k => by
     rw [ae_iff]
     have h1 : {a | ¬ f^[k] a ∉ E'} = f^[k] ⁻¹' E' := by ext a; simp only [mem_ofPred_eq, not_not, mem_preimage]
     rw [h1]; exact hall k
-  filter_upwards [hae] with z hz
-  rw [frequently_atTop]
-  intro k
+  filter_upwards [hae] with z hz k
   have h1 := hz k
   simp only [hE', mem_ofPred_eq, not_forall, not_le] at h1
   obtain ⟨j, hj⟩ := h1
   rw [← Function.iterate_add_apply] at hj
+  exact ⟨j, hj⟩
+
+/-- **Theorem (Zorich maps).** Let `F` be a Zorich map of `ℝ^ι × ℝ`, `A` an invertible linear map and `b` a vector.
+There is `R` such that almost every orbit of `z ↦ A (F z) + b` returns infinitely often to the ball of radius `R`. -/
+theorem recurrent_linear [Nonempty ι] (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι → ℝ) × ℝ)) (b : (ι → ℝ) × ℝ) :
+    ∃ R : ℝ, ∀ᵐ z : (ι → ℝ) × ℝ, ∃ᶠ k in atTop, ‖(fun w => A (F w) + b)^[k] z‖ ≤ R := by
+  obtain ⟨c₀, hc₀⟩ := hF.exists_null_high A
+  set M : ℝ := b.2 + c₀ + 1 with hM
+  set f : (ι → ℝ) × ℝ → (ι → ℝ) × ℝ := fun w => A (F w) + b with hf
+  refine ⟨‖(A : ((ι → ℝ) × ℝ) →L[ℝ] ((ι → ℝ) × ℝ))‖ * rexp M + ‖b‖, ?_⟩
+  filter_upwards [hF.ae_low A b (hc₀ b M (by linarith))] with z hz
+  rw [frequently_atTop]
+  intro k
+  obtain ⟨j, hj⟩ := hz k
   refine ⟨j + k + 1, by omega, ?_⟩
   rw [Function.iterate_succ_apply']
   set w := f^[j + k] z with hw

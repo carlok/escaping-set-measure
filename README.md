@@ -20,7 +20,7 @@ Both questions come from the survey of W. Bergweiler and L. Rempe, *The escaping
 
 ## Lean
 
-Theorems A and C are proved in Lean 4 with Mathlib, with the standard axioms only. The [statement of Theorem A](lean/Theorems/ZorichMap_Main.lean) is the one on Prove2Me. The case A = λ·id, b = 0, which is Question 10.4, is `question_10_4` in [`TheoremA.lean`](lean/Solutions/Zorich/TheoremA.lean). It is also checked that the exponential map satisfies the definition of a Zorich map for d = 2. Corollary 1.1 and Theorem B are not formalised. See [`lean/README.md`](lean/README.md) for the files.
+All results above are proved in Lean 4 with Mathlib, with the standard axioms only. The statements are in separate files: [Theorem A](lean/Theorems/ZorichMap_Main.lean), which is the one on Prove2Me, [Corollary 1.1](lean/Theorems/ZorichMap_Attractor.lean) and [Theorem B](lean/Theorems/ExpSum_Main.lean). The case A = λ·id, b = 0, which is Question 10.4, is `question_10_4` in [`TheoremA.lean`](lean/Solutions/Zorich/TheoremA.lean). It is also checked that the exponential map satisfies the definition of a Zorich map for d = 2, and that Theorem B applies to 2eᶻ cos z. The remarks in the paper are not formalised. See [`lean/README.md`](lean/README.md) for the files.
 
 To build the Lean files:
 
@@ -32,7 +32,7 @@ To build the paper, run `latexmk -pdf escaping-measure.tex` in `paper/`.
 
 ## Status
 
-No human expert has checked the paper. Two Claude instances refereed an earlier version, separately. They found no error in the theorems or their proofs, and their corrections are in the text. They worked in the same environment in which the paper was written, so they were not fully blind. Remark 2.1 was written after that and has not been refereed.
+No human expert has checked the paper. Two Claude instances refereed an earlier version, separately. They found no error in the theorems or their proofs, and their corrections are in the text. They worked in the same environment in which the paper was written, so they were not fully blind. Two parts were written after that and have not been refereed: Remark 2.1, and the last step of the proof of Theorem B (Lemmas 3.3 and 3.5). This step was found during the formalisation. It replaces a longer argument, and it is proved in Lean.
 
 No earlier answers to these questions were found in the sources read. Corrections are welcome as issues.
 

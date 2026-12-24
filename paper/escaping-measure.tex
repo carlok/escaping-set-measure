@@ -123,7 +123,7 @@ In particular $\meas A(f)=0$.
 \end{theorem}
 
 If $f$ is in the Eremenko--Lyubich class then $\meas I(f)=0$ by \cite[Theorem~7]{EL}, but in general the critical values of $f$ are unbounded. An example is $f(z)=2e^z\cos z$. We
-do not know whether $\meas I(f)=0$ for all $f$ in Theorem~\ref{thm:expsum}. The proof shows what an example with
+do not know whether $\meas I(f)=0$ for all $f$ in Theorem~\ref{thm:expsum}. In the proof we first show that the set of points whose orbit stays large has small density near points where one of the exponentials is large. Then we follow this density backwards along an orbit. One iterate changes it to its power with exponent $1/q$, up to a constant factor, and this gives the bound $q^n$. The proof also shows what an example with
 $\meas I(f)>0$ would have to look like; see Remark~\ref{rem:chain}. By a recent theorem of Cui \cite{Cui} the set $I(f)$ has Hausdorff dimension $2$ for these $f$, and Bergweiler and Cui \cite{BC} constructed entire functions of every positive order whose escaping set has measure zero.
 
 \subsection*{Notation}
@@ -399,58 +399,82 @@ We divide $D(0,\rho)$ into three parts, according to the position of $w=\Lambda 
 Altogether $\varrho(z)\le(1-\theta)\sigma(e^{\ell/2})+Ce^{-c\ell}$ with a new $c>0$. Since $\sigma$ is non-increasing, it follows that $\sigma(\ell)\le(1-\theta)\sigma(e^{\ell/2})+Ce^{-c\ell}$ for $\ell\ge\ell_1$, where $\ell_1$ is such that also $e^{\ell/2}\ge2\ell$ for $\ell\ge\ell_1$. Iterating $\sigma(\ell)\le(1-\theta)\sigma(2\ell)+Ce^{-c\ell}$ we obtain $\sigma(\ell)\le C\theta^{-1}e^{-c\ell}$ for $\ell\ge\ell_1$. For $\ell<\ell_1$ use $\sigma\le1$.
 \end{proof}
 
-\subsection{Pulling back small sets by maps of large degree}
+\subsection{Pulling back small sets, one iterate at a time}
+The next lemma bounds the preimage of a small set on a small disc. The point is that the constants do not depend on the radius $r$.
 
-\begin{lemma}\label{lem:proper}
-There are absolute constants $c>0$ and $C$ with the following property. Let $U\subset\C$ be a bounded simply connected domain, $z_0\in U$, and let $\varphi\colon U\to\D$ be a proper holomorphic map of degree $k$ with $\varphi(z_0)=0$. Then there is $r>0$ with $D(z_0,r)\subset U$ such that for every measurable $X\subset\D$ with $\abs X<1$
+\begin{lemma}\label{lem:preimage}
+After decreasing $t_0$, and $\delta_1$ with it, there is $C$ with the following property. Let $g(\zeta)=\sum_jc_je^{b_j\zeta}$ with $(c_j)\ne0$, let $0<r\le t_0$, and put $s=r\max_{\abs\zeta\le r}\abs{g'(\zeta)}$. Then for every measurable $X\subset\C$
 \[
-  \abs{\varphi^{-1}(X)\cap D(z_0,r)}\le C\abs X^{c/k}\,r^2 .
+  \abs{\{\zeta:\abs\zeta\le r,\ g(\zeta)\in X\}}\le Cr^2\Bigl(\frac{\abs X}{s^2}\Bigr)^{1/q}.
 \]
 \end{lemma}
 
 \begin{proof}
-If $\abs X=0$ then $\varphi^{-1}(X)$ is a null set. So let $\abs X>0$. Let $\psi\colon\D\to U$ be conformal with $\psi(0)=z_0$, and let $r=\abs{\psi'(0)}/32$. By Koebe's theorems $D(z_0,r)\subset\psi(D(0,\frac18))$ and $\abs{\psi'}\le C\abs{\psi'(0)}$ on $D(0,\frac18)$. Let $\mathcal B=\varphi\circ\psi$. It is a finite Blaschke product of degree $k$ with $\mathcal B(0)=0$. It suffices to show that
-\[
-  Y=\{\zeta\in D(0,\tfrac18):\mathcal B(\zeta)\in X\}\quad\text{satisfies}\quad\abs Y\le C\abs X^{c/k}.
-\]
-
-First we show that for $0<\delta<1$
-\begin{equation}\label{eq:cartan}
-  \abs{\{\zeta\in D(0,\tfrac18):\abs{\mathcal B'(\zeta)}<\delta\}}\le C\delta^{c/k}.
+First we consider $h=g'$, which is again an exponential sum with the frequencies $b_1,\dots,b_q$ and coefficients which are not all zero. We show that, with $m=\max_{\abs\zeta\le r}\abs{h(\zeta)}$ and a constant $C_1$,
+\begin{equation}\label{eq:sublevel}
+  \abs{\{\zeta:\abs\zeta\le r,\ \abs{h(\zeta)}<\delta^{q-1}m/C_1\}}\le C_1\delta^2r^2\qquad(0<\delta\le1).
 \end{equation}
-For $a\in\D$ the mean of $\log\abs{(\zeta-a)/(1-\bar a\zeta)}$ over the circle $\abs\zeta=\frac18$ is $\max(\log\frac18,\log\abs a)\ge\log\frac18$. Hence the mean of $\log\abs{\mathcal B}$ over this circle is at least $-k\log8$, and $\abs{\mathcal B}\ge8^{-k}$ at some point of the circle. Since $\mathcal B(0)=0$, we have $\abs{\mathcal B'}\ge8\cdot8^{-k}$ at some point of the closed radius to this point, and so there is $\zeta_0\in D(0,\frac18)$ with $\abs{\mathcal B'(\zeta_0)}\ge8^{-k}$. On $D(0,\frac12)\supset D(\zeta_0,\frac38)$ we have $\abs{\mathcal B'}\le\frac43$. By Jensen's formula $\mathcal B'$ has $N\le Ck$ zeros $a_1,\dots,a_N$ in $D'=D(\zeta_0,\frac5{16})$. Write $\mathcal B'=\mathcal B_1\,\kappa$, where $\mathcal B_1$ is the Blaschke product for the disc $D'$ with these zeros. Then $\kappa$ has no zeros in $D'$, $\abs\kappa\le\frac43$, and $\abs{\kappa(\zeta_0)}\ge8^{-k}$. By Harnack's inequality for $\log(4/(3\abs\kappa))$ we have $\abs\kappa\ge e^{-Ck}$ on $D(\zeta_0,\frac14)\supset D(0,\frac18)$. Moreover $\abs{\mathcal B_1(\zeta)}\ge\prod_i\abs{\zeta-a_i}$, because the radius of $D'$ is less than $\frac12$. So $\abs{\mathcal B'(\zeta)}<\delta$ implies $\prod_i\abs{\zeta-a_i}<e^{Ck}\delta$. If $e^{Ck}\delta\ge1$, then $\delta^{c/k}$ is bounded below and \eqref{eq:cartan} is trivial. If $e^{Ck}\delta<1$, then there is nothing to show for $N=0$, and for $N\ge1$ Cartan's lemma \cite[Lecture~11]{Levin} bounds the measure by $C(e^{Ck}\delta)^{2/N}$. This is at most $C\delta^{c/k}$, because $N\le Ck$ and $e^{Ck}\delta<1$.
+Write $h(\zeta)=\sum_{i\ge0}h_i\zeta^i$ and $\mu=\max_{i<q}\abs{h_i}$. The coefficients of $h$ are determined by $h_0,\dots,h_{q-1}$ through a Vandermonde system. So $\mu>0$, and there is a constant $B$ with $\abs{h_i}\le CB^i\mu/i!$ for all $i$. Let $\lambda=8q$ and choose $k<q$ such that $\lambda^k\abs{h_k}r^k$ is maximal among the numbers $\lambda^i\abs{h_i}r^i$ with $i<q$. Then
+\begin{equation}\label{eq:hi}
+  \abs{h_i}r^{i-k}\le\lambda^{k-i}\abs{h_k}\quad(i<q),\qquad \mu\le\lambda^qr^{k-q+1}\abs{h_k}.
+\end{equation}
+For $i\ge q$ the second estimate gives $\abs{h_i}r^{i-k}\le Cr\,B^i\abs{h_k}/i!$. Together with the first one we see that $m\le C\abs{h_k}r^k$.
 
-Every value is taken by $\mathcal B$ at most $k$ times, so $\int_Y\abs{\mathcal B'}^2\le k\abs X$. Together with \eqref{eq:cartan} for $\delta=\abs X^{1/4}$ this gives
+Let $s_0,\dots,s_k$ be distinct points with $\abs{s_i}\le r$. The divided difference of $\zeta^i$ at these points is $0$ for $i<k$, $1$ for $i=k$, and for $i>k$ it is a sum of $\binom ik$ monomials of degree $i-k$ in the $s_j$. By \eqref{eq:hi} the divided difference of $h$ therefore differs from $h_k$ by at most
 \[
-  \abs Y\le C\abs X^{c/(4k)}+k\abs X^{1/2}.
+  \abs{h_k}\sum_{i>k}\binom ik\lambda^{k-i}+Cr\abs{h_k}\sum_{i\ge q}\binom ik\frac{B^i}{i!}\le\Bigl(\bigl(1-\tfrac1\lambda\bigr)^{-k-1}-1\Bigr)\abs{h_k}+Cr\abs{h_k}\le\tfrac12\abs{h_k},
 \]
-If $\log(1/\abs X)\ge k$, then $k\abs X^{1/2}\le C\abs X^{1/4}$. Otherwise $\abs X^{c/k}$ is bounded below and the claim is trivial.
+if $t_0$ is small. Hence
+\begin{equation}\label{eq:divided}
+  \tfrac12\abs{h_k}\le\sum_{i=0}^k\abs{h(s_i)}\prod_{j\ne i}\abs{s_i-s_j}^{-1}.
+\end{equation}
+Let $Y$ be the set in \eqref{eq:sublevel}. If $Y$ is covered by $k$ discs of radius $\delta r$, then $\abs Y\le q\pi\delta^2r^2$. Otherwise $Y$ contains $k+1$ points with mutual distances at least $\delta r$, and \eqref{eq:divided} gives $\frac12\abs{h_k}\le q\,\delta^{q-1}mC_1^{-1}(\delta r)^{-k}\le qC\abs{h_k}/C_1$. This is impossible if $C_1$ is large.
+
+Now let $m=s/r$ be the maximum of $\abs{g'}$. We may assume that $\abs X\le s^2$, since otherwise the claim is trivial. By Lemma~\ref{lem:compact}\ref{ce} every value is taken at most $q$ times by $g$ on the disc. So the points $\zeta$ with $g(\zeta)\in X$ and $\abs{g'(\zeta)}\ge\delta^{q-1}m/C_1$ form a set of measure at most $qC_1^2\delta^{-2(q-1)}m^{-2}\abs X$, and by \eqref{eq:sublevel}
+\[
+  \abs{\{\zeta:\abs\zeta\le r,\ g(\zeta)\in X\}}\le C_1\delta^2r^2+qC_1^2\,\delta^{-2(q-1)}\,\frac{r^2\abs X}{s^2}.
+\]
+Take $\delta=(\abs X/s^2)^{1/(2q)}$ if $\abs X>0$, and let $\delta\to0$ if $\abs X=0$.
 \end{proof}
 
 \begin{remark}
-The example $\varphi(z)=z^k$ shows that the exponent $c/k$ has the right order. For monic polynomials $p$ of degree $k$ Crane \cite{Crane} proved the sharp inequality $\abs{p^{-1}(X)}\le\pi(\abs X/\pi)^{1/k}$ for all measurable sets $X$, and he asked for the sharp analogue for Blaschke products. Kalaj \cite{Kalaj} proved $\abs{\{z\in\D:\abs{\mathcal B(z)}<t\}}\le\pi t^{2/k}$ for Blaschke products $\mathcal B$ of degree $k$. Lemma~\ref{lem:proper} is not sharp, but it holds for all sets $X$ and all proper maps.
+The exponent $1/q$ is best possible: there is $g$ such that $g-g(0)$ has a zero of order $q$ at $0$, and one can take for $X$ small discs about $g(0)$. For monic polynomials $p$ of degree $k$ Crane \cite{Crane} proved the sharp inequality $\abs{p^{-1}(X)}\le\pi(\abs X/\pi)^{1/k}$ for all measurable sets $X$.
 \end{remark}
 
-\subsection{Proof of Theorem~\ref{thm:expsum}}
-We fix $R\ge q$ so large that $L(z)\ge\log(R/q)$ implies $e^{L(z)}>t_0/\delta_1$, with the constants of Lemma~\ref{lem:compact}. Let $z\in E$ be a Lebesgue density point of $E$, and put $z_i=f^i(z)$. Since $\abs{z_{i+1}}\ge R$, we have $L(z_i)\ge\log(R/q)$ for all $i\ge0$. We claim that
-\begin{equation}\label{eq:claim}
-  \limsup_{n\to\infty}q^{-n}L(z_n)<\infty .
-\end{equation}
-
-Fix $n$. Let $U_n=D(z_n,t_0)$, and for $i=n-1,\dots,0$ let $U_i$ be the component of $f^{-1}(U_{i+1})$ that contains $z_i$. We show by induction that $U_i\subset D(z_i,t_0)$, that $U_i$ is simply connected, and that $f\colon U_i\to U_{i+1}$ is proper of degree at most $q$. In the coordinate $\zeta$ given by \eqref{eq:gz} with $z=z_i$, the set $U_i$ corresponds to a connected subset of $\{\abs{g(\zeta)-g(0)}<t_0e^{-L(z_i)}\}$ which contains $0$, because $U_{i+1}\subset D(z_{i+1},t_0)$. Since $t_0e^{-L(z_i)}<\delta_1$, Lemma~\ref{lem:compact}\ref{cf} shows that it is contained in a disc $D(0,t)$ with $t<t_0$. So $U_i$ is relatively compact in $D(z_i,t_0)$ and $f\colon U_i\to U_{i+1}$ is proper. It has degree at most $q$ by \ref{ce}. To see that $U_i$ is simply connected, let $\gamma\subset U_i$ be a Jordan curve with interior $G$. The bounded open set $f(G)$ has its boundary in $f(\gamma)$. So it is contained in the union of $f(\gamma)$ and the bounded components of $\C\setminus f(\gamma)$, and this union is contained in $U_{i+1}$ since $U_{i+1}$ is simply connected. Hence $G\subset U_i$.
-
-Hence $f^n\colon U_0\to D(z_n,t_0)$ is proper of degree $k\le q^n$. Since $f^n(E)\subset E$, Lemma~\ref{lem:proper} applied to $\varphi=(f^n-z_n)/t_0$ and $X=\{(w-z_n)/t_0:w\in E\cap D(z_n,t_0)\}$ gives $r_n\le1$ with
+\begin{lemma}\label{lem:step}
+There are $C\ge1$ and $\ell_0$ such that the following holds for every measurable set $E\subset\C$ with $f(E)\subset E$. If $L(z)\ge\ell_0$ and $0<s\le1$, then there is $r\in(0,1]$ with
 \[
-  \frac{\abs{E\cap D(z,r_n)}}{r_n^2}\le C\Bigl(\frac{\abs{E\cap D(z_n,t_0)}}{t_0^2}\Bigr)^{c/q^n}\le C\exp\bigl(-c\,q^{-n}L(z_n)\bigr)
+  \frac{\abs{E\cap\overline D(z,r)}}{r^2}\le C\Bigl(\frac{\abs{E\cap\overline D(f(z),s)}}{s^2}\Bigr)^{1/q}.
 \]
-if $L(z_n)$ is large, with new constants $c$ and $C$. Here we have used Proposition~\ref{prop:density} and $t_0\le\rho$. If $L(z_n)$ is large then $\abs X<1$, and so we may replace $c/k$ by the smaller exponent $c/q^n$. If \eqref{eq:claim} fails, then the right side tends to $0$ along a sequence of values of $n$. Passing to a subsequence we may assume that $r_n\to r_\infty\in[0,1]$. If $r_\infty=0$, this contradicts the assumption that $z$ is a density point. If $r_\infty>0$, then $\abs{E\cap D(z,r_\infty/2)}=0$, which contradicts this as well. So \eqref{eq:claim} holds.
+\end{lemma}
 
-If $z\in I(f)$, then $f^k(z)\in E$ for some $k$. Preimages of null sets under $f$ are null sets, so for almost every $z\in I(f)$ there is $k$ such that $f^k(z)$ is a density point of $E$ in $E$. For these $z$ we have $\log\abs{f^{n+1}(z)}\le\log q+L(f^n(z))=O(q^n)$.
+\begin{proof}
+The function $r\mapsto r\max_{\abs\zeta\le r}\abs{f'(z+\zeta)}$ is continuous and vanishes at $0$. For $g\in\FF$ the maximum of $\abs{g'}$ on the disc $\abs\zeta\le t_0$ is bounded below by a positive constant. So the value of the function at $t_0$ is at least $1$ if $L(z)$ is large. Hence it takes the value $s$ at some $r\in(0,t_0]$. Then $f$ maps $\overline D(z,r)$ into $\overline D(f(z),s)$. Since $f(E)\subset E$, the points of $E$ in the first disc are mapped into the set $X=E\cap\overline D(f(z),s)$. Now apply Lemma~\ref{lem:preimage} to $g(\zeta)=f(z+\zeta)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:expsum}}
+Let $q=1$. Then $f$ is conjugate to $\lambda e^z$ with $\lambda\ne0$, and $\meas I(f)=0$ by \cite{EL} or by Theorem~\ref{thm:zorich}. So let $q\ge2$. We fix $R\ge q$ so large that $\log(R/q)\ge\ell_0$, with $\ell_0$ from Lemma~\ref{lem:step}. Let $z\in E$, and put $z_i=f^i(z)$. Since $\abs{z_{i+1}}\ge R$, we have $L(z_i)\ge\log(R/q)\ge\ell_0$ for all $i\ge0$. We apply Lemma~\ref{lem:step} at $z_{n-1},z_{n-2},\dots,z_0$, starting with $s=t_0$ at $z_n$ and using at each step the radius obtained in the previous one. Since $q\ge2$, the constants multiply to at most $C^{1+1/q+1/q^2+\cdots}\le C^2$. So for every $n$ there is $r_n\in(0,1]$ with
+\begin{equation}\label{eq:pull}
+  \frac{\abs{E\cap\overline D(z,r_n)}}{r_n^2}\le C^2\Bigl(\frac{\abs{E\cap\overline D(z_n,t_0)}}{t_0^2}\Bigr)^{1/q^n}\le C^2\bigl(C'e^{-cL(z_n)}\bigr)^{1/q^n},
+\end{equation}
+where the last estimate is Proposition~\ref{prop:density}.
+
+Now let $z$ be a Lebesgue density point of $E$. Then
+\[
+  \eta=\inf_{0<r\le1}\frac{\abs{E\cap\overline D(z,r)}}{r^2}>0 .
+\]
+Indeed the quotient is at least $1$ for $r\le r_0$, with some $r_0\in(0,1]$, and hence it is at least $r_0^2$ for $r_0\le r\le1$. So \eqref{eq:pull} gives $cL(z_n)\le\log C'+q^n\log(C^2/\eta)$, and therefore $L(z_n)=O(q^n)$.
+
+If $z\in I(f)$, then $f^k(z)\in E$ for some $k$. Preimages of null sets under $f$ are null sets, so for almost every $z\in I(f)$ there is $k$ such that $f^k(z)$ is a density point of $E$ in $E$. For these $z$ we have $\log\abs{f^{k+n+1}(z)}\le\log q+L(f^{k+n}(z))=O(q^n)$.
 
 Finally, $A(f)\subset I(f)$. There is $c>0$ with $\log M(r,f)\ge cr$ for large $r$, so $\log M^n(R_0,f)$ grows faster than $q^{n+\ell}$ for every $\ell$. Hence $\log\abs{f^n(z)}=O(q^n)$ fails for every $z\in A(f)$, and $\meas A(f)=0$.\qed
 
 \begin{remark}\label{rem:chain}
-Let $z$ be as in the proof and suppose in addition that $z\in I(f)$. Then $L(z_n)\to\infty$, and the proof shows that the degree of $f^n\colon U_0\to D(z_n,t_0)$ tends to $\infty$. If $U_i$ contains no critical point of $f$, then $f\colon U_i\to U_{i+1}$ is injective. So as $n\to\infty$, the number of $i<n$ for which $U_i$ contains a critical point $c_i$ of $f$ tends to infinity. The orbit of $c_i$ then follows the orbit of $z_i$, with distance less than $t_0$, up to time $n$. So an example with $\meas I(f)>0$ must have critical orbits which pass close to a large number of further critical points, further and further out. If no critical point $c$ with $L(c)$ large exists, for instance if all $b_j$ have the same argument, we get $\meas I(f)=0$. This case is known: the critical values of such a function $f$ are bounded, and there are only finitely many asymptotic values because $f$ has order one. So $f$ is in the Eremenko--Lyubich class. For $q=1$ we recover the known fact that $\meas I(\lambda e^z)=0$.
+Let $z\in I(f)$ be a density point of $E$, and suppose that $R$ is so large that $L(z)\ge\log(R/q)$ implies $e^{L(z)}>t_0/\delta_1$, with the constants of Lemma~\ref{lem:compact}. Let $U_n=D(z_n,t_0)$, and for $i=n-1,\dots,0$ let $U_i$ be the component of $f^{-1}(U_{i+1})$ that contains $z_i$. If $U_{i+1}\subset D(z_{i+1},t_0)$, then in the coordinate $\zeta$ given by \eqref{eq:gz} with $z=z_i$ the set $U_i$ corresponds to a connected subset of $\{\zeta:\abs{g(\zeta)-g(0)}<t_0e^{-L(z_i)}\}$. So Lemma~\ref{lem:compact}\ref{cf} shows by induction that $U_i$ is relatively compact in $D(z_i,t_0)$, and $f\colon U_i\to U_{i+1}$ is proper, of degree at most $q$ by \ref{ce}. By the argument principle all $U_i$ are simply connected.
+
+The degree $k_n$ of $f^n\colon U_0\to U_n$ tends to infinity. To see this, suppose that $k_n\le k$ for infinitely many $n$, let $\psi\colon\D\to U_0$ be conformal with $\psi(0)=z$, and let $r_n=\abs{\psi'(0)}/32\le1$. The function $\mathcal B=(f^n\circ\psi-z_n)/t_0$ is a finite Blaschke product of degree at most $k$ with $\mathcal B(0)=0$. These functions form a compact family without constants. As in Lemma~\ref{lem:compact}\ref{cc} it follows that $\abs{\{\zeta\in D(0,\frac18):\mathcal B(\zeta)\in X\}}\to0$ as $\abs X\to0$, uniformly in $\mathcal B$. By Koebe's theorems and Proposition~\ref{prop:density} the density of $E$ in $D(z,r_n)$ then tends to $0$ along these $n$, because $L(z_n)\to\infty$. This contradicts $\eta>0$.
+
+If $U_i$ contains no critical point of $f$, then $f\colon U_i\to U_{i+1}$ is injective. So as $n\to\infty$, the number of $i<n$ for which $U_i$ contains a critical point $c_i$ of $f$ tends to infinity. The orbit of $c_i$ then follows the orbit of $z_i$, with distance less than $t_0$, up to time $n$. So an example with $\meas I(f)>0$ must have critical orbits which pass close to a large number of further critical points, further and further out. If no critical point $c$ with $L(c)$ large exists, for instance if all $b_j$ have the same argument, we get $\meas I(f)=0$. This case is known: the critical values of such a function $f$ are bounded, and there are only finitely many asymptotic values because $f$ has order one. So $f$ is in the Eremenko--Lyubich class.
 \end{remark}
 
 \begin{question}
@@ -458,9 +482,9 @@ Is $\meas I(f)=0$ for every $f$ as in Theorem~\textup{\ref{thm:expsum}}? Is this
 \end{question}
 
 \section*{How this paper was made}
-This paper was written by Claude (Anthropic), an AI system, in a working session directed by the author; the author did not write the mathematics. No human expert has checked it. Two further instances of Claude refereed an earlier version, separately and without being told how it was made. They found no error in the theorems or their proofs, and their corrections are included. Remark~\ref{rem:wider} was written after these reports.
+This paper was written by Claude (Anthropic), an AI system, in a working session directed by the author; the author did not write the mathematics. No human expert has checked it. Two further instances of Claude refereed an earlier version, separately and without being told how it was made. They found no error in the theorems or their proofs, and their corrections are included. Two parts were written after these reports: Remark~\ref{rem:wider}, and the last step of the proof of Theorem~\ref{thm:expsum} (Lemmas~\ref{lem:preimage} and~\ref{lem:step}). This step was found when the proof was formalised, and it replaces a longer argument.
 
-Theorems~\ref{thm:zorich} and~\ref{thm:general} have also been proved in Lean~4 with Mathlib, by the argument of Section~\ref{sec:zorich}. There the definition of a Zorich map is written out with $h$ bi-Lipschitz from $[-\rho,\rho]^n$ onto the closed upper hemisphere and with the reflections as above. It is checked that the exponential map is an example for $d=2$, so that the known fact $\meas I(\lambda e^z+b)=0$ is included. Corollary~\ref{cor:basin} and Theorem~\ref{thm:expsum} have not been formalised. The Lean files are in \cite{Repo}. Theorem~\ref{thm:zorich} is also posted on Prove2Me \cite{P2M}, where the proof was checked again.
+Theorems~\ref{thm:zorich}, \ref{thm:expsum} and~\ref{thm:general} and Corollary~\ref{cor:basin} have also been proved in Lean~4 with Mathlib, by essentially the arguments given here. There the definition of a Zorich map is written out with $h$ bi-Lipschitz from $[-\rho,\rho]^n$ onto the closed upper hemisphere and with the reflections as above. It is checked that the exponential map is an example for $d=2$, so that the known fact $\meas I(\lambda e^z+b)=0$ is included, and that Theorem~\ref{thm:expsum} applies to $f(z)=2e^z\cos z$. In the proof of Proposition~\ref{prop:density} the Lean version averages over small discs in the $\zeta$-plane instead of using Lemma~\ref{lem:compact}\ref{cd}. The remarks have not been formalised. The Lean files are in \cite{Repo}. Theorem~\ref{thm:zorich} is also posted on Prove2Me \cite{P2M}, where the proof was checked again.
 
 \begin{thebibliography}{99}
 \bibitem{Bergweiler} W. Bergweiler, \emph{Karpi\'nska's paradox in dimension 3}, Duke Math. J. 154 (2010), no. 3, 599--630.
@@ -471,8 +495,6 @@ Theorems~\ref{thm:zorich} and~\ref{thm:general} have also been proved in Lean~4 
 \bibitem{Crane} E. Crane, \emph{The areas of polynomial images and pre-images}, Bull. London Math. Soc. 36 (2004), no. 6, 786--792.
 \bibitem{Cui} W. Cui, \emph{Hausdorff dimension of escaping sets of entire functions bounded on a curve tending to infinity}, arXiv:2612.39482.
 \bibitem{EL} A. E. Eremenko and M. Yu. Lyubich, \emph{Dynamical properties of some classes of entire functions}, Ann. Inst. Fourier (Grenoble) 42 (1992), no. 4, 989--1020.
-\bibitem{Kalaj} D. Kalaj, \emph{A sharp estimate of area for sublevel-set of Blaschke products}, arXiv:2407.19539.
-\bibitem{Levin} B. Ya. Levin, \emph{Lectures on entire functions}, Translations of Mathematical Monographs, vol. 150, American Mathematical Society, Providence, RI, 1996.
 \bibitem{McMullen} C. McMullen, \emph{Area and Hausdorff dimension of Julia sets of entire functions}, Trans. Amer. Math. Soc. 300 (1987), no. 1, 329--342.
 \bibitem{P2M} C. Perassi, \emph{The escaping set of a Zorich map has measure zero}, statement and proof in Lean~4 on Prove2Me, 2026, \url{https://prove2.me/theorems/c9a704f9-7378-5da4-99fb-751ae5938827}.
 \bibitem{Repo} C. Perassi, \emph{The measure of escaping sets}, source of this paper and Lean files, 2026, \url{https://github.com/carlok/escaping-set-measure}.

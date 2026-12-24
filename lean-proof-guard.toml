@@ -6,13 +6,13 @@ lake_package_directory = "lean"
 
 [env_audit]
 # Every declaration of the definitions and of the proofs is audited. Theorems/ is left out on purpose:
-# it holds the statement, with `sorry` as its proof.
-roots = ["Solutions.Zorich.TheoremA", "Solutions.Zorich.Example"]
+# it holds the statements, with `sorry` as its proof.
+roots = ["Solutions.Zorich.TheoremA", "Solutions.Zorich.Corollary", "Solutions.Zorich.Example", "Solutions.ExpSum.Example"]
 module_prefixes = ["Definitions", "Solutions"]
 headline_audit_file = "Audit.lean"
 
 # Both need Lean v4.35 or later. This project stays on v4.33.1, the version Prove2Me uses.
-# check-statements.sh compares the proved statement with the one in Theorems/ instead.
+# check-statements.sh compares the proved statements with those in Theorems/ instead.
 [comparator]
 enabled = false
 
