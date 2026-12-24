@@ -19,3 +19,5 @@ check Solutions/Zorich/Corollary.lean Theorems/ZorichMap_Attractor.lean \
   ZorichMap.corollary_1_1 ZorichMap.ae_attracted
 check Solutions/ExpSum/TheoremB.lean Theorems/ExpSum_Main.lean \
   ExpSum.theorem_B ExpSum.log_growth
+check Solutions/ExpSum/TheoremD.lean Theorems/ExpSum_Critical.lean \
+  ExpSum.theorem_D_prime ExpSum.escaping_null_of_deriv
