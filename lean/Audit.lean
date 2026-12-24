@@ -9,6 +9,7 @@ import Solutions.ExpSum.CriticalSector
 import Solutions.ExpSum.SectorExamples
 import Solutions.ExpSum.TheoremD
 import Solutions.SlowGrowth.TheoremS
+import Solutions.SlowGrowth.TheoremF
 import Solutions.SlowGrowth.Example
 
 /-! Axioms of the main proved statements. Run `lake env lean Audit.lean`. Every line should list only
@@ -34,3 +35,4 @@ import Solutions.SlowGrowth.Example
 #print axioms ExpSum.TwoTerms.critical_sector_example
 #print axioms SlowGrowth.theorem_S
 #print axioms SlowGrowth.theta_escaping_pos
+#print axioms SlowGrowth.theorem_F

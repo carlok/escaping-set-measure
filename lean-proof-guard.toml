@@ -9,7 +9,7 @@ lake_package_directory = "lean"
 # it holds the statements, with `sorry` as its proof.
 roots = ["Solutions.Zorich.TheoremA", "Solutions.Zorich.Corollary", "Solutions.Zorich.Example", "Solutions.ExpSum.Example",
   "Solutions.ExpSum.TheoremD", "Solutions.ExpSum.CriticalFamily", "Solutions.ExpSum.TwoTerms", "Solutions.ExpSum.CriticalSector", "Solutions.ExpSum.SectorExamples",
-  "Solutions.SlowGrowth.TheoremS", "Solutions.SlowGrowth.Example"]
+  "Solutions.SlowGrowth.TheoremS", "Solutions.SlowGrowth.TheoremF", "Solutions.SlowGrowth.Example"]
 module_prefixes = ["Definitions", "Solutions"]
 headline_audit_file = "Audit.lean"
 

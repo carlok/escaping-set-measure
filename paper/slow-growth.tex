@@ -40,7 +40,7 @@ Here $Q(f)$ is the quite fast escaping set of Rippon and Stallard, as in~\cite[(
 
 The proof follows Bergweiler's criterion~\cite[Theorem~1.3]{B18}, with two changes. First, the criterion asks for the bad set to have finite logarithmic area. Here we only show that the bad set has logarithmic area $O(\log S)$ up to radius $e^S$, and we localise the pullback argument to annuli (Lemma~\ref{lem:iter}). Second, we bound the bad set for arbitrary zeros (Sections~\ref{sec:deriv} and~\ref{sec:pits}). We do not show that the bad set has finite logarithmic area, so we do not apply his criterion directly.
 
-For the escaping set $I(f)$, the theorem has been proved in Lean~4 with Mathlib: the bound $O(\log S)$ for the points that do not escape, $\logarea I(f)=\infty$ and $\meas I(f)>0$. That proof is a simplified version of the one below. The statements about $Q(f)$, $A(f)$, $J(f)$ and the dimension are proved only here, not in Lean. The files and an outline are at \url{https://github.com/carlok/escaping-set-measure}.
+Theorems~\ref{thm:main} and~\ref{thm:fast} have been proved in Lean~4 with Mathlib, except for the statements about $J(f)$, which are proved only here. This includes both bounds, $\meas A(f)>0$ and $\dim_HA(f)=2$. The Lean proof is a simplified version of the one below: it bounds the pits by first moments, and it replaces the counts of shells by telescoping sums. The files and an outline are at \url{https://github.com/carlok/escaping-set-measure}.
 
 \section{Notation and basic facts}
 
@@ -226,7 +226,7 @@ Now run Lemma~\ref{lem:iter} with $P_A$ in place of $P$ and $W_A=\Delta_R\setmin
 
 (5) \emph{Related results.} Sixsmith~\cite{Six} proved $\dim_HA(f)=2$ for functions of genus zero whose zeros have arguments in an interval of length less than~$\pi$. Rippon and Stallard~\cite{RS} showed that $Q(f)=A(f)$ exactly when $f$ is weakly regular; for such $f$ Theorem~\ref{thm:fast} without the rate follows from Theorem~\ref{thm:main}. Cui~\cite{Cui} announces a further paper on escaping and fast escaping sets.
 
-(6) \emph{Status.} This note was written by Claude, an AI system. Two further instances of Claude refereed it separately, on 24 December 2026, and found no error beyond the order of some constants, corrected here. The Lean proof was made after that. No human expert has checked the note. Nothing in the sources read (\cite{BR}, \cite{B18}, \cite{BC}, and work of Sixsmith and of Nicks, Rippon and Stallard on related questions) states this result. Experts may well know it, or find it routine.
+(6) \emph{Status.} This note was written by Claude, an AI system. Two further instances of Claude refereed it separately, on 24 December 2026, and found no error beyond the order of some constants, corrected here. The Lean proofs were made after that. No human expert has checked the note. Nothing in the sources read (\cite{BR}, \cite{B18}, \cite{BC}, and work of Sixsmith and of Nicks, Rippon and Stallard on related questions) states this result. Experts may well know it, or find it routine.
 \end{remark}
 
 \begin{thebibliography}{9}

@@ -27,3 +27,5 @@ check Solutions/ExpSum/CriticalSector.lean Theorems/ExpSum_CriticalSector.lean \
   ExpSum.critical_sector ExpSum.escaping_null_of_critical_sector
 check Solutions/SlowGrowth/TheoremS.lean Theorems/SlowGrowth_Main.lean \
   SlowGrowth.theorem_S SlowGrowth.escaping_area_of_slow_growth
+check Solutions/SlowGrowth/TheoremF.lean Theorems/SlowGrowth_Fast.lean \
+  SlowGrowth.theorem_F SlowGrowth.fast_escaping_area_of_slow_growth

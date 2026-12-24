@@ -1,6 +1,7 @@
 import Solutions.SlowGrowth.Core
 
-/-! Entire functions with `log M(r) ≤ (log r)^b`: almost all of the plane, in logarithmic area, escapes. -/
+/-! Entire functions with `log M(r) ≤ (log r)^b`: a set that contains all good points, far out, misses little
+logarithmic area. The escaping set is an example. -/
 
 open Complex Set Metric MeasureTheory Filter
 open scoped ENNReal Topology
@@ -95,24 +96,37 @@ lemma escape_translate {f : ℂ → ℂ} {p z : ℂ}
   rw [add_sub_cancel_right] at this
   linarith
 
-/-- **Main estimate.** Let `f` be entire and not a polynomial, with `|f z| ≤ exp ((log |z|)^b)` for large `|z|`. Then the
-points of `1 < |z| < e^S` that do not escape have logarithmic area `O(log S)`. -/
-theorem nonescaping_la_le (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomial ℂ, ∀ z, f z = p.eval z) {b R₀ : ℝ}
-    (hg : ∀ z : ℂ, R₀ ≤ ‖z‖ → ‖f z‖ ≤ Real.exp (Real.log ‖z‖ ^ b)) :
-    ∃ C : ℝ, ∀ S : ℝ, 2 ≤ S → la {z | 1 < ‖z‖ ∧ ‖z‖ < Real.exp S ∧ ¬ Tendsto (fun n => ‖f^[n] z‖) atTop atTop} ≤
-      ENNReal.ofReal (C * Real.log S) := by
+/-- `f`, conjugated by the translation by `p`. -/
+def conj (f : ℂ → ℂ) (p : ℂ) : ℂ → ℂ := fun z => f (z + p) - p
+
+/-- **Main estimate.** Let `f` be entire and not a polynomial, with `|f z| ≤ exp ((log |z|)^b)` for large `|z|`. After a
+translation by some `p`, `f` is a product over its zeros. If `E` contains `w + p` for all `w`, far out, whose orbit never
+meets the bad set for the exponent `q`, then `E` misses only the logarithmic area `O((log S)^(q+1))` of `1 < |z| < e^S`. -/
+theorem outside_la_le (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomial ℂ, ∀ z, f z = p.eval z) {b R₀ : ℝ}
+    (hg : ∀ z : ℂ, R₀ ≤ ‖z‖ → ‖f z‖ ≤ Real.exp (Real.log ‖z‖ ^ b)) : ∃ p : ℂ,
+    Factored (conj f p) (root : Zer (conj f p) → ℂ) ∧ ∀ (q : ℕ) (E : Set ℂ),
+      (∃ t : ℝ, ∀ w, Real.exp t ≤ ‖w‖ → (∀ j, (conj f p)^[j] w ∉ pit (conj f p) (root : Zer (conj f p) → ℂ) q) → w + p ∈ E) →
+      ∃ C : ℝ, ∀ S : ℝ, 2 ≤ S → la {z | 1 < ‖z‖ ∧ ‖z‖ < Real.exp S ∧ z ∉ E} ≤ ENNReal.ofReal (C * Real.log S ^ (q + 1)) := by
   obtain ⟨p, hfp⟩ : ∃ p, f p ≠ p := by
     by_contra hc
     push Not at hc
     exact hp ⟨Polynomial.X, fun z => by simp [hc z]⟩
   obtain ⟨C, n, hC, H⟩ := slow_translate hf hg p
-  have hd : Differentiable ℂ fun z => f (z + p) - p := (hf.comp (by fun_prop)).sub_const p
-  obtain ⟨s₁, K, hs1, hK, h1⟩ := core hd (by simpa [sub_eq_zero] using hfp) hC H (by
+  have hd : Differentiable ℂ (conj f p) := (hf.comp (by fun_prop)).sub_const p
+  have h00 : conj f p 0 ≠ 0 := by simpa [conj, sub_eq_zero] using hfp
+  have hnp : ¬ ∃ q : Polynomial ℂ, ∀ z, conj f p z = q.eval z := by
     rintro ⟨q, hq⟩
     refine hp ⟨q.comp (Polynomial.X - Polynomial.C p) + Polynomial.C p, fun z => ?_⟩
     have := hq (z - p)
-    simp only [sub_add_cancel] at this
-    simp [← this])
+    simp only [conj, sub_add_cancel] at this
+    simp [← this]
+  refine ⟨p, factored hd h00 hC H hnp, fun q E ⟨t, ht⟩ => ?_⟩
+  obtain ⟨s₀, K, hs0, hK, hcore⟩ := core hd h00 hC H hnp q
+  obtain ⟨m, hm⟩ := exists_nat_ge (s₀ + |t|)
+  have h1 := hcore m (by linarith [abs_nonneg t])
+  have htm : t ≤ m := by linarith [le_abs_self t]
+  set s₁ : ℝ := (m:ℝ) with hs1d
+  have hs1 : 0 ≤ s₁ := Nat.cast_nonneg m
   have hp0 := norm_nonneg p
   set c := Real.log (1 + ‖p‖) with hc
   have hc0 : 0 ≤ c := Real.log_nonneg (by linarith)
@@ -125,24 +139,27 @@ theorem nonescaping_la_le (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomia
     nlinarith
   have hpi := Real.pi_pos
   have hlc := Real.log_nonneg (show 1 ≤ 2 + c + s₁ by linarith)
-  refine ⟨2 * (2 * Real.pi * r) + 4 * (K * (2 * (1 + Real.log (2 + c + s₁)) + 1)), fun S hS => ?_⟩
+  set D := 2 * (1 + Real.log (2 + c + s₁)) + 1 with hD
+  refine ⟨2 ^ (q + 1) * (2 * Real.pi * r) + 4 * (K * D ^ (q + 1)), fun S hS => ?_⟩
   have hlS : 1 / 2 ≤ Real.log S := by
     have := Real.log_le_log two_pos hS
     linarith [Real.log_two_gt_d9]
-  have hsub : {z | 1 < ‖z‖ ∧ ‖z‖ < Real.exp S ∧ ¬ Tendsto (fun n => ‖f^[n] z‖) atTop atTop} ⊆ ann 0 r ∪
+  have hsub : {z | 1 < ‖z‖ ∧ ‖z‖ < Real.exp S ∧ z ∉ E} ⊆ ann 0 r ∪
       {z | ‖p‖ ≤ ‖z‖ ∧ 0 < ‖z‖ ∧ 0 < ‖z - p‖ ∧ z - p ∈ {w | w ∈ ann s₁ (S + c + s₁) ∧
-        ¬ Tendsto (fun n => ‖(fun z => f (z + p) - p)^[n] w‖) atTop atTop}} := by
+        ∃ j, (conj f p)^[j] w ∈ pit (conj f p) (root : Zer (conj f p) → ℂ) q}} := by
     rintro z ⟨h2, h3, h4⟩
     by_cases h5 : ‖z‖ < Real.exp r
     · exact Or.inl ⟨by simpa using h2.le, h5⟩
     push Not at h5
     have h6 : Real.exp s₁ ≤ ‖z - p‖ := by linarith [norm_sub_norm_le z p]
     have h7 := Real.exp_pos s₁
-    refine Or.inr ⟨by linarith, by linarith, by linarith, ⟨h6, ?_⟩, fun h => h4 ?_⟩
+    refine Or.inr ⟨by linarith, by linarith, by linarith, ⟨h6, ?_⟩, ?_⟩
     · have h8 : Real.exp (S + c) ≤ Real.exp (S + c + s₁) := Real.exp_le_exp.mpr (by linarith)
       rw [Real.exp_add, hec] at h8
       nlinarith [norm_sub_le z p, Real.one_le_exp (show 0 ≤ S by linarith)]
-    · simpa using escape_translate h
+    · by_contra hne
+      push Not at hne
+      exact h4 (by simpa using ht (z - p) ((Real.exp_le_exp.mpr htm).trans h6) hne)
   refine (measure_mono hsub).trans ((measure_union_le _ _).trans ((add_le_add (la_ann (by linarith)).le
     ((la_translate p _).trans (mul_le_mul_right (h1 (S + c + s₁) (by linarith)) 4))).trans ?_))
   have hlog : Real.log (1 + (S + c + s₁)) ≤ Real.log (2 + c + s₁) + Real.log S := by
@@ -152,31 +169,34 @@ theorem nonescaping_la_le (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomia
   rw [show (4:ℝ≥0∞) = ENNReal.ofReal 4 by simp, ← ENNReal.ofReal_mul (by norm_num),
     ← ENNReal.ofReal_add (by rw [sub_zero]; positivity) (by positivity)]
   refine ENNReal.ofReal_le_ofReal ?_
-  have h2 : 1 + Real.log (1 + (S + c + s₁)) ≤ (2 * (1 + Real.log (2 + c + s₁)) + 1) * Real.log S := by nlinarith
-  have h3 : 2 * Real.pi * (r - 0) ≤ 2 * (2 * Real.pi * r) * Real.log S := by
-    have : 0 ≤ 2 * Real.pi * r := by positivity
-    nlinarith
+  have h2 : (1 + Real.log (1 + (S + c + s₁))) ^ (q + 1) ≤ D ^ (q + 1) * Real.log S ^ (q + 1) := by
+    rw [← mul_pow]; exact pow_le_pow_left₀ (by linarith) (by rw [hD]; nlinarith) _
+  have h3 : 2 * Real.pi * (r - 0) ≤ 2 ^ (q + 1) * (2 * Real.pi * r) * Real.log S ^ (q + 1) := by
+    have h4 : 0 ≤ 2 * Real.pi * r := by positivity
+    have h5 : 1 ≤ (2 * Real.log S) ^ (q + 1) := one_le_pow₀ (by linarith)
+    calc 2 * Real.pi * (r - 0) = 2 * Real.pi * r * 1 := by ring
+      _ ≤ 2 * Real.pi * r * (2 * Real.log S) ^ (q + 1) := by gcongr
+      _ = _ := by rw [mul_pow]; ring
   have h4 := mul_le_mul_of_nonneg_left h2 hK
   linarith
 
-/-- **The escaping set has infinite logarithmic area.** -/
-theorem la_escaping_eq_top (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomial ℂ, ∀ z, f z = p.eval z) {b R₀ : ℝ}
-    (hg : ∀ z : ℂ, R₀ ≤ ‖z‖ → ‖f z‖ ≤ Real.exp (Real.log ‖z‖ ^ b)) :
-    la {z | Tendsto (fun n => ‖f^[n] z‖) atTop atTop} = ⊤ := by
-  obtain ⟨C, hC⟩ := nonescaping_la_le hf hp hg
+/-- A set that misses only `O((log S)^k)` of the annulus `1 < |z| < e^S` has infinite logarithmic area. -/
+theorem la_eq_top {E : Set ℂ} {C : ℝ} {k : ℕ}
+    (hC : ∀ S : ℝ, 2 ≤ S → la {z | 1 < ‖z‖ ∧ ‖z‖ < Real.exp S ∧ z ∉ E} ≤ ENNReal.ofReal (C * Real.log S ^ k)) :
+    la E = ⊤ := by
   by_contra hne
-  set A := la {z | Tendsto (fun n => ‖f^[n] z‖) atTop atTop} with hA
+  set A := la E with hA
   have hpi := Real.pi_gt_three
-  have h1 := (Real.isLittleO_log_id_atTop).bound (show 0 < 1 / (|C| + 1) by positivity)
+  have h1 := (Real.isLittleO_pow_log_id_atTop (n := k)).bound (show 0 < 1 / (|C| + 1) by positivity)
   obtain ⟨S, h2, hS2, hSA⟩ := (h1.and ((eventually_ge_atTop 2).and (eventually_gt_atTop (A.toReal + 2)))).exists
   have hA0 : 0 ≤ A.toReal := ENNReal.toReal_nonneg
-  have h3 : la (ann 1 S) ≤ A + ENNReal.ofReal (C * Real.log S) := by
+  have h3 : la (ann 1 S) ≤ A + ENNReal.ofReal (C * Real.log S ^ k) := by
     refine (measure_mono fun z hz => ?_).trans ((measure_union_le _ _).trans (add_le_add le_rfl (hC S hS2)))
-    by_cases h : Tendsto (fun n => ‖f^[n] z‖) atTop atTop
+    by_cases h : z ∈ E
     · exact Or.inl h
     · exact Or.inr ⟨(Real.one_lt_exp_iff.mpr one_pos).trans_le hz.1, hz.2, h⟩
-  have hl0 : 0 ≤ Real.log S := Real.log_nonneg (by linarith)
-  have h4 : C * Real.log S ≤ S := by
+  have hl0 : 0 ≤ Real.log S ^ k := pow_nonneg (Real.log_nonneg (by linarith)) k
+  have h4 : C * Real.log S ^ k ≤ S := by
     rw [Real.norm_of_nonneg hl0, id, Real.norm_of_nonneg (by linarith), one_div, ← div_eq_inv_mul,
       le_div_iff₀ (by positivity)] at h2
     nlinarith [le_abs_self C]
@@ -185,13 +205,42 @@ theorem la_escaping_eq_top (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomi
     ENNReal.ofReal_le_ofReal_iff (by linarith)] at h5
   nlinarith
 
+lemma volume_ne_zero {E : Set ℂ} (h : la E = ⊤) : volume E ≠ 0 := fun h0 => by
+  rw [show la E = 0 from withDensity_absolutelyContinuous _ _ h0] at h
+  exact ENNReal.zero_ne_top h
+
+/-- The points of `1 < |z| < e^S` that do not escape have logarithmic area `O(log S)`. -/
+theorem nonescaping_la_le (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomial ℂ, ∀ z, f z = p.eval z) {b R₀ : ℝ}
+    (hg : ∀ z : ℂ, R₀ ≤ ‖z‖ → ‖f z‖ ≤ Real.exp (Real.log ‖z‖ ^ b)) :
+    ∃ C : ℝ, ∀ S : ℝ, 2 ≤ S → la {z | 1 < ‖z‖ ∧ ‖z‖ < Real.exp S ∧ ¬ Tendsto (fun n => ‖f^[n] z‖) atTop atTop} ≤
+      ENNReal.ofReal (C * Real.log S) := by
+  obtain ⟨p, F, h⟩ := outside_la_le hf hp hg
+  obtain ⟨s₀, hs0, hbig⟩ := big F 0
+  have hE : ∀ w, Real.exp s₀ ≤ ‖w‖ → (∀ j, (conj f p)^[j] w ∉ pit (conj f p) (root : Zer (conj f p) → ℂ) 0) →
+      w + p ∈ {z | Tendsto (fun n => ‖f^[n] z‖) atTop atTop} := fun w hw hgood => by
+    have h4 : ∀ n : ℕ, 2 ^ n * ‖w‖ ≤ ‖(conj f p)^[n] w‖ := fun n => by
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        have h5 : ‖w‖ ≤ 2 ^ n * ‖w‖ := le_mul_of_one_le_left (norm_nonneg _) (one_le_pow₀ one_le_two)
+        rw [Function.iterate_succ_apply', pow_succ]
+        linarith [(hbig 0 _ (hw.trans (h5.trans ih)) (hgood n)).2.2]
+    exact escape_translate (tendsto_atTop_mono h4
+      ((tendsto_pow_atTop_atTop_of_one_lt one_lt_two).atTop_mul_const ((Real.exp_pos _).trans_le hw)))
+  obtain ⟨C, hC⟩ := h 0 _ ⟨s₀, hE⟩
+  exact ⟨C, fun S hS => by simpa using hC S hS⟩
+
+/-- **The escaping set has infinite logarithmic area.** -/
+theorem la_escaping_eq_top (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomial ℂ, ∀ z, f z = p.eval z) {b R₀ : ℝ}
+    (hg : ∀ z : ℂ, R₀ ≤ ‖z‖ → ‖f z‖ ≤ Real.exp (Real.log ‖z‖ ^ b)) :
+    la {z | Tendsto (fun n => ‖f^[n] z‖) atTop atTop} = ⊤ := by
+  obtain ⟨C, hC⟩ := nonescaping_la_le hf hp hg
+  exact la_eq_top (C := C) (k := 1) fun S hS => by simpa using hC S hS
+
 /-- **The escaping set has positive area.** -/
 theorem volume_escaping_pos (hf : Differentiable ℂ f) (hp : ¬ ∃ p : Polynomial ℂ, ∀ z, f z = p.eval z) {b R₀ : ℝ}
     (hg : ∀ z : ℂ, R₀ ≤ ‖z‖ → ‖f z‖ ≤ Real.exp (Real.log ‖z‖ ^ b)) :
-    0 < volume {z | Tendsto (fun n => ‖f^[n] z‖) atTop atTop} := by
-  refine pos_iff_ne_zero.mpr fun h => ?_
-  have h1 := la_escaping_eq_top hf hp hg
-  rw [show la _ = 0 from withDensity_absolutelyContinuous _ _ h] at h1
-  exact ENNReal.zero_ne_top h1
+    0 < volume {z | Tendsto (fun n => ‖f^[n] z‖) atTop atTop} :=
+  pos_iff_ne_zero.mpr (volume_ne_zero (la_escaping_eq_top hf hp hg))
 
 end SlowGrowth

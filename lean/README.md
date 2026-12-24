@@ -36,10 +36,12 @@ Lean v4.33.1 with Mathlib `0df444a3`, the version Prove2Me uses. The namespaces 
 | `Theorems/ExpSum_CriticalSector.lean`, `Solutions/ExpSum/CriticalSector.lean` | Corollary 3.8: any number of terms. If every critical point c with large Λ(c) has \|f(c)\| ≥ κΛ(c) and Re(b_j f(c)) ≤ −δ\|f(c)\| for all j, then I(f) is a null set (`critical_sector`, statement `escaping_null_of_critical_sector`). The critical points near points where \|f′\| is small come from the quantitative open mapping theorem, uniformly over the compact set of normalised coefficients (`exists_zero_uniform`); no Hurwitz theorem is needed | none |
 | `Solutions/ExpSum/SectorExamples.lean` | Corollaries 3.8 and 3.9: the hypothesis of `critical_sector` is met. `tendsto_of_dir`: if Re(b_j e^{iθ₀}) < 0 for all j, f tends to 0 in a sector around θ₀; `critical_sector_dir` uses this direction in place of the sector. For two terms: `crit_val` (critical values are positive multiples of each other when Re(b₁/(b₂ − b₁)) ∈ ℤ), `hyp_two_terms`, `two_terms_via_sector`, `critical_sector_example` | none |
 | `Theorems/SlowGrowth_Main.lean`, `Solutions/SlowGrowth/TheoremS.lean` | slowly growing entire functions: the points that do not escape have logarithmic area O(log S), and I(f) has infinite logarithmic area and positive area (`theorem_S`) | only the statement |
-| `Solutions/SlowGrowth/*.lean` | the proof, step by step as in [`SLOW_GROWTH.md`](SLOW_GROWTH.md) | none |
+| `Definitions/Def_FastEscaping.lean` | `maxMod`, `quiteFastEscapingSet`, `fastEscapingSet`: the sets Q(f) and A(f) | none |
+| `Theorems/SlowGrowth_Fast.lean`, `Solutions/SlowGrowth/TheoremF.lean` | the same for Q(f), with O(log S), and for A(f), with O((log S)³); A(f) has Hausdorff dimension 2; A(f) ⊆ Q(f) ⊆ I(f) (`theorem_F`) | only the statement |
+| `Solutions/SlowGrowth/*.lean` | both proofs, step by step as in [`SLOW_GROWTH.md`](SLOW_GROWTH.md) | none |
 | `Solutions/SlowGrowth/Example.lean` | Σ 2^(−n²) zⁿ satisfies the hypotheses (`theta_escaping_pos`) | none |
 
-`Audit.lean` prints the axioms of the main theorems: `propext`, `Classical.choice` and `Quot.sound`. `check-statements.sh` checks that `theorem_A`, `corollary_1_1`, `theorem_B`, `theorem_D_prime`, `two_terms`, `critical_sector` and `theorem_S` prove exactly the statements in `Theorems/`.
+`Audit.lean` prints the axioms of the main theorems: `propext`, `Classical.choice` and `Quot.sound`. `check-statements.sh` checks that `theorem_A`, `corollary_1_1`, `theorem_B`, `theorem_D_prime`, `two_terms`, `critical_sector`, `theorem_S` and `theorem_F` prove exactly the statements in `Theorems/`.
 
 In Theorem B the hypothesis b_j ≠ 0 of the paper is not needed, since it follows from f → 0 in the sector.
 
