@@ -18,6 +18,15 @@ Both questions come from the survey of W. Bergweiler and L. Rempe, *The escaping
 - **Question 10.4:** does I(λF) have measure zero for every Zorich map F and every real λ ≠ 0? Yes, by Theorem A.
 - **Question 9.17:** if a sum of exponentials tends to 0 in some sector, does I(f) have measure zero, or at least A(f)? Theorem B gives the statement about A(f). The one about I(f) stays open.
 
+## Not in the paper: escaping sets outside class B
+
+Proved in Lean only. No referee has read these results, and there is no written text for them in the paper yet.
+
+- **`theorem_D_prime`** ([statement](lean/Theorems/ExpSum_Critical.lean), [proof](lean/Solutions/ExpSum/TheoremD.lean)). Let f be a sum of exponentials that tends to 0 in some sector, and let Λ(w) = maxⱼ |aⱼ e^(bⱼw)|. Suppose that there are m > 0, M and L such that Λ(f(w)) ≤ M whenever Λ(w) ≥ L and |f′(w)| < m Λ(w). Then I(f) has measure zero. The proof does not use Koebe's theorem: on the set of points whose orbits stay large, |f′| is large, so f is injective with bounded distortion on discs of a fixed radius, and the pulled-back discs keep their shape.
+- **`family_critical`** ([`CriticalFamily.lean`](lean/Solutions/ExpSum/CriticalFamily.lean)). There is a constant λ₀ such that for every μ with Re μ > 0 and Re((1 + 2πi)μ) > 0, the function μλ₀(eᶻ + e^((1+2πi)z)) has the critical values −μe^(r+k), k = 0, 1, 2, …, for a real constant r. These are unbounded, so the function is not in the Eremenko–Lyubich class B. Its escaping set has measure zero.
+
+For these functions the part of Question 9.17 about I(f) has the answer yes. In general it stays open.
+
 ## Lean
 
 All results above are proved in Lean 4 with Mathlib, with the standard axioms only. The statements are in separate files: [Theorem A](lean/Theorems/ZorichMap_Main.lean), which is the one on Prove2Me, [Corollary 1.1](lean/Theorems/ZorichMap_Attractor.lean) and [Theorem B](lean/Theorems/ExpSum_Main.lean). The case A = λ·id, b = 0, which is Question 10.4, is `question_10_4` in [`TheoremA.lean`](lean/Solutions/Zorich/TheoremA.lean). It is also checked that the exponential map satisfies the definition of a Zorich map for d = 2, and that Theorem B applies to 2eᶻ cos z. The remarks in the paper are not formalised. See [`lean/README.md`](lean/README.md) for the files.
