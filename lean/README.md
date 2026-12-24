@@ -31,6 +31,7 @@ Lean v4.33.1 with Mathlib `0df444a3`, the version Prove2Me uses. The namespaces 
 | `Solutions/ExpSum/CriticalValues.lean` | not in the paper: if f′(w) has modulus at least mΛ(w) whenever Λ(w) ≥ L and Λ(f(w)) > M, then I(f) is a null set (`escaping_null_of_small_deriv`); the proof needs no Koebe theorem | none |
 | `Theorems/ExpSum_Critical.lean`, `Solutions/ExpSum/TheoremD.lean` | not in the paper: the same for every sum of exponentials which tends to 0 in a sector, without normalisation (`theorem_D_prime`) | only the statement |
 | `Solutions/ExpSum/CriticalExample.lean` | not in the paper: λ(eᶻ + e^{(1+2πi)z}) with λ chosen so that its critical values −e^{c+k} lie on the negative real axis; they are unbounded, so f is not in class B, and I(f) is a null set (`example_critical`) | none |
+| `Solutions/ExpSum/CriticalFamily.lean` | not in the paper: the same for μλ(eᶻ + e^{(1+2πi)z}) for all μ with Re μ > 0 and Re((1+2πi)μ) > 0, an open sector of multipliers (`family_critical`) | none |
 
 `Audit.lean` prints the axioms of the main theorems: `propext`, `Classical.choice` and `Quot.sound`. `check-statements.sh` checks that `theorem_A`, `corollary_1_1`, `theorem_B` and `theorem_D_prime` prove exactly the statements in `Theorems/`.
 
