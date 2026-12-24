@@ -34,6 +34,8 @@ For these functions the part of Question 9.17 about I(f) has the answer yes. In 
 
 **Note:** [PDF](paper/slow-growth.pdf), [source](paper/slow-growth.tex).
 
+**On Prove2Me**, statement and accepted proof: [for I(f)](https://prove2.me/theorems/798ae7c0-efdd-5228-8af8-35c2caf20df2), [for Q(f) and A(f)](https://prove2.me/theorems/734e1f88-2420-5b88-8277-9cb6c5119b1d).
+
 The theorem goes the other way: here the escaping set is large. Let f be entire and not a polynomial, with |f(z)| ≤ exp((log |z|)ᵇ) for all large |z|. Then the points of 1 < |z| < e^S that do not escape have logarithmic area O(log S), while the whole annulus has 2πS. So I(f) has infinite logarithmic area, and positive area. There is no hypothesis on the zeros of f.
 
 - **In Lean, for I(f):** the statement above ([statement](lean/Theorems/SlowGrowth_Main.lean), [proof](lean/Solutions/SlowGrowth/TheoremS.lean)). The example Σ 2^(−n²) zⁿ is checked to satisfy the hypotheses.
@@ -44,7 +46,7 @@ This gives a growth rate as asked for in Questions 9.10 and 9.19 of the survey. 
 
 ## Lean
 
-All results above, except those marked as on paper only, are proved in Lean 4 with Mathlib, with the standard axioms only. The statements are in separate files: [Theorem A](lean/Theorems/ZorichMap_Main.lean), which is the one on Prove2Me, [Corollary 1.1](lean/Theorems/ZorichMap_Attractor.lean) and [Theorem B](lean/Theorems/ExpSum_Main.lean). The case A = λ·id, b = 0, which is Question 10.4, is `question_10_4` in [`TheoremA.lean`](lean/Solutions/Zorich/TheoremA.lean). It is also checked that the exponential map satisfies the definition of a Zorich map for d = 2, and that Theorem B applies to 2eᶻ cos z. The remarks in the paper are not formalised. See [`lean/README.md`](lean/README.md) for the files.
+All results above, except those marked as on paper only, are proved in Lean 4 with Mathlib, with the standard axioms only. The statements are in separate files: [Theorem A](lean/Theorems/ZorichMap_Main.lean), [Corollary 1.1](lean/Theorems/ZorichMap_Attractor.lean) and [Theorem B](lean/Theorems/ExpSum_Main.lean). The case A = λ·id, b = 0, which is Question 10.4, is `question_10_4` in [`TheoremA.lean`](lean/Solutions/Zorich/TheoremA.lean). It is also checked that the exponential map satisfies the definition of a Zorich map for d = 2, and that Theorem B applies to 2eᶻ cos z. The remarks in the paper are not formalised. See [`lean/README.md`](lean/README.md) for the files.
 
 To build the Lean files:
 
