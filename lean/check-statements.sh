@@ -23,3 +23,5 @@ check Solutions/ExpSum/TheoremD.lean Theorems/ExpSum_Critical.lean \
   ExpSum.theorem_D_prime ExpSum.escaping_null_of_deriv
 check Solutions/ExpSum/TwoTerms.lean Theorems/ExpSum_TwoTerms.lean \
   ExpSum.TwoTerms.two_terms ExpSum.escaping_null_two_terms
+check Solutions/ExpSum/CriticalSector.lean Theorems/ExpSum_CriticalSector.lean \
+  ExpSum.critical_sector ExpSum.escaping_null_of_critical_sector

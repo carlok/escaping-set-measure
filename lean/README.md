@@ -33,8 +33,9 @@ Lean v4.33.1 with Mathlib `0df444a3`, the version Prove2Me uses. The namespaces 
 | `Solutions/ExpSum/CriticalExample.lean` | not in the paper: λ(eᶻ + e^{(1+2πi)z}) with λ chosen so that its critical values −e^{c+k} lie on the negative real axis; they are unbounded, so f is not in class B, and I(f) is a null set (`example_critical`) | none |
 | `Solutions/ExpSum/CriticalFamily.lean` | not in the paper: the same for μλ(eᶻ + e^{(1+2πi)z}) for all μ with Re μ > 0 and Re((1+2πi)μ) > 0, an open sector of multipliers (`family_critical`) | none |
 | `Theorems/ExpSum_TwoTerms.lean`, `Solutions/ExpSum/TwoTerms.lean` | not in the paper: two terms a₁e^{b₁z} + a₂e^{b₂z} with a critical value v such that Re(b₁v) < 0, Re(b₂v) < 0 and Re(b₁/(b₂ − b₁)) ∈ ℤ have a null escaping set (`two_terms`, statement `escaping_null_two_terms`); `two_terms_example` checks that the example above meets the hypotheses | none |
+| `Theorems/ExpSum_CriticalSector.lean`, `Solutions/ExpSum/CriticalSector.lean` | not in the paper: any number of terms. If every critical point c with large Λ(c) has \|f(c)\| ≥ κΛ(c) and Re(b_j f(c)) ≤ −δ\|f(c)\| for all j, then I(f) is a null set (`critical_sector`, statement `escaping_null_of_critical_sector`). The critical points near points where \|f′\| is small come from the quantitative open mapping theorem, uniformly over the compact set of normalised coefficients (`exists_zero_uniform`); no Hurwitz theorem is needed | none |
 
-`Audit.lean` prints the axioms of the main theorems: `propext`, `Classical.choice` and `Quot.sound`. `check-statements.sh` checks that `theorem_A`, `corollary_1_1`, `theorem_B`, `theorem_D_prime` and `two_terms` prove exactly the statements in `Theorems/`.
+`Audit.lean` prints the axioms of the main theorems: `propext`, `Classical.choice` and `Quot.sound`. `check-statements.sh` checks that `theorem_A`, `corollary_1_1`, `theorem_B`, `theorem_D_prime`, `two_terms` and `critical_sector` prove exactly the statements in `Theorems/`.
 
 In Theorem B the hypothesis b_j ≠ 0 of the paper is not needed, since it follows from f → 0 in the sector.
 

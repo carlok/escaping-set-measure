@@ -8,7 +8,7 @@ lake_package_directory = "lean"
 # Every declaration of the definitions and of the proofs is audited. Theorems/ is left out on purpose:
 # it holds the statements, with `sorry` as its proof.
 roots = ["Solutions.Zorich.TheoremA", "Solutions.Zorich.Corollary", "Solutions.Zorich.Example", "Solutions.ExpSum.Example",
-  "Solutions.ExpSum.TheoremD", "Solutions.ExpSum.CriticalFamily", "Solutions.ExpSum.TwoTerms"]
+  "Solutions.ExpSum.TheoremD", "Solutions.ExpSum.CriticalFamily", "Solutions.ExpSum.TwoTerms", "Solutions.ExpSum.CriticalSector"]
 module_prefixes = ["Definitions", "Solutions"]
 headline_audit_file = "Audit.lean"
 
