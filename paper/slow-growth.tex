@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\logarea}{logarea}
+\DeclareMathOperator{\meas}{meas}
+
+\title{Slowly growing entire functions have escaping sets of positive area}
+\author{Claude (Anthropic)\thanks{In a session directed by Carlo Perassi.}}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f$ be a transcendental entire function with $\log M(r,f)\le(\log r)^b$ for large $r$, for some $b<\infty$. We show that the points of $\{1<\abs z<e^S\}$ outside the quite fast escaping set $Q(f)$ have logarithmic area $O(\log S)$. Outside the fast escaping set $A(f)$ the bound is $O((\log S)^3)$. In particular $I(f)$, $Q(f)$ and $A(f)$ have positive area and Hausdorff dimension~$2$. No hypothesis on the zeros of $f$ is needed. This gives a growth rate as asked for in Questions~9.10 and~9.19 of the survey of Bergweiler and Rempe~\cite{BR}. By Bergweiler and Cui~\cite{BC}, the growth bound cannot be weakened to $\log M(r,f)\le r^\rho$ for any $\rho>0$.
+\end{abstract}
+
+\section{Result}
+
+The logarithmic area of a measurable set $E\subset\C\setminus\{0\}$ is $\logarea E=\int_E\abs z^{-2}\,dx\,dy$. For $R>0$ put $\Delta_R=\{\abs z\ge R\}$. Write $M(r)=M(r,f)$ and $M^j$ for the $j$-th iterate of $r\mapsto M(r)$.
+
+\begin{theorem}\label{thm:main}
+Let $f$ be transcendental entire, and suppose that $\log M(r,f)\le(\log r)^b$ for all large $r$. Then
+\[
+  \logarea\bigl(\{1<\abs z<e^S\}\setminus Q(f)\bigr)=O(\log S)\qquad(S\to\infty).
+\]
+Hence $\logarea I(f)=\infty$, $\meas I(f)>0$ and $\dim_HI(f)=2$. If $F(f)$ has no multiply connected component, the same holds for $Q(f)\cap J(f)$.
+\end{theorem}
+
+Here $Q(f)$ is the quite fast escaping set of Rippon and Stallard, as in~\cite[(5.22)]{BR}. We use only this: if $\abs{f^{n+1}(z)}\ge M(\abs{f^n(z)})^{1/2}$ for all $n\ge0$, and $\abs z$ is large, then $z\in Q(f)\subset I(f)$.
+
+The proof follows Bergweiler's criterion~\cite[Theorem~1.3]{B18}, with two changes. First, the criterion asks for the bad set to have finite logarithmic area. Here we only show that the bad set has logarithmic area $O(\log S)$ up to radius $e^S$, and we localise the pullback argument to annuli (Lemma~\ref{lem:iter}). Second, we bound the bad set for arbitrary zeros (Sections~\ref{sec:deriv} and~\ref{sec:pits}). We do not show that the bad set has finite logarithmic area, so we do not apply his criterion directly.
+
+For the escaping set $I(f)$, the theorem has been proved in Lean~4 with Mathlib: the bound $O(\log S)$ for the points that do not escape, $\logarea I(f)=\infty$ and $\meas I(f)>0$. That proof is a simplified version of the one below. The statements about $Q(f)$, $A(f)$, $J(f)$ and the dimension are proved only here, not in Lean. The files and an outline are at \url{https://github.com/carlok/escaping-set-measure}.
+
+\section{Notation and basic facts}
+
+Since $\log M(r)\le(\log r)^b$, $f$ has order $0$, hence genus $0$:
+\[
+  f(z)=cz^m\prod_k\Bigl(1-\frac z{a_k}\Bigr),\qquad 0<\abs{a_1}\le\abs{a_2}\le\cdots,
+\]
+with infinitely many zeros, because $f$ is transcendental. Put $t_k=\log\abs{a_k}$, $\psi(u)=e^u/(1+e^u)$, and
+\begin{gather*}
+  \Phi(s)=\log M(e^s),\qquad \Phi^*(s)=\log\abs c+ms+\sum_k\log(1+e^{s-t_k}),\\
+  \bar n(x)=m+\#\{k:t_k\le x\},\qquad \nu(s)=m+\sum_k\psi(s-t_k),\qquad \tilde\nu(s)=m+\sum_k\min(1,e^{s-t_k}).
+\end{gather*}
+For an integer $s$ let $S_s=\{e^s\le\abs z<e^{s+1}\}$; then $\logarea S_s=2\pi$. All constants $C$ may depend on $f$ and $\varepsilon$ but not on $s$, $S$, $j$ or $K$.
+
+\begin{lemma}\label{lem:basic}
+\textup{(a)} $(\Phi^*)'=\nu$, $\nu$ increases, $\nu\le\tilde\nu\le2\nu$, $\bar n\le\tilde\nu$, and $\tilde\nu(x)=\int_0^\infty e^{-u}\bar n(x+u)\,du$.
+\textup{(b)} $\Phi\le\Phi^*\le\Phi+2\nu$.
+\textup{(c)} $\Phi(s)/s\to\infty$, and $\bar n(x)$, $\tilde\nu(x)$, $\Phi^*(x)$ are all at most $C(x+2)^b$ for $x\ge0$.
+\end{lemma}
+
+\begin{proof}
+(a) $\psi(u)\le\min(1,e^u)\le2\psi(u)$; the integral formula holds term by term. (b) The first inequality is $\abs{f(z)}\le\abs c\,r^m\prod(1+r/\abs{a_k})$. By Jensen's formula, $\Phi(s)\ge\log\abs c+ms+\sum_k\max(s-t_k,0)$, and $\log(1+e^u)-\max(u,0)=\log(1+e^{-\abs u})\le e^{-\abs u}\le2\psi(u)$. (c) The first claim holds because $f$ is transcendental. By Jensen's formula, $\bar n(x)\le\Phi(x+1)+C$. The bounds for $\tilde\nu$ and $\Phi^*$ follow from (a) and (b).
+\end{proof}
+
+\section{Valence}
+
+\begin{lemma}\label{lem:val}
+For large $r$ and every $w\in\C$, $f$ takes the value $w$ at most $N(r):=9\,\nu(\log r+2)+4$ times in $\abs z\le r$.
+\end{lemma}
+
+\begin{proof}
+If $\abs w>M(r)$ there is nothing to prove. If $\abs w\le M(r)/2$, take $z_0$ with $\abs{z_0}=r$ and $\abs{f(z_0)}=M(r)$. Otherwise take for $z_0$ a zero of $f$ in $\abs z\le r$. In both cases $\abs{f(z_0)-w}\ge M(r)/2$. Jensen's formula for $f-w$ in $D(z_0,3r)$ counts the $w$-points in $D(z_0,2r)\supset\{\abs z\le r\}$, and gives their number $n$ as
+\[
+  n\log\tfrac32\le\log\bigl(M(4r)+M(r)\bigr)-\log\tfrac{M(r)}2\le\Phi(s+\log4)-\Phi(s)+2\log2,\qquad s=\log r .
+\]
+By Lemma~\ref{lem:basic}, $\Phi(s+\log4)-\Phi(s)\le\Phi^*(s+\log4)-\Phi^*(s)+2\nu(s)\le3.39\,\nu(s+2)$. Since $3.39/\log\frac32<8.4$ and $2\log2/\log\frac32<3.5$, we get $n\le9\nu(s+2)+4$.
+\end{proof}
+
+\section{The logarithmic derivative}\label{sec:deriv}
+
+Fix $\varepsilon\in(0,\frac12)$ and put $X=\{z:\abs{zf'(z)/f(z)}\ge N(\abs z)^{1/2+\varepsilon}\}$.
+
+\begin{lemma}\label{lem:deriv}
+There are $s_*$ and $C$ such that $\logarea(\{e^{s_*}\le\abs z<e^S\}\setminus X)\le C\log S$ for $S\ge s_*+1$.
+\end{lemma}
+
+\begin{proof}
+Call the shell $S_s$ \emph{good} if $\bar n(s-2)\ge\frac12\tilde\nu(s+4)$, and \emph{bad} otherwise. Let $L=L(s)$ be the number of zeros with $s-2<t_k<s+4$.
+
+\emph{Good shells.} We show that if $S_s$ is good and $\tilde\nu(s+4)\ge C_0(\varepsilon)$, then
+\begin{equation}\label{eq:good}
+  \logarea(S_s\setminus X)\le2630\,\frac{L^2}{\tilde\nu(s+4)^2}\le2630\,\bigl(\log\bar n(s+4)-\log\bar n(s-2)\bigr).
+\end{equation}
+Let $z\in S_s$. Write $zf'/f=m+\sum_kz/(z-a_k)=A(z)+B(z)$, where $B$ is the sum over the $L$ local zeros. For $t_k\le s-2$, $\abs{a_k/z}\le e^{-2}$ and so $\operatorname{Re}z/(z-a_k)\ge1-e^{-2}/(1-e^{-2})>0.843$. For $t_k\ge s+4$, $\abs{z/a_k}\le e^{s+1-t_k}\le e^{-3}$, so $\abs{z/(z-a_k)}\le1.053\,e^{s+1-t_k}=1.053\,e^{-3}e^{s+4-t_k}$, and these terms sum to at most $0.053\,\tilde\nu(s+4)$. Hence
+\[
+  \abs{A(z)}\ge0.843\,\bar n(s-2)-0.053\,\tilde\nu(s+4)\ge0.368\,\tilde\nu(s+4).
+\]
+Also $N(\abs z)\le9\nu(s+3)+4\le9\tilde\nu(s+4)+4$, so $N(\abs z)^{1/2+\varepsilon}\le0.18\,\tilde\nu(s+4)$ once $\tilde\nu(s+4)\ge C_0(\varepsilon)$. So on $S_s\setminus X$ we have $\abs{B(z)}\ge0.188\,\tilde\nu(s+4)$, and therefore $\sum_{\rm local}\abs{z-a_k}^{-1}\ge\lambda:=0.188\,\tilde\nu(s+4)e^{-s-1}$. The function $g(z)=\abs{z-a}^{-1}$ satisfies $\int_E g\le2\sqrt\pi\,(\operatorname{area}E)^{1/2}$ for every $E$, with equality for discs about~$a$. Summing over the $L$ local zeros with $E=\{\sum_{\rm local}g_k\ge\lambda\}$ gives $\lambda\operatorname{area}E\le2\sqrt\pi L(\operatorname{area}E)^{1/2}$, so $\operatorname{area}E\le4\pi L^2/\lambda^2$. Since $\abs z\ge e^s$ on $S_s$,
+\[
+  \logarea(S_s\setminus X)\le e^{-2s}\,\frac{4\pi L^2e^{2s+2}}{0.188^2\,\tilde\nu(s+4)^2}\le2630\,\frac{L^2}{\tilde\nu(s+4)^2}.
+\]
+For the second inequality in~\eqref{eq:good}: $L\le\bar n(s+4)-\bar n(s-2)\le\tilde\nu(s+4)-\bar n(s-2)$. Since the shell is good, $x:=L/\bar n(s-2)\le1$ and $L/\tilde\nu(s+4)\le\min(x,\frac12)$. So $L^2/\tilde\nu^2\le x/2\le\log(1+x)\le\log\bar n(s+4)-\log\bar n(s-2)$.
+
+\emph{Bad shells.} For $h>0$ we have $\tilde\nu(x)\le\bar n(x+h)+e^{-h}\tilde\nu(x+h)$: zeros with $t_k\le x+h$ contribute at most $1$ each, and the others contribute $e^{-h}\min(1,e^{x+h-t_k})$. With $x=s-3$ and $h=1$, a bad shell has $\tilde\nu(s-3)<(\frac12+e^{-1})\tilde\nu(s+4)$, so
+\[
+  \tilde\nu(s+4)>1.15\,\tilde\nu(s-3).
+\]
+List the bad shells of one residue class modulo $7$ as $s_0<s_1<\cdots$. Then $s_{j+1}-3\ge s_j+4$, so $\tilde\nu(s_j+4)\ge1.15^j\tilde\nu(s_0+4)$. By Lemma~\ref{lem:basic}(c), $j\le7.2\,b\log(s_j+6)+C$. So at most $C\log S$ shells below $e^S$ are bad.
+
+\emph{Summing.} Choose $s_*$ with $\tilde\nu(s_*+4)\ge C_0(\varepsilon)$. Bad shells contribute at most $2\pi C\log S$. Good shells contribute at most $2630\cdot6\log\bar n(S+4)+C\le C\log S$, by~\eqref{eq:good} and Lemma~\ref{lem:basic}(c).
+\end{proof}
+
+\section{Pits}\label{sec:pits}
+
+Let $P=\{z:\abs{f(z)}<M(\abs z)^{1/2}\}$ and $\lambda(s)=\Phi^*(s)/\nu(s+3)$.
+
+\begin{lemma}\label{lem:pits}
+For large $s$, $\logarea(P\cap S_s)\le2\pi e^{18}e^{-\lambda(s)/4}$. Consequently $\logarea(P\cap\{e^{s_*}\le\abs z<e^S\})\le C\log S$.
+\end{lemma}
+
+\begin{proof}
+Let $z\in S_s$. Then $\log\abs{f(z)}=\Phi^*(\log\abs z)-\sum_kD_k(z)$ with $D_k(z)=\log(1+\abs z/\abs{a_k})-\log\abs{1-z/a_k}\ge0$. For $t_k<s-2$, $D_k\le3e^{t_k-s}$; these zeros number at most $2\nu(s)$, so they contribute at most $6e^{-2}\nu(s)$. For $t_k\ge s+3$, $D_k\le3e^{s+1-t_k}$ and $\psi(s-t_k)\ge e^{s-t_k}/2$, so they contribute at most $6e\,\nu(s)$. The $L'\le2\nu(s+3)$ local zeros with $s-2\le t_k<s+3$ have $D_k\le4+\log(e^{s+4}/\abs{z-a_k})$, where the logarithm is positive. So
+\[
+  \log\abs{f(z)}\ge\Phi^*(\log\abs z)-26\,\nu(s+3)-U(z),\qquad U(z)=\sum_{\rm local}\log\frac{e^{s+4}}{\abs{z-a_k}} .
+\]
+If $z\in P$, then $\log\abs{f(z)}<\Phi(\log\abs z)/2\le\Phi^*(\log\abs z)/2$, so $U(z)>H:=\Phi^*(s)/2-26\,\nu(s+3)$. If $H\le0$ then $\lambda(s)\le52$, and the bound is trivial. Otherwise $L'\ge1$, and $U/L'$ is an average, so by convexity $e^{U/L'}\le\frac1{L'}\sum_{\rm local}e^{s+4}/\abs{z-a_k}$. Since $\int_{D(0,\rho)}\abs{z-a}^{-1}dx\,dy\le2\pi\rho$ for every $a$, $\int_{\abs z<e^{s+1}}e^{U/L'}\le2\pi e^{2s+5}$. Chebyshev's inequality then gives $\logarea(P\cap S_s)\le2\pi e^5e^{-H/L'}$. Finally, $H/L'\ge\lambda(s)/4-13$.
+
+For the count, let $K\ge1$ and $E_K=\{s:\lambda(s)\le K\}$. If $s\in E_K$, then $\Phi^*(s+4)\ge\Phi^*(s)+\nu(s+3)\ge(1+1/K)\Phi^*(s)$. Within one residue class modulo~$4$, the $j$-th element of $E_K$ therefore has $\Phi^*(s_j)\ge(1+1/K)^j\Phi^*(s_0)$, so $j\le2K\log\Phi^*(s_j)+CK\le2K(b\log(s_j+2)+C)$, with $C$ independent of~$K$. Group the shells by $2^\ell-1\le\lambda(s)<2^{\ell+1}-1$. Then
+\[
+  \sum_{s_*\le s<S}\logarea(P\cap S_s)\le\sum_{\ell\ge0}4\bigl(2^{\ell+2}(b\log(S+2)+C)+1\bigr)\,2\pi e^{18}e^{-(2^\ell-1)/4}\le C\log S. \qedhere
+\]
+\end{proof}
+
+\section{Pulling back}
+
+\begin{lemma}\label{lem:pull}
+For large $R$ and every measurable $E\subset\C$,
+\[
+  \logarea\bigl(f^{-1}(E)\cap X\cap\Delta_R\bigr)\le\kappa_R\logarea E,\qquad \kappa_R=\frac{2^{1+2\varepsilon}}{1-2^{-2\varepsilon}}\,N(R)^{-2\varepsilon}.
+\]
+\end{lemma}
+
+\begin{proof}
+This is the computation in~\cite[Section~2]{B18}. Let $A_k=\{z\in\Delta_R:2^k\le N(\abs z)<2^{k+1}\}$. On $X\cap A_k$, $\abs z^{-2}\le2^{-(1+2\varepsilon)k}\abs{f'(z)/f(z)}^2$. By Lemma~\ref{lem:val}, each $w$ has at most $2^{k+1}$ preimages in $A_k$. Changing variables, $\logarea(f^{-1}(E)\cap X\cap A_k)\le2^{1-2\varepsilon k}\logarea E$. Only $k$ with $2^{k+1}>N(R)$ occur, and summing over them gives the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:iter}
+Let $R$ be as in Lemma~\ref{lem:pull}, and so large that $M(r)^{1/2}\ge2r$ for $r\ge R$. Let $W=\Delta_R\setminus(X\setminus P)$. Then for $R'>R$
+\[
+  \logarea\bigl(\{R\le\abs z<R'\}\setminus(Q(f)\cup W)\bigr)\le\sum_{j\ge1}\kappa_R^j\,\logarea\bigl(W\cap\{R\le\abs w\le M^j(R')\}\bigr).
+\]
+If $F(f)$ has no multiply connected component, the same holds with $Q(f)\cap J(f)$ in place of $Q(f)$.
+\end{lemma}
+
+\begin{proof}
+Let $T$ be the set of $z$ with $f^n(z)\in\Delta_R\cap X\setminus P$ for all $n\ge0$. For $z\in T$, $\abs{f^{n+1}(z)}\ge M(\abs{f^n(z)})^{1/2}$ for all $n$, so $z\in Q(f)$. Let $R\le\abs z<R'$ with $z\notin W\cup T$. There is a least $j\ge1$ with $f^j(z)\notin\Delta_R\cap X\setminus P$. Since $\abs{f^j(z)}\ge2\abs{f^{j-1}(z)}\ge R$, we get $f^j(z)\in W$, and $\abs{f^j(z)}\le M^j(R')$. Put $U_0=W\cap\{R\le\abs w\le M^j(R')\}$ and $U_{i+1}=f^{-1}(U_i)\cap X\cap\Delta_R$. Then $f^{j-i}(z)\in U_i$, so $z\in U_j$, and by Lemma~\ref{lem:pull}, $\logarea U_j\le\kappa_R^j\logarea U_0$. This proves the bound.
+
+For the last claim it suffices to show $T\subset J(f)$ when $F(f)$ has no multiply connected component. That is Bergweiler's argument~\cite[end of the proof of Theorem~1.3]{B18}. If $z\in T\cap F(f)$, then $g_n=f^n/f^n(z)$ on a small disc about $z$ has $\abs{g_n'(z)}\ge\abs z^{-1}\prod_{j<n}N(\abs{f^j(z)})^{1/2+\varepsilon}\to\infty$. By Montel's theorem the images of the disc then contain circles $\abs w=\abs{f^n(z)}$ or $\abs w=2\abs{f^n(z)}$ for large $n$, and this gives a multiply connected Fatou component.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+By Lemmas~\ref{lem:deriv} and~\ref{lem:pits}, $\logarea(W\cap\{e^{s_*}\le\abs w<e^S\})\le C\log S+C$ for $S\ge1$. Choose $R\ge e^{s_*}$ as in Lemma~\ref{lem:iter}, with in addition $\kappa_Rb\le\frac12$ (possible since $N(R)\to\infty$), and $x\le\Phi(x)\le x^b$ for $x\ge\log R$. Then $\log M^j(e^S)\le S^{b^j}$ for $S\ge\log R$, by induction. So
+\[
+  \logarea\bigl(W\cap\{R\le\abs w\le M^j(e^S)\}\bigr)\le C\,b^j\log S+C .
+\]
+Lemma~\ref{lem:iter} with $R'=e^S$ gives
+\[
+  \logarea\bigl(\{R\le\abs z<e^S\}\setminus(Q(f)\cup W)\bigr)\le\sum_{j\ge1}\kappa_R^j\bigl(Cb^j\log S+C\bigr)\le C\log S+C .
+\]
+Adding the bound for $W$ itself proves the first claim. Since $\logarea\{1<\abs z<e^S\}=2\pi S$, it follows that $\logarea Q(f)=\infty$. Positive area gives $\dim_H=2$. The statement for $Q(f)\cap J(f)$ follows from the last part of Lemma~\ref{lem:iter}. \qed
+
+\section{Fast escaping points}
+
+Recall that $A(f)$ is the set of $z$ for which there is an $L$ with $\abs{f^{n+L}(z)}\ge M^n(R)$ for all $n$, where $R$ is so large that $M^n(R)\to\infty$; the set does not depend on~$R$~\cite{BR}. Then $A(f)\subset Q(f)$.
+
+\begin{theorem}\label{thm:fast}
+Under the hypothesis of Theorem~\ref{thm:main},
+\[
+  \logarea\bigl(\{1<\abs z<e^S\}\setminus A(f)\bigr)=O\bigl((\log S)^3\bigr)\qquad(S\to\infty).
+\]
+If $F(f)$ has no multiply connected component, the same holds for $A(f)\cap J(f)$.
+\end{theorem}
+
+\begin{lemma}\label{lem:compare}
+Let $\delta(s)=(\log s)^{-2}$. There is $x_0$ such that the following holds. If $s_0\ge x_0$ and $s_{n+1}\ge(1-\delta(s_n))\Phi(s_n)$ for all $n\ge0$, then $s_n\ge\Phi^{n-1}(s_0)$ for all $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Let $\Phi_0=\max(\Phi(0),0)$. By convexity, $\Phi(\theta t)\ge\theta(\Phi(t)-\Phi_0)$ for $\theta\ge1$ and $t\ge0$. Choose $x_0$ such that, for $s\ge x_0$, $\delta(s)\le\frac12$ and $(1-\delta(s))\Phi(s)\ge2s$. Then $s_n\ge2^ns_0$ and $\Phi^n(s_0)\ge2^ns_0$. Hence $\delta_n:=\delta(s_n)\le\min(\frac12,(n\log2)^{-2})$ for $n\ge1$, and
+\[
+  c:=\prod_{i\ge1}(1-\delta_i)\Bigl(1-\frac{\Phi_0}{2^ix_0}\Bigr)
+\]
+is at least a constant $c_*>0$ that depends neither on the orbit nor on $x_0$, provided $x_0\ge\max(1,\Phi_0)$. We may therefore still increase $x_0$. Put $\theta_n=s_n/\Phi^{n-1}(s_0)$. Then $\theta_1\ge(1-\delta_0)\Phi(s_0)/s_0\ge\Phi(s_0)/(2s_0)$, and this is at least $1/c_*$ once $x_0$ is large. If $\theta_n\ge1$, then
+\[
+  s_{n+1}\ge(1-\delta_n)\Phi\bigl(\theta_n\Phi^{n-1}(s_0)\bigr)\ge(1-\delta_n)\,\theta_n\bigl(\Phi^n(s_0)-\Phi_0\bigr),
+\]
+so $\theta_{n+1}\ge\theta_n(1-\delta_n)(1-\Phi_0/\Phi^n(s_0))$. By induction, $\theta_n\ge\theta_1c\ge1$ for all $n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fast}]
+Let $P_A=\{z:\abs{f(z)}<M(\abs z)^{1-\delta(\log\abs z)}\}$. For $z\in P_A\cap S_s$ the proof of Lemma~\ref{lem:pits} gives $U(z)>\delta(s+1)\Phi^*(s)-26\,\nu(s+3)$, because $\delta$ decreases and $\Phi\le\Phi^*$. Hence
+\[
+  \logarea(P_A\cap S_s)\le2\pi e^{18}\exp\bigl(-\delta(s+1)\lambda(s)/2\bigr).
+\]
+Group the shells below $e^S$ as in Lemma~\ref{lem:pits}, and put $c_S=\delta(S+1)$. Since $\sum_\ell2^\ell e^{-c2^{\ell-1}}\le C/c$ and $\sum_\ell e^{-c2^{\ell-1}}\le C\log(2/c)$ for $0<c\le1$,
+\[
+  \logarea\bigl(P_A\cap\{e^{s_*}\le\abs z<e^S\}\bigr)\le C\,\frac{\log S}{c_S}+C\log\frac2{c_S}\le C(\log S)^3 .
+\]
+Now run Lemma~\ref{lem:iter} with $P_A$ in place of $P$ and $W_A=\Delta_R\setminus(X\setminus P_A)$. Take $R$ so large that $M(r)^{1-\delta(\log r)}\ge2r$ for $r\ge R$, and $\log R\ge x_0$. The proof is unchanged, except for the orbits that stay in $\Delta_R\cap X\setminus P_A$. For those, $s_n=\log\abs{f^n(z)}$ satisfies $s_{n+1}\ge(1-\delta(s_n))\Phi(s_n)$. By Lemma~\ref{lem:compare}, $\abs{f^{n+1}(z)}\ge M^n(\abs z)\ge M^n(R)$, so $z\in A(f)$. With $\kappa_Rb^3\le\frac12$, the sum becomes $\sum_j\kappa_R^j\bigl(C(b^j\log S)^3+C\bigr)\le C(\log S)^3$. The last claim follows as before.
+\end{proof}
+
+\section{Remarks}
+
+\begin{remark}
+(1) \emph{Sharpness in the growth.} Bergweiler and Cui~\cite{BC} construct, for every $\rho>0$, an entire $f$ of order $\rho$ with $\meas I(f)=0$. Their examples have zeros of multiplicity $2^k$ at points $x_k\approx a^k$, so $\lambda(s)$ stays bounded, and the pits of Lemma~\ref{lem:pits} have fixed relative size. So Theorem~\ref{thm:main} cannot hold with $r^\rho$ in place of $(\log r)^b$. Between the two, for example for $\log M(r)\le\exp((\log r)^\alpha)$ with $\alpha<1$, the iteration of Lemma~\ref{lem:iter} fails, because $\log\log M^j$ grows like a tower in~$j$.
+
+(2) \emph{The multiply connected case.} The hypothesis cannot be dropped for $I(f)\cap J(f)$. Bishop constructed functions of arbitrarily slow growth with $\dim_HJ(f)=1$ (see~\cite{BR}). Their escaping sets contain multiply connected wandering domains. When there is such a component, it lies in $A(f)$, so $\meas I(f)>0$ is immediate; Theorem~\ref{thm:main} then adds only the estimate $O(\log S)$.
+
+(3) \emph{What is used.} The only analytic inputs are Jensen's formula, the convexity and Chebyshev bound in Lemma~\ref{lem:pits}, and the weak-$L^2$ bound for $\sum\abs{z-a_k}^{-1}$ in Lemma~\ref{lem:deriv}. The upper growth bound enters only through the counts of bad shells and of shells with small $\lambda$, both $O(\log S)$, and through $\log M^j(e^S)\le S^{b^j}$.
+
+(4) \emph{An open question.} After~\cite{BC}, the sharp form of~\cite[Question~9.18]{BR} is: does every transcendental entire function of order zero have $\meas I(f)>0$? For order zero, $\lambda(s)$ is large outside a sparse set of scales, so the pits of Lemma~\ref{lem:pits} are small for most~$s$. What fails beyond $(\log r)^b$ is the bookkeeping in Lemma~\ref{lem:iter}.
+
+(5) \emph{Related results.} Sixsmith~\cite{Six} proved $\dim_HA(f)=2$ for functions of genus zero whose zeros have arguments in an interval of length less than~$\pi$. Rippon and Stallard~\cite{RS} showed that $Q(f)=A(f)$ exactly when $f$ is weakly regular; for such $f$ Theorem~\ref{thm:fast} without the rate follows from Theorem~\ref{thm:main}. Cui~\cite{Cui} announces a further paper on escaping and fast escaping sets.
+
+(6) \emph{Status.} This note was written by Claude, an AI system. Two further instances of Claude refereed it separately, on 24 December 2026, and found no error beyond the order of some constants, corrected here. The Lean proof was made after that. No human expert has checked the note. Nothing in the sources read (\cite{BR}, \cite{B18}, \cite{BC}, and work of Sixsmith and of Nicks, Rippon and Stallard on related questions) states this result. Experts may well know it, or find it routine.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{B18} W. Bergweiler, Lebesgue measure of Julia sets and escaping sets of certain entire functions, Fund. Math. 242 (2018); arXiv:1708.02819.
+\bibitem{BC} W. Bergweiler and W. Cui, Entire functions of small order with escaping sets of measure zero, arXiv:2612.04909 (2026).
+\bibitem{BR} W. Bergweiler and L. Rempe, The escaping set in transcendental dynamics, Jahresber. Dtsch. Math.-Ver. 127 (2025); arXiv:2507.11370.
+\bibitem{Cui} W. Cui, Hausdorff dimension of escaping sets of entire functions bounded on a curve tending to infinity, arXiv:2612.39482 (2026).
+\bibitem{RS} P. J. Rippon and G. M. Stallard, arXiv:1301.2193 (on regularity and the sets $Q(f)$ and $A(f)$).
+\bibitem{Six} D. J. Sixsmith, arXiv:1311.6987 (on the dimension of fast escaping sets in genus zero).
+\end{thebibliography}
+
+\end{document}

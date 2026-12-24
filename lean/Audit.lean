@@ -8,6 +8,8 @@ import Solutions.ExpSum.TwoTerms
 import Solutions.ExpSum.CriticalSector
 import Solutions.ExpSum.SectorExamples
 import Solutions.ExpSum.TheoremD
+import Solutions.SlowGrowth.TheoremS
+import Solutions.SlowGrowth.Example
 
 /-! Axioms of the main proved statements. Run `lake env lean Audit.lean`. Every line should list only
 `propext`, `Classical.choice` and `Quot.sound`. -/
@@ -30,3 +32,5 @@ import Solutions.ExpSum.TheoremD
 #print axioms ExpSum.critical_sector_dir
 #print axioms ExpSum.TwoTerms.two_terms_via_sector
 #print axioms ExpSum.TwoTerms.critical_sector_example
+#print axioms SlowGrowth.theorem_S
+#print axioms SlowGrowth.theta_escaping_pos

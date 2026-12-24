@@ -25,3 +25,5 @@ check Solutions/ExpSum/TwoTerms.lean Theorems/ExpSum_TwoTerms.lean \
   ExpSum.TwoTerms.two_terms ExpSum.escaping_null_two_terms
 check Solutions/ExpSum/CriticalSector.lean Theorems/ExpSum_CriticalSector.lean \
   ExpSum.critical_sector ExpSum.escaping_null_of_critical_sector
+check Solutions/SlowGrowth/TheoremS.lean Theorems/SlowGrowth_Main.lean \
+  SlowGrowth.theorem_S SlowGrowth.escaping_area_of_slow_growth

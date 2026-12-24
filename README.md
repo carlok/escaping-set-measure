@@ -30,9 +30,20 @@ Section 3.5 of the paper gives a short proof of the results below, using Koebe's
 
 For these functions the part of Question 9.17 about I(f) has the answer yes. In general it stays open, already for two terms when Re(b₁/(b₂ − b₁)) is not an integer: then the critical values lie on several rays, or their directions are dense.
 
+## Slowly growing functions
+
+**Note:** [PDF](paper/slow-growth.pdf), [source](paper/slow-growth.tex).
+
+The theorem goes the other way: here the escaping set is large. Let f be entire and not a polynomial, with |f(z)| ≤ exp((log |z|)ᵇ) for all large |z|. Then the points of 1 < |z| < e^S that do not escape have logarithmic area O(log S), while the whole annulus has 2πS. So I(f) has infinite logarithmic area, and positive area. There is no hypothesis on the zeros of f.
+
+- **In Lean:** the statement above, for I(f) ([statement](lean/Theorems/SlowGrowth_Main.lean), [proof](lean/Solutions/SlowGrowth/TheoremS.lean), [outline](lean/SLOW_GROWTH.md)). The example Σ 2^(−n²) zⁿ is checked to satisfy the hypotheses.
+- **On paper only:** the same bound for the quite fast escaping set Q(f), the bound O((log S)³) for the fast escaping set A(f), Hausdorff dimension 2, and the statements about the Julia set.
+
+This gives a growth rate as asked for in Questions 9.10 and 9.19 of the survey. By Bergweiler and Cui ([arXiv:2612.04909](https://arxiv.org/abs/2612.04909)), (log r)ᵇ cannot be replaced by r^ρ for any ρ > 0.
+
 ## Lean
 
-All results above are proved in Lean 4 with Mathlib, with the standard axioms only. The statements are in separate files: [Theorem A](lean/Theorems/ZorichMap_Main.lean), which is the one on Prove2Me, [Corollary 1.1](lean/Theorems/ZorichMap_Attractor.lean) and [Theorem B](lean/Theorems/ExpSum_Main.lean). The case A = λ·id, b = 0, which is Question 10.4, is `question_10_4` in [`TheoremA.lean`](lean/Solutions/Zorich/TheoremA.lean). It is also checked that the exponential map satisfies the definition of a Zorich map for d = 2, and that Theorem B applies to 2eᶻ cos z. The remarks in the paper are not formalised. See [`lean/README.md`](lean/README.md) for the files.
+All results above, except those marked as on paper only, are proved in Lean 4 with Mathlib, with the standard axioms only. The statements are in separate files: [Theorem A](lean/Theorems/ZorichMap_Main.lean), which is the one on Prove2Me, [Corollary 1.1](lean/Theorems/ZorichMap_Attractor.lean) and [Theorem B](lean/Theorems/ExpSum_Main.lean). The case A = λ·id, b = 0, which is Question 10.4, is `question_10_4` in [`TheoremA.lean`](lean/Solutions/Zorich/TheoremA.lean). It is also checked that the exponential map satisfies the definition of a Zorich map for d = 2, and that Theorem B applies to 2eᶻ cos z. The remarks in the paper are not formalised. See [`lean/README.md`](lean/README.md) for the files.
 
 To build the Lean files:
 
@@ -40,11 +51,13 @@ To build the Lean files:
 cd lean && lake exe cache get && lake build
 ```
 
-To build the paper, run `latexmk -pdf escaping-measure.tex` in `paper/`.
+To build the paper, run `latexmk -pdf escaping-measure.tex slow-growth.tex` in `paper/`.
 
 ## Status
 
 No human expert has checked the paper. Two Claude instances refereed an earlier version, separately. They found no error in the theorems or their proofs, and their corrections are in the text. They worked in the same environment in which the paper was written, so they were not fully blind. The last step of the proof of Theorem B (Lemmas 3.3 and 3.5) was found later, during the formalisation, and replaces a longer argument. It is proved in Lean, and two more Claude instances have refereed it separately and found no error. Section 3.5 was added last: two others refereed an earlier version and found the statements correct, and the proof of its first proposition was rewritten afterwards. Remark 2.1 has not been refereed.
+
+The note on slowly growing functions was refereed separately by two other Claude instances, who found no error beyond the order of some constants. Its Lean proof came later and is a simplified one, so they have not read it.
 
 No earlier answers to these questions were found in the sources read. Corrections are welcome as issues.
 
