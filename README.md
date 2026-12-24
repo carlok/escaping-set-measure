@@ -25,7 +25,9 @@ Proved in Lean only. No referee has read these results, and there is no written 
 - **`theorem_D_prime`** ([statement](lean/Theorems/ExpSum_Critical.lean), [proof](lean/Solutions/ExpSum/TheoremD.lean)). Let f be a sum of exponentials that tends to 0 in some sector, and let Λ(w) = maxⱼ |aⱼ e^(bⱼw)|. Suppose that there are m > 0, M and L such that Λ(f(w)) ≤ M whenever Λ(w) ≥ L and |f′(w)| < m Λ(w). Then I(f) has measure zero. The proof does not use Koebe's theorem: on the set of points whose orbits stay large, |f′| is large, so f is injective with bounded distortion on discs of a fixed radius, and the pulled-back discs keep their shape.
 - **`family_critical`** ([`CriticalFamily.lean`](lean/Solutions/ExpSum/CriticalFamily.lean)). There is a constant λ₀ such that for every μ with Re μ > 0 and Re((1 + 2πi)μ) > 0, the function μλ₀(eᶻ + e^((1+2πi)z)) has the critical values −μe^(r+k), k = 0, 1, 2, …, for a real constant r. These are unbounded, so the function is not in the Eremenko–Lyubich class B. Its escaping set has measure zero.
 
-For these functions the part of Question 9.17 about I(f) has the answer yes. In general it stays open.
+- **`two_terms`** ([statement](lean/Theorems/ExpSum_TwoTerms.lean), [proof](lean/Solutions/ExpSum/TwoTerms.lean)). Let f(z) = a₁e^(b₁z) + a₂e^(b₂z) with a₁, a₂ ≠ 0 and b₁ ≠ b₂. Suppose that f has a critical value v with Re(b₁v) < 0 and Re(b₂v) < 0, and that Re(b₁/(b₂ − b₁)) is an integer. Then I(f) has measure zero. The example above meets these hypotheses (`two_terms_example`). Two remarks that are not in Lean: all critical values are then positive multiples of v, and when b₁ and b₂ are not real multiples of each other, the critical values are unbounded, so f is not in class B.
+
+For these functions the part of Question 9.17 about I(f) has the answer yes. In general it stays open, already for two terms when Re(b₁/(b₂ − b₁)) is not an integer: then the critical values lie on several rays, or their directions are dense.
 
 ## Lean
 

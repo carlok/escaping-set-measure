@@ -21,3 +21,5 @@ check Solutions/ExpSum/TheoremB.lean Theorems/ExpSum_Main.lean \
   ExpSum.theorem_B ExpSum.log_growth
 check Solutions/ExpSum/TheoremD.lean Theorems/ExpSum_Critical.lean \
   ExpSum.theorem_D_prime ExpSum.escaping_null_of_deriv
+check Solutions/ExpSum/TwoTerms.lean Theorems/ExpSum_TwoTerms.lean \
+  ExpSum.TwoTerms.two_terms ExpSum.escaping_null_two_terms

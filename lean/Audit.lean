@@ -4,6 +4,7 @@ import Solutions.Zorich.Example
 import Solutions.ExpSum.Example
 import Solutions.ExpSum.CriticalExample
 import Solutions.ExpSum.CriticalFamily
+import Solutions.ExpSum.TwoTerms
 import Solutions.ExpSum.TheoremD
 
 /-! Axioms of the main proved statements. Run `lake env lean Audit.lean`. Every line should list only
@@ -21,3 +22,5 @@ import Solutions.ExpSum.TheoremD
 #print axioms ExpSum.theorem_D_prime
 #print axioms ExpSum.CritEx.example_critical
 #print axioms ExpSum.CritEx.family_critical
+#print axioms ExpSum.TwoTerms.two_terms
+#print axioms ExpSum.TwoTerms.two_terms_example
