@@ -47,7 +47,7 @@ Lebesgue measure zero for every real $\lambda\neq0$. More generally let $f=A\cir
 almost every $x$. No smoothness is needed beyond the bi-Lipschitz condition in the
 definition of $F$. Second, let $f(z)=\sum_{j=1}^q a_je^{b_jz}$ be a sum of exponentials that tends to $0$ in some
 sector. Then the fast escaping set of $f$ has measure zero. More precisely, $\log\abs{f^n(z)}=O(q^n)$ for almost every
-$z$ in the escaping set.
+$z$ in the escaping set. If the large critical values of $f$ lie well inside the sector where all terms are small, the whole escaping set has measure zero.
 \end{abstract}
 
 \maketitle
@@ -123,7 +123,7 @@ In particular $\meas A(f)=0$.
 \end{theorem}
 
 If $f$ is in the Eremenko--Lyubich class then $\meas I(f)=0$ by \cite[Theorem~7]{EL}, but in general the critical values of $f$ are unbounded. An example is $f(z)=2e^z\cos z$. We
-do not know whether $\meas I(f)=0$ for all $f$ in Theorem~\ref{thm:expsum}. In the proof we first show that the set of points whose orbit stays large has small density near points where one of the exponentials is large. Then we follow this density backwards along an orbit. One iterate changes it to its power with exponent $1/q$, up to a constant factor, and this gives the bound $q^n$. The proof also shows what an example with
+do not know whether $\meas I(f)=0$ for all $f$ in Theorem~\ref{thm:expsum}. In Section~\ref{sec:critical} we show it when the large critical values lie in the sector where all terms of $f$ are small, which includes some functions outside the Eremenko--Lyubich class. In the proof we first show that the set of points whose orbit stays large has small density near points where one of the exponentials is large. Then we follow this density backwards along an orbit. Going back by one iterate, the density is at most the power with exponent $1/q$ of what it was, up to a constant factor, and this gives the bound $q^n$. The proof also shows what an example with
 $\meas I(f)>0$ would have to look like; see Remark~\ref{rem:chain}. By a recent theorem of Cui \cite{Cui} the set $I(f)$ has Hausdorff dimension $2$ for these $f$, and Bergweiler and Cui \cite{BC} constructed entire functions of every positive order whose escaping set has measure zero.
 
 \subsection*{Notation}
@@ -330,7 +330,7 @@ Then $\abs f\le qe^L$, the function $L$ is Lipschitz with constant $\beta_1$, an
 \begin{equation}\label{eq:strip}
   \abs{\{z\in D(0,r):u\le L(z)\le v\}}\le\frac{2r(v-u)}\beta .
 \end{equation}
-Fix $\alpha>0$ such that $\abs f<1$ on $\{z:\abs{\arg(-z)}<2\alpha,\ \abs z>R_1\}$ for some $R_1$, and let $S'=\{z\neq0:\abs{\arg(-z)}<\alpha\}$.
+Fix $\alpha\in(0,\pi/4]$ such that $\abs f<1$ on $\{z:\abs{\arg(-z)}<2\alpha,\ \abs z>R_1\}$ for some $R_1$, and let $S'=\{z\neq0:\abs{\arg(-z)}<\alpha\}$.
 
 Let $\FF$ be the set of all functions $g(\zeta)=\sum_jc_je^{b_j\zeta}$ with $\max_j\abs{c_j}=1$. It is compact for locally uniform convergence. For every $z\in\C$ we have
 \begin{equation}\label{eq:gz}
@@ -339,7 +339,7 @@ Let $\FF$ be the set of all functions $g(\zeta)=\sum_jc_je^{b_j\zeta}$ with $\ma
 The functions $1,e^{b_1\zeta},\dots,e^{b_q\zeta}$ are linearly independent solutions of a linear differential equation of order $q+1$ with constant coefficients. So for $g\in\FF$ and $w\in\C$ the function $g-w$ is not identically zero, and its zeros have multiplicity at most $q$. We shall use the following consequences of compactness.
 
 \begin{lemma}\label{lem:compact}
-There are $\rho\ge1$, $t_0\in(0,1]$, $\delta_1,\theta,c>0$ and $C$ such that for all $g\in\FF$ the following holds.
+There are $\rho\ge1$, $t_0\in(0,1]$, $\theta\in(0,1)$, $\delta_1,c>0$ and $C$ such that for all $g\in\FF$ the following holds.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item\label{ca} $\abs{\{\zeta\in D(0,\rho):g(\zeta)\in S',\ \abs{g(\zeta)}>\theta\}}\ge\theta\,\abs{D(0,\rho)}$.
 \item\label{cb} $\abs{\{\zeta\in D(0,\rho+1):\abs{g'(\zeta)}<\eps\}}\le C\eps^c$ for $\eps>0$.
@@ -351,13 +351,13 @@ There are $\rho\ge1$, $t_0\in(0,1]$, $\delta_1,\theta,c>0$ and $C$ such that for
 \end{lemma}
 
 \begin{proof}
-\ref{ca} Every $g\in\FF$ is a non-constant entire function, so $g(\C)$ is dense and $g$ takes a value in the open set $S'$. The measure of $\{\zeta\in D(0,r):g(\zeta)\in S',\abs{g(\zeta)}>\theta\}$ is lower semicontinuous in $g$, so a finite covering of $\FF$ gives $\rho$ and $\theta$.
+\ref{ca} Every $g\in\FF$ is a non-constant entire function, so $g(\C)$ is dense and $g$ takes a value in the open set $S'$. The measure of $\{\zeta\in D(0,r):g(\zeta)\in S',\abs{g(\zeta)}>\theta\}$ is lower semicontinuous in $g$, so a finite covering of $\FF$ gives $\rho$ and $\theta$: take the largest of the finitely many radii for $\rho$, and then decrease $\theta$.
 
 \ref{cb} Let $g_0\in\FF$. Choose $r\in(\rho+1,\rho+2)$ such that $g_0'$ has no zero on $\abs\zeta=r$, and let $k$ be the number of its zeros in $D(0,r)$. For $g\in\FF$ near $g_0$, $g'$ also has $k$ zeros $\zeta_1,\dots,\zeta_k$ in $D(0,r)$, and by the minimum principle $\abs{g'(\zeta)}\ge c\prod_i\abs{\zeta-\zeta_i}$ there. So $\abs{g'}<\eps$ implies $\abs{\zeta-\zeta_i}\le C\eps^{1/k}$ for some $i$. If $k=0$, then $\abs{g'}\ge c$. Use compactness.
 
 \ref{cc} The number of solutions of $g(\zeta)=w$ in $D(0,\rho+1)$ is bounded, uniformly in $g$ and $w$, by compactness. So the measure in question is at most $C\eps^c+C\eps^{-2}\abs X$ for all $\eps>0$. Take $\eps=\abs X^{1/4}$ if $\abs X\le1$; for $\abs X>1$ the claim is trivial.
 
-\ref{cd} Replacing $X$ by $X+\tau$ and $\tau$ by $-\tau$, we see that it is equivalent to prove that $\abs{\{g+\tau\in X\}}\le\abs{\{g\in X\}}+C\abs\tau^c$. We may assume that $\abs\tau$ is small. Let $\eps=\abs\tau^{1/4}$ and $G=\{\zeta\in D(0,\rho):\abs{g'(\zeta)}\ge\eps\}$. Since $\abs{g''}\le C$ on $D(0,\rho+1)$, there is $c'>0$ such that for $\zeta\in G$ the function $g$ is injective on $D(\zeta,c'\eps)$ and the image of $D(\zeta,C\abs\tau/\eps)$ contains $g(\zeta)+\tau$. Let $\zeta^*$ be the point in this disc with $g(\zeta^*)=g(\zeta)+\tau$. The map $\zeta\mapsto\zeta^*$ is locally holomorphic with derivative $g'(\zeta)/g'(\zeta^*)=1+O(\abs\tau\eps^{-2})$. It is injective on $G$: if $\zeta_1^*=\zeta_2^*$, then $g(\zeta_1)=g(\zeta_2)$ and $\abs{\zeta_1-\zeta_2}\le2C\abs\tau/\eps<c'\eps$, so $\zeta_1=\zeta_2$. Therefore
+\ref{cd} Replacing first $X$ by $X+\tau$, and then $\tau$ by $-\tau$, we see that it is equivalent to prove that $\abs{\{g+\tau\in X\}}\le\abs{\{g\in X\}}+C\abs\tau^c$. We may assume that $\abs\tau$ is small. Let $\eps=\abs\tau^{1/4}$ and $G=\{\zeta\in D(0,\rho):\abs{g'(\zeta)}\ge\eps\}$. Since $\abs{g''}\le C$ on $D(0,\rho+1)$, there is $c'>0$ such that for $\zeta\in G$ the function $g$ is injective on $D(\zeta,c'\eps)$ and the image of $D(\zeta,C\abs\tau/\eps)$ contains $g(\zeta)+\tau$. Let $\zeta^*$ be the point in this disc with $g(\zeta^*)=g(\zeta)+\tau$. The map $\zeta\mapsto\zeta^*$ is locally holomorphic with derivative $g'(\zeta)/g'(\zeta^*)=1+O(\abs\tau\eps^{-2})$. It is injective on $G$: if $\zeta_1^*=\zeta_2^*$, then $g(\zeta_1)=g(\zeta_2)$ and $\abs{\zeta_1-\zeta_2}\le2C\abs\tau/\eps<c'\eps$, so $\zeta_1=\zeta_2$. Therefore
 \begin{align*}
   \abs{\{\zeta\in G:g(\zeta)+\tau\in X\}}&\le(1+C\abs\tau\eps^{-2})\,\abs{\{\zeta\in D(0,\rho+C\abs\tau/\eps):g(\zeta)\in X\}}\\
   &\le\abs{\{\zeta\in D(0,\rho):g(\zeta)\in X\}}+C\abs\tau^{1/2}.
@@ -403,11 +403,13 @@ Altogether $\varrho(z)\le(1-\theta)\sigma(e^{\ell/2})+Ce^{-c\ell}$ with a new $c
 The next lemma bounds the preimage of a small set on a small disc. The point is that the constants do not depend on the radius $r$.
 
 \begin{lemma}\label{lem:preimage}
-After decreasing $t_0$, and $\delta_1$ with it, there is $C$ with the following property. Let $g(\zeta)=\sum_jc_je^{b_j\zeta}$ with $(c_j)\ne0$, let $0<r\le t_0$, and put $s=r\max_{\abs\zeta\le r}\abs{g'(\zeta)}$. Then for every measurable $X\subset\C$
+The number $t_0$ in Lemma~\ref{lem:compact} can be chosen so small that, in addition, there is $C$ with the following property. Let $g(\zeta)=\sum_jc_je^{b_j\zeta}$ with $(c_j)\ne0$, let $0<r\le t_0$, and put $s=r\max_{\abs\zeta\le r}\abs{g'(\zeta)}$. Then for every measurable $X\subset\C$
 \[
   \abs{\{\zeta:\abs\zeta\le r,\ g(\zeta)\in X\}}\le Cr^2\Bigl(\frac{\abs X}{s^2}\Bigr)^{1/q}.
 \]
 \end{lemma}
+
+In Lemma~\ref{lem:compact} only $\delta_1$ depends on $t_0$, and \ref{ce} remains true when $t_0$ decreases. From now on $t_0$ is fixed as in Lemma~\ref{lem:preimage}, and $\delta_1$ is chosen for this $t_0$.
 
 \begin{proof}
 First we consider $h=g'$, which is again an exponential sum with the frequencies $b_1,\dots,b_q$ and coefficients which are not all zero. We show that, with $m=\max_{\abs\zeta\le r}\abs{h(\zeta)}$ and a constant $C_1$,
@@ -428,9 +430,9 @@ if $t_0$ is small. Hence
 \begin{equation}\label{eq:divided}
   \tfrac12\abs{h_k}\le\sum_{i=0}^k\abs{h(s_i)}\prod_{j\ne i}\abs{s_i-s_j}^{-1}.
 \end{equation}
-Let $Y$ be the set in \eqref{eq:sublevel}. If $Y$ is covered by $k$ discs of radius $\delta r$, then $\abs Y\le q\pi\delta^2r^2$. Otherwise $Y$ contains $k+1$ points with mutual distances at least $\delta r$, and \eqref{eq:divided} gives $\frac12\abs{h_k}\le q\,\delta^{q-1}mC_1^{-1}(\delta r)^{-k}\le qC\abs{h_k}/C_1$. This is impossible if $C_1$ is large.
+Let $Y$ be the set in \eqref{eq:sublevel}. If $Y$ is covered by $k$ open discs of radius $\delta r$ centred at points of $Y$ (for $k=0$ this means that $Y=\emptyset$), then $\abs Y\le q\pi\delta^2r^2$. Otherwise $Y$ contains $k+1$ points with mutual distances at least $\delta r$, and \eqref{eq:divided} gives $\frac12\abs{h_k}\le q\,\delta^{q-1}mC_1^{-1}(\delta r)^{-k}\le qC\abs{h_k}/C_1$. This is impossible if $C_1$ is large.
 
-Now let $m=s/r$ be the maximum of $\abs{g'}$. We may assume that $\abs X\le s^2$, since otherwise the claim is trivial. By Lemma~\ref{lem:compact}\ref{ce} every value is taken at most $q$ times by $g$ on the disc. So the points $\zeta$ with $g(\zeta)\in X$ and $\abs{g'(\zeta)}\ge\delta^{q-1}m/C_1$ form a set of measure at most $qC_1^2\delta^{-2(q-1)}m^{-2}\abs X$, and by \eqref{eq:sublevel}
+Now let $m=s/r$ be the maximum of $\abs{g'}$. We may assume that $\abs X\le s^2$, since otherwise the claim is trivial. By Lemma~\ref{lem:compact}\ref{ce}, applied to $g/\max_j\abs{c_j}\in\FF$, every value is taken at most $q$ times by $g$ in the open disc $D(0,r)$, and the circle $\abs\zeta=r$ is a null set. So the points $\zeta$ with $g(\zeta)\in X$ and $\abs{g'(\zeta)}\ge\delta^{q-1}m/C_1$ form a set of measure at most $qC_1^2\delta^{-2(q-1)}m^{-2}\abs X$, and by \eqref{eq:sublevel}
 \[
   \abs{\{\zeta:\abs\zeta\le r,\ g(\zeta)\in X\}}\le C_1\delta^2r^2+qC_1^2\,\delta^{-2(q-1)}\,\frac{r^2\abs X}{s^2}.
 \]
@@ -453,17 +455,17 @@ The function $r\mapsto r\max_{\abs\zeta\le r}\abs{f'(z+\zeta)}$ is continuous an
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:expsum}}
-Let $q=1$. Then $f$ is conjugate to $\lambda e^z$ with $\lambda\ne0$, and $\meas I(f)=0$ by \cite{EL} or by Theorem~\ref{thm:zorich}. So let $q\ge2$. We fix $R\ge q$ so large that $\log(R/q)\ge\ell_0$, with $\ell_0$ from Lemma~\ref{lem:step}. Let $z\in E$, and put $z_i=f^i(z)$. Since $\abs{z_{i+1}}\ge R$, we have $L(z_i)\ge\log(R/q)\ge\ell_0$ for all $i\ge0$. We apply Lemma~\ref{lem:step} at $z_{n-1},z_{n-2},\dots,z_0$, starting with $s=t_0$ at $z_n$ and using at each step the radius obtained in the previous one. Since $q\ge2$, the constants multiply to at most $C^{1+1/q+1/q^2+\cdots}\le C^2$. So for every $n$ there is $r_n\in(0,1]$ with
+Let $q=1$. Then $f$ is conjugate to $\lambda e^z$ with $\lambda\ne0$, and $\meas I(f)=0$ by \cite{EL} or by Theorem~\ref{thm:zorich}. So let $q\ge2$. We fix $R\ge q$ so large that $\log(R/q)\ge\ell_0$, with $\ell_0$ from Lemma~\ref{lem:step}; note that $\ell_0$ does not depend on $E$ or $R$, and that we may take $\ell_0\ge0$. Let $z\in E$, and put $z_i=f^i(z)$. Since $\abs{z_{i+1}}\ge R$, we have $L(z_i)\ge\log(R/q)\ge\ell_0$ for all $i\ge0$. We apply Lemma~\ref{lem:step} at $z_{n-1},z_{n-2},\dots,z_0$, starting with $s=t_0$ at $z_n$ and using at each step the radius obtained in the previous one. Since $q\ge2$, the constants multiply to at most $C^{1+1/q+1/q^2+\cdots}\le C^2$. So for every $n$ there is $r_n\in(0,1]$ with
 \begin{equation}\label{eq:pull}
   \frac{\abs{E\cap\overline D(z,r_n)}}{r_n^2}\le C^2\Bigl(\frac{\abs{E\cap\overline D(z_n,t_0)}}{t_0^2}\Bigr)^{1/q^n}\le C^2\bigl(C'e^{-cL(z_n)}\bigr)^{1/q^n},
 \end{equation}
-where the last estimate is Proposition~\ref{prop:density}.
+where the last estimate is Proposition~\ref{prop:density}, which applies because $t_0\le1\le\rho$ and $L(z_n)\ge0$.
 
 Now let $z$ be a Lebesgue density point of $E$. Then
 \[
   \eta=\inf_{0<r\le1}\frac{\abs{E\cap\overline D(z,r)}}{r^2}>0 .
 \]
-Indeed the quotient is at least $1$ for $r\le r_0$, with some $r_0\in(0,1]$, and hence it is at least $r_0^2$ for $r_0\le r\le1$. So \eqref{eq:pull} gives $cL(z_n)\le\log C'+q^n\log(C^2/\eta)$, and therefore $L(z_n)=O(q^n)$.
+Indeed the quotient is at least $1$ for $r\le r_0$, with some $r_0\in(0,1]$, and hence it is at least $r_0^2$ for $r_0\le r\le1$. Clearly $\eta\le\pi$, and we may assume that $C^2\ge\pi$. So \eqref{eq:pull} gives $cL(z_n)\le\log C'+q^n\log(C^2/\eta)$, and therefore $L(z_n)=O(q^n)$.
 
 If $z\in I(f)$, then $f^k(z)\in E$ for some $k$. Preimages of null sets under $f$ are null sets, so for almost every $z\in I(f)$ there is $k$ such that $f^k(z)$ is a density point of $E$ in $E$. For these $z$ we have $\log\abs{f^{k+n+1}(z)}\le\log q+L(f^{k+n}(z))=O(q^n)$.
 
@@ -477,14 +479,59 @@ The degree $k_n$ of $f^n\colon U_0\to U_n$ tends to infinity. To see this, suppo
 If $U_i$ contains no critical point of $f$, then $f\colon U_i\to U_{i+1}$ is injective. So as $n\to\infty$, the number of $i<n$ for which $U_i$ contains a critical point $c_i$ of $f$ tends to infinity. The orbit of $c_i$ then follows the orbit of $z_i$, with distance less than $t_0$, up to time $n$. So an example with $\meas I(f)>0$ must have critical orbits which pass close to a large number of further critical points, further and further out. If no critical point $c$ with $L(c)$ large exists, for instance if all $b_j$ have the same argument, we get $\meas I(f)=0$. This case is known: the critical values of such a function $f$ are bounded, and there are only finitely many asymptotic values because $f$ has order one. So $f$ is in the Eremenko--Lyubich class.
 \end{remark}
 
+\subsection{Critical values that fall into the sector}\label{sec:critical}
+In some cases outside the Eremenko--Lyubich class the critical values, although unbounded, lie where all terms of $f$ are small. Then $I(f)$ is a null set.
+
+\begin{proposition}\label{prop:deriv}
+Let $f$ be as in Theorem~\ref{thm:expsum}. Suppose that there are $m>0$ and $M,L_1\in\R$ such that $L(f(w))\le M$ for all $w\in\C$ with $L(w)\ge L_1$ and $\abs{f'(w)}<me^{L(w)}$. Then $\meas I(f)=0$.
+\end{proposition}
+
+\begin{proof}
+There is $s\in(0,1]$ such that every $g\in\FF$ with $\abs{g'(0)}\ge m$ satisfies $\abs{g'(\zeta)-g'(0)}\le\frac12\abs{g'(0)}$ for $\abs\zeta<s$. Such a $g$ is injective in $D(0,s)$, because $\re(g'/g'(0))>0$ there, and by Koebe's theorem $g(D(0,s))\supset D(g(0),sm/4)$.
+
+Let $R\ge q$ be so large that $\log(R/q)\ge L_1$, $\log(R/q)>M$ and $smR/(4q)\ge4$, and let $E$ be as above. Let $w\in E$. Since $\abs{f(w)}\ge R$ and $\abs{f(f(w))}\ge R$, we have $L(w)\ge\log(R/q)\ge L_1$ and $L(f(w))\ge\log(R/q)>M$. So $\abs{f'(w)}\ge me^{L(w)}$, that is, $\abs{g_w'(0)}\ge m$. Hence there is a branch $\varphi_w$ of $f^{-1}$, defined and injective on the disc of radius $sme^{L(w)}/4\ge4$ about $f(w)$, with $\varphi_w(f(w))=w$ and with values in $D(w,1)$. By Cauchy's estimate $\abs{\varphi_w'}\le\frac12$ on $D(f(w),2)$.
+
+Let $z\in E\cap I(f)$ and $z_i=f^i(z)$. Then $\Phi_n=\varphi_{z_0}\circ\varphi_{z_1}\circ\dots\circ\varphi_{z_{n-1}}$ is defined and injective on $D(z_n,2)$, $f^n\circ\Phi_n=\mathrm{id}$ and $\Phi_n(z_n)=z$. Let $r_n$ be the supremum of $\abs{\Phi_n'}$ on $D(z_n,1)$, and let $V_n=\Phi_n(D(z_n,1))$. Then $0<r_n\le2^{-n}$ and $V_n\subset\overline D(z,r_n)$. By Koebe's distortion theorem $\abs{\Phi_n'}\ge r_n/81$ on $D(z_n,1)$, and so $\abs{V_n}\ge\pi r_n^2/81^2$. Since $f^n(E)\subset E$, Proposition~\ref{prop:density} gives
+\[
+  \abs{E\cap V_n}\le r_n^2\,\abs{E\cap D(z_n,1)}\le Cr_n^2e^{-cL(z_n)} .
+\]
+Here $L(z_n)\to\infty$, because $\abs{z_{n+1}}\to\infty$. So for large $n$ at least the proportion $\frac12\cdot81^{-2}$ of $\overline D(z,r_n)$ lies outside $E$, and $z$ is not a density point of $E$. By Lebesgue's density theorem $\abs{E\cap I(f)}=0$. For every $z\in I(f)$ there is $k$ with $f^k(z)\in E\cap I(f)$, and preimages of null sets under $f$ are null sets. So $\meas I(f)=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:sector}
+Let $f$ be as in Theorem~\ref{thm:expsum}. Suppose that there are $\delta,\kappa>0$ and $L_0$ such that every critical point $c$ of $f$ with $L(c)\ge L_0$ satisfies
+\[
+  \abs{f(c)}\ge\kappa e^{L(c)}\qquad\text{and}\qquad\re(b_jf(c))\le-\delta\abs{f(c)}\quad\text{for all }j .
+\]
+Then $\meas I(f)=0$.
+\end{corollary}
+
+\begin{proof}
+Let $r\in(0,1]$. No $g'$ with $g\in\FF$ vanishes identically, so by Hurwitz's theorem and compactness there is $m>0$ such that $g'$ has a zero in $D(0,r)$ whenever $g\in\FF$ and $\abs{g'(0)}<m$. Let $L(w)\ge L_0+\beta_1$ and $\abs{f'(w)}<me^{L(w)}$. Then $f$ has a critical point $c$ with $\abs{c-w}<r$, and $L(c)\ge L(w)-\beta_1\ge L_0$. By \eqref{eq:gz} we have $\abs{f(w)-f(c)}\le Cre^{L(w)}$ with $C$ independent of $r$. Hence
+\[
+  \re(b_jf(w))\le-\delta\kappa e^{L(c)}+\beta_1Cre^{L(w)}\le\bigl(-\delta\kappa e^{-\beta_1}+\beta_1Cr\bigr)e^{L(w)}\le0
+\]
+for all $j$, if $r$ is small. So $L(f(w))\le\max_j\log\abs{a_j}$, and Proposition~\ref{prop:deriv} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:two}
+Let $f(z)=a_1e^{b_1z}+a_2e^{b_2z}$ with $a_1a_2\ne0$ and $b_1\ne b_2$. Suppose that $\re\bigl(b_1/(b_2-b_1)\bigr)$ is an integer and that $f$ has a critical value $v$ with $\re(b_1v)<0$ and $\re(b_2v)<0$. Then $\meas I(f)=0$.
+\end{corollary}
+
+\begin{proof}
+The function $f$ tends to $0$ in a sector around the direction of $v$. Let $v=f(c)$ with $f'(c)=0$, and put $\beta_0=b_1/(b_2-b_1)$. The critical points of $f$ are $c_k=c+2\pi ik/(b_2-b_1)$, $k\in\mathbb Z$, and $f(c_k)=ve^{2\pi ik\beta_0}$. As $\re\beta_0\in\mathbb Z$, all critical values are positive multiples of $v$, which gives the second condition of Corollary~\ref{cor:sector}. At a critical point $a_1b_1e^{b_1c_k}=-a_2b_2e^{b_2c_k}$, so $\abs{f(c_k)}=\kappa e^{L(c_k)}$ with $\kappa=\abs{1-b_1/b_2}/\max\{1,\abs{b_1/b_2}\}>0$.
+\end{proof}
+
+If $b_1/b_2$ is not real, then $\im\beta_0\ne0$, the critical values in Corollary~\ref{cor:two} are unbounded, and $f$ is not in the Eremenko--Lyubich class. An example is $f(z)=\lambda(e^z+e^{(1+2\pi i)z})$, for all $\lambda$ in an open sector of opening $\pi-\arctan2\pi$. The function $2e^z\cos z$ is not covered, since there $\re\beta_0=-\frac12$. By \cite{Cui} the null sets $I(f)$ found here have Hausdorff dimension~$2$.
+
 \begin{question}
 Is $\meas I(f)=0$ for every $f$ as in Theorem~\textup{\ref{thm:expsum}}? Is this true for $q=2$?
 \end{question}
 
 \section*{How this paper was made}
-This paper was written by Claude (Anthropic), an AI system, in a working session directed by the author; the author did not write the mathematics. No human expert has checked it. Two further instances of Claude refereed an earlier version, separately and without being told how it was made. They found no error in the theorems or their proofs, and their corrections are included. Two parts were written after these reports: Remark~\ref{rem:wider}, and the last step of the proof of Theorem~\ref{thm:expsum} (Lemmas~\ref{lem:preimage} and~\ref{lem:step}). This step was found when the proof was formalised, and it replaces a longer argument.
+This paper was written by Claude (Anthropic), an AI system, in a working session directed by the author; the author did not write the mathematics. No human expert has checked it. Two further instances of Claude refereed an earlier version, separately and without being told how it was made. They found no error in the theorems or their proofs, and their corrections are included. Two parts were written after these reports: Remark~\ref{rem:wider}, and the last step of the proof of Theorem~\ref{thm:expsum} (Lemmas~\ref{lem:preimage} and~\ref{lem:step}). This step was found when the proof was formalised, and it replaces a longer argument. Two more instances of Claude, working separately, have since refereed the proof of Theorem~\ref{thm:expsum}, including this step. They found no error, and their corrections to the wording are included. Section~\ref{sec:critical} was added last. Two other instances refereed an earlier version of it, separately, and found the statements correct. The proof of Proposition~\ref{prop:deriv} was rewritten for this paper afterwards.
 
-Theorems~\ref{thm:zorich}, \ref{thm:expsum} and~\ref{thm:general} and Corollary~\ref{cor:basin} have also been proved in Lean~4 with Mathlib, by essentially the arguments given here. There the definition of a Zorich map is written out with $h$ bi-Lipschitz from $[-\rho,\rho]^n$ onto the closed upper hemisphere and with the reflections as above. It is checked that the exponential map is an example for $d=2$, so that the known fact $\meas I(\lambda e^z+b)=0$ is included, and that Theorem~\ref{thm:expsum} applies to $f(z)=2e^z\cos z$. In the proof of Proposition~\ref{prop:density} the Lean version averages over small discs in the $\zeta$-plane instead of using Lemma~\ref{lem:compact}\ref{cd}. The remarks have not been formalised. The Lean files are in \cite{Repo}. Theorem~\ref{thm:zorich} is also posted on Prove2Me \cite{P2M}, where the proof was checked again.
+Theorems~\ref{thm:zorich}, \ref{thm:expsum} and~\ref{thm:general} and Corollary~\ref{cor:basin} have also been proved in Lean~4 with Mathlib, by essentially the arguments given here. There the definition of a Zorich map is written out with $h$ bi-Lipschitz from $[-\rho,\rho]^n$ onto the closed upper hemisphere and with the reflections as above. It is checked that the exponential map is an example for $d=2$, so that the known fact $\meas I(\lambda e^z+b)=0$ is included, and that Theorem~\ref{thm:expsum} applies to $f(z)=2e^z\cos z$. In the proof of Proposition~\ref{prop:density} the Lean version averages over small discs in the $\zeta$-plane instead of using Lemma~\ref{lem:compact}\ref{cd}. Proposition~\ref{prop:deriv} and Corollaries~\ref{cor:sector} and~\ref{cor:two} are also proved in Lean, by a longer argument that uses neither Koebe's theorems nor Hurwitz's theorem. The remarks, and the comments after Corollary~\ref{cor:two}, have not been formalised, except that the example there is checked. The Lean files are in \cite{Repo}. Theorem~\ref{thm:zorich} is also posted on Prove2Me \cite{P2M}, where the proof was checked again.
 
 \begin{thebibliography}{99}
 \bibitem{Bergweiler} W. Bergweiler, \emph{Karpi\'nska's paradox in dimension 3}, Duke Math. J. 154 (2010), no. 3, 599--630.

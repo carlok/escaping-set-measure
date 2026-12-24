@@ -18,9 +18,9 @@ Both questions come from the survey of W. Bergweiler and L. Rempe, *The escaping
 - **Question 10.4:** does I(λF) have measure zero for every Zorich map F and every real λ ≠ 0? Yes, by Theorem A.
 - **Question 9.17:** if a sum of exponentials tends to 0 in some sector, does I(f) have measure zero, or at least A(f)? Theorem B gives the statement about A(f). The one about I(f) stays open.
 
-## Not in the paper: escaping sets outside class B
+## Critical values that fall into the sector
 
-Proved in Lean only. No referee has read these results, and there is no written text for them in the paper yet.
+Section 3.5 of the paper gives a short proof of the results below, using Koebe's theorems. The Lean proofs take a longer route that avoids them.
 
 - **`theorem_D_prime`** ([statement](lean/Theorems/ExpSum_Critical.lean), [proof](lean/Solutions/ExpSum/TheoremD.lean)). Let f be a sum of exponentials that tends to 0 in some sector, and let Λ(w) = maxⱼ |aⱼ e^(bⱼw)|. Suppose that there are m > 0, M and L such that Λ(f(w)) ≤ M whenever Λ(w) ≥ L and |f′(w)| < m Λ(w). Then I(f) has measure zero. The proof does not use Koebe's theorem: on the set of points whose orbits stay large, |f′| is large, so f is injective with bounded distortion on discs of a fixed radius, and the pulled-back discs keep their shape.
 - **`family_critical`** ([`CriticalFamily.lean`](lean/Solutions/ExpSum/CriticalFamily.lean)). There is a constant λ₀ such that for every μ with Re μ > 0 and Re((1 + 2πi)μ) > 0, the function μλ₀(eᶻ + e^((1+2πi)z)) has the critical values −μe^(r+k), k = 0, 1, 2, …, for a real constant r. These are unbounded, so the function is not in the Eremenko–Lyubich class B. Its escaping set has measure zero.
@@ -44,7 +44,7 @@ To build the paper, run `latexmk -pdf escaping-measure.tex` in `paper/`.
 
 ## Status
 
-No human expert has checked the paper. Two Claude instances refereed an earlier version, separately. They found no error in the theorems or their proofs, and their corrections are in the text. They worked in the same environment in which the paper was written, so they were not fully blind. Two parts were written after that and have not been refereed: Remark 2.1, and the last step of the proof of Theorem B (Lemmas 3.3 and 3.5). This step was found during the formalisation. It replaces a longer argument, and it is proved in Lean.
+No human expert has checked the paper. Two Claude instances refereed an earlier version, separately. They found no error in the theorems or their proofs, and their corrections are in the text. They worked in the same environment in which the paper was written, so they were not fully blind. The last step of the proof of Theorem B (Lemmas 3.3 and 3.5) was found later, during the formalisation, and replaces a longer argument. It is proved in Lean, and two more Claude instances have refereed it separately and found no error. Section 3.5 was added last: two others refereed an earlier version and found the statements correct, and the proof of its first proposition was rewritten afterwards. Remark 2.1 has not been refereed.
 
 No earlier answers to these questions were found in the sources read. Corrections are welcome as issues.
 
