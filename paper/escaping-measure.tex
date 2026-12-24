@@ -1,0 +1,483 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amssymb,amsthm,mathtools,enumitem}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}
+\theoremstyle{definition}
+\newtheorem{question}[proposition]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\FF}{\mathcal{F}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\meas}{meas}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+
+\title[Measure of escaping sets]{The measure of the escaping set of Zorich maps\\ and of sums of exponentials}
+\author{Carlo Perassi}
+\date{December 2026}
+\subjclass[2020]{Primary 37F10; Secondary 30C65, 30D05}
+\keywords{escaping set, fast escaping set, Zorich map, quasiregular map, exponential sum, Lebesgue measure}
+
+\begin{document}
+
+\begin{abstract}
+We answer a question from the survey of Bergweiler and Rempe on escaping sets, and the weaker part of another. First, let $F$ be a
+Zorich map, the quasiregular analogue of the exponential function in $\R^d$. Then the escaping set of $\lambda F$ has
+Lebesgue measure zero for every real $\lambda\neq0$. More generally let $f=A\circ F+b$, where $A$ is an invertible linear map and $b$ a vector. Then there is $R>0$ such that $\liminf_k\abs{f^k(x)}\le R$ for
+almost every $x$. No smoothness is needed beyond the bi-Lipschitz condition in the
+definition of $F$. Second, let $f(z)=\sum_{j=1}^q a_je^{b_jz}$ be a sum of exponentials that tends to $0$ in some
+sector. Then the fast escaping set of $f$ has measure zero. More precisely, $\log\abs{f^n(z)}=O(q^n)$ for almost every
+$z$ in the escaping set.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a map $f\colon\R^d\to\R^d$ the \emph{escaping set} is
+\[
+  I(f)=\{x\in\R^d:\ \abs{f^k(x)}\to\infty\text{ as }k\to\infty\}.
+\]
+McMullen \cite{McMullen} proved that $I(\sin)$ has positive Lebesgue measure, while a theorem of Eremenko and Lyubich \cite[Theorem~7]{EL} implies that $\meas I(\lambda e^z)=0$ for every
+$\lambda\in\C\setminus\{0\}$. This paper is about two questions in the
+recent survey of Bergweiler and Rempe \cite{BR}, both of which ask whether some class of maps behaves like the
+exponential function in this respect.
+
+\subsection*{Zorich maps}
+Let $d\ge2$, $\rho>0$ and $Q=[-\rho,\rho]^{d-1}$, let $U=\{y\in\R^d:\abs y=1,\ y_d\ge0\}$ be the closed upper
+hemisphere, and let $h\colon Q\to U$ be a bi-Lipschitz homeomorphism. Put $F(x,t)=e^th(x)$ for $x\in Q$ and
+$t\in\R$, and extend $F$ to $\R^d$ by repeated reflection in the faces of the beams in the domain and in the hyperplane $\{y_d=0\}$ in the range.
+The resulting map is quasiregular and is called a \emph{Zorich map} \cite{Bergweiler,Zorich}. For $d=2$, $\rho=\pi/2$ and $h(x)=(\sin x,\cos x)$ it is
+the exponential function, if $(x,t)$ is identified with $t+ix$. Question~10.4 of \cite{BR} asks whether $\meas I(\lambda F)=0$ for every Zorich map $F$ and
+every $\lambda\in\R\setminus\{0\}$.
+
+\begin{theorem}\label{thm:zorich}
+Let $F\colon\R^d\to\R^d$ be a Zorich map, $d\ge2$, let $A\in\mathrm{GL}_d(\R)$ and $b\in\R^d$, and let
+$f=A\circ F+b$. Then there is $R>0$ such that
+\[
+  \liminf_{k\to\infty}\abs{f^k(x)}\le R\qquad\text{for almost every }x\in\R^d .
+\]
+In particular $\meas I(f)=0$.
+\end{theorem}
+
+For $A=\lambda\cdot\mathrm{id}$ and $b=0$ this answers Question~10.4. Tsantaris \cite{Tsantaris} suggested for $d=3$ to regard the maps $A\circ F$ with $A\in\mathrm{GL}_3(\R)$ as the
+analogue of the exponential family. For $d=2$ and $F$ the exponential function they include all maps $\lambda e^z$ with $\lambda\in\C\setminus\{0\}$. He also asked whether, for certain Zorich maps in
+$\R^3$ whose Julia set is the whole space, almost every orbit neither tends to infinity nor is bounded \cite[Question~3]{Tsantaris}. By Theorem~\ref{thm:zorich} almost no orbit tends to infinity. We do not know whether
+almost every orbit is unbounded.
+
+The difficulty is that $h$ is only bi-Lipschitz, so that its Jacobian is a bounded measurable function and nothing more. There
+is then no bounded distortion for the iterates, and the usual argument with density points is not available. Without control of the distortion even a horseshoe may have positive measure \cite{Bowen}. The proof
+in Section~\ref{sec:zorich} replaces it by two estimates of the total volume of the set of points which stay high for ever,
+counted modulo the periods. A Fourier argument shows that this volume is finite. A change of
+variables then shows that it is at most a fixed proportion, less than $1$, of itself. The result holds for a larger class of maps, which need not be continuous; see
+Theorem~\ref{thm:general} and Remark~\ref{rem:wider}. The assumption that $A$ is invertible cannot be omitted; see Remark~\ref{rem:invertible}.
+
+Bergweiler \cite{Bergweiler} showed for $d=3$ that if $a$ is large then $f_a=F-(0,\dots,0,a)$ has an attracting fixed point $\xi$
+such that the set $J$ of points not attracted by $\xi$ is a union of pairwise disjoint hairs, that the set of endpoints
+of these hairs has Hausdorff dimension $d$, and that the rest of $J$ has dimension $1$. This holds for all $d\ge2$; see \cite{BD}. Bergweiler and Ding \cite[Theorem~1.1]{BD} showed moreover that $\{x\in J:\abs{f_a^k(x)}\not\to\infty\}$ has dimension less than $d$ if $a$ is large. So this set has measure zero, and together with Theorem~\ref{thm:zorich} we obtain the following result. We shall also give a direct proof.
+
+\begin{corollary}\label{cor:basin}
+Let $d\ge2$ and let $F$ be a Zorich map. There is $a_0$ such that for $a\ge a_0$ the set $J$ has Lebesgue measure zero. Thus almost every point of
+$\R^d$ is attracted by $\xi$.
+\end{corollary}
+
+\subsection*{Sums of exponentials}
+Let
+\begin{equation}\label{eq:expsum}
+  f(z)=\sum_{j=1}^q a_je^{b_jz},\qquad a_j,b_j\in\C\setminus\{0\},\quad b_1,\dots,b_q\text{ distinct}.
+\end{equation}
+For many choices of the $b_j$ the set $I(f)$, and even the fast escaping set $A(f)$, has positive measure; see \cite[Theorem~9.16]{BR} and the references there. Here
+\[
+  A(f)=\{z:\ \exists\,\ell\in\N\ \forall n\in\N\quad \abs{f^{n+\ell}(z)}\ge M^n(R_0,f)\},
+\]
+where $M(r,f)$ is the maximum modulus, $M^n$ denotes iteration in the first variable, and $R_0$ is so large that
+$M^n(R_0,f)\to\infty$. Question~9.17 of \cite{BR} supposes that $f(z)\to0$ as $\abs z\to\infty$ in some sector, and asks whether this
+implies $\meas I(f)=0$, or at least $\meas A(f)=0$. We prove the second statement, and more.
+
+\begin{theorem}\label{thm:expsum}
+Let $f$ be as in \eqref{eq:expsum} and suppose that there is an open sector $S$ such that $f(z)\to0$ as $\abs z\to\infty$ in $S$. Then
+\[
+  \log\abs{f^n(z)}=O(q^n)\quad(n\to\infty)\qquad\text{for almost every }z\in I(f).
+\]
+In particular $\meas A(f)=0$.
+\end{theorem}
+
+If $f$ is in the Eremenko--Lyubich class then $\meas I(f)=0$ by \cite[Theorem~7]{EL}, but in general the critical values of $f$ are unbounded. An example is $f(z)=2e^z\cos z$. We
+do not know whether $\meas I(f)=0$ for all $f$ in Theorem~\ref{thm:expsum}. The proof shows what an example with
+$\meas I(f)>0$ would have to look like; see Remark~\ref{rem:chain}. By a recent theorem of Cui \cite{Cui} the set $I(f)$ has Hausdorff dimension $2$ for these $f$, and Bergweiler and Cui \cite{BC} constructed entire functions of every positive order whose escaping set has measure zero.
+
+\subsection*{Notation}
+We write $\abs X$ for the Lebesgue measure of a set $X$, and $D(z,r)$ for the open disc of radius $r$ about $z$. The letter $C$ denotes positive constants which may change from line to line; what they depend on is said in each section.
+
+\section{Maps of Zorich type}\label{sec:zorich}
+
+\subsection{The setting}
+Let $n\ge1$ and $d=n+1$. We write points of $\R^d$ as $(x,t)$ with $x\in\R^n$ and $t\in\R$, and call $t$ the
+\emph{height}. Let $P=(0,1]^n$ and
+\[
+  W(v)=(1+\abs v^2)^{-(n+1)/2}\qquad(v\in\R^n).
+\]
+This function is integrable. Let $H=(H',H_d)\colon\R^n\to\R^n\times\R$ be a Borel map which is periodic with respect to $\Z^n$. Put
+$P^+=\{x\in P:H_d(x)>0\}$ and $V(x)=H'(x)/H_d(x)\in\R^n$ for $x\in P^+$. We assume the following.
+\begin{enumerate}[label=(H\arabic*)]
+\item\label{H1} There is $h_1$ with $H_d(x)\le h_1$ for all $x$.
+\item\label{H2} There is $K$ with $\abs{\{x\in P^+:V(x)\in X\}}\le K\int_XW\dd v$ for all Borel sets $X\subset\R^n$.
+\item\label{H3} The number $p=\abs{P^+}$ satisfies $p<1$.
+\end{enumerate}
+The point $V(x)$ is the central projection of $H(x)$ to the hyperplane $\{y_d=1\}$, and $W\dd v$ is the surface measure of the
+open upper hemisphere in the coordinate $v$. So \ref{H2} says that the direction $H(x)/\abs{H(x)}$ has density at most $K$ on this hemisphere. For $b=(b',b_d)\in\R^n\times\R$ we consider
+\begin{equation}\label{eq:f}
+  f(x,t)=e^tH(x)+b .
+\end{equation}
+
+\begin{theorem}\label{thm:general}
+There is a constant $C_n$, depending only on $n$, with the following property. Let $M>b_d+\max\{1,C_nK\}$, and let $E\subset\R^n\times[M,\infty)$ be a measurable set with $f(E)\subset E$ and $E+(\gamma,0)=E$ for all $\gamma\in\Z^n$. Then $\abs E=0$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zorich} from Theorem~\ref{thm:general}]
+Let $n=d-1$. The map $F(\cdot,0)$ is periodic with respect to $4\rho\Z^n$, and $F(x,t)=e^tF(x,0)$. We conjugate $f$ with the
+map $T(x,t)=(4\rho x,t)$. Then $T^{-1}\circ f\circ T$ has the form \eqref{eq:f} with $H(x)=A_1F(4\rho x,0)$ and $A_1=T^{-1}A\in\mathrm{GL}_d(\R)$. Since $\abs{F(\cdot,0)}=1$, \ref{H1} holds.
+
+A cube with side $4\rho$ consists, up to translations by periods, of $2^n$ cubes congruent to $Q$. On half of them $F(\cdot,0)$ is a
+bi-Lipschitz map onto $U$, on the other half onto the lower hemisphere. So a set $X$ in the unit sphere has a preimage in such a cube of measure at most $C\varsigma(X)$, where $\varsigma$ is the surface measure and $C$ depends on $n$, $\rho$ and the bi-Lipschitz constant. The map $w\mapsto A_1w/\abs{A_1w}$ is a diffeomorphism of the sphere. Hence the direction of $H(x)$ has bounded density, and this gives \ref{H2}. Finally $F(\cdot,0)$ is continuous and maps onto the sphere, and the last coordinate of $A_1w$ is negative on an open half-sphere. So $H_d<0$ on a non-empty open set, and \ref{H3} holds.
+
+Let $M$ be as in Theorem~\ref{thm:general} and let $E$ be the set of all $z\in\R^d$ such that $f^k(z)$ has height at least $M$ for all $k\ge0$. This set is closed, $f(E)\subset E$, and $E$ is invariant under translations by periods. So $\abs E=0$.
+
+Preimages of null sets under $F$, and hence under $f$, are null sets. Indeed, for $w=F(x,t)$ we have $\log\abs w=t$ and $w/\abs w=F(x,0)$. So the image of Lebesgue measure on $(\text{period cube})\times\R$ under $(x,t)\mapsto(\log\abs w,w/\abs w)$ is the product of Lebesgue measure and a measure which is at most $C\varsigma$. Hence $\bigcup_kf^{-k}(E)$ is a null set. If $z$ is not in this set, then $f^k(z)$ has height less than $M$ for infinitely many $k$, and for these $k$ we have
+$\abs{f^{k+1}(z)}\le\norm Ae^M+\abs b=:R$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:basin}]
+In \cite[(2.2) and (2.3)]{BD} constants $m<M_0$ depending only on $F$ are fixed. If $a\ge e^{M_0}-m$, then $f_a$ maps the half-space of the points of height at most $M_0$ into the half-space of the points of height at most $m$, where $f_a$ is a contraction. So the points of height at most $M_0$ are attracted by $\xi$, and $J\subset\R^{d-1}\times(M_0,\infty)$. The set $J$ is closed, $f_a(J)\subset J$, and $J$ is invariant under translations by periods. We use the same conjugation as before with $A=\mathrm{id}$. Here $b_d=-a$, so if $a>\max\{1,C_nK\}-M_0$ then Theorem~\ref{thm:general} applies with $M=M_0$ and $E=J$.
+\end{proof}
+
+\begin{remark}\label{rem:wider}
+Theorem~\ref{thm:zorich} holds for all quasiregular maps $F\colon\R^d\to\R^d\setminus\{0\}$ such that $F(x,t)=e^tF(x,0)$ and $F(\cdot,0)$ is periodic with respect to a lattice in $\R^{d-1}$. This includes the maps where the cube $Q$ is replaced by a rectangular box \cite[Remark~1]{Bergweiler}, and those where the hemisphere is replaced by another surface \cite[Section~7]{Tsantaris}. We only have to show that the direction $\Theta(x)=F(x,0)/\abs{F(x,0)}$ has bounded density and that $\Theta$ maps onto the sphere. Let $P'$ be a period parallelepiped, let $X$ be a Borel subset of the sphere and $Z=\{(x,t)\in P'\times(0,1):\Theta(x)\in X\}$. Almost everywhere $\abs F=\abs{\partial_tF}\le\norm{DF}$, and so $\abs F^d\le K_O\det DF$ with the outer dilatation $K_O$. Since $F$ is discrete and open, the number of preimages of a point in $P'\times(0,1)$ is bounded. By the change of variables formula
+\[
+  \abs{\{x\in P':\Theta(x)\in X\}}=\abs Z\le K_O\int_Z\frac{\det DF}{\abs F^d}\dd x\dd t\le C\int_{F(Z)}\frac{\dd y}{\abs y^d}\le C\varsigma(X),
+\]
+because $\abs F$ is bounded above and below on $P'\times(0,1)$. The map $\Theta$ is open since $F$ is open and $F(x,t)=e^tF(x,0)$. Its image is open and compact, so it is the whole sphere. The rest of the proof does not change, except that $\abs{F(\cdot,0)}$ is no longer $1$ but bounded.
+\end{remark}
+
+\begin{remark}\label{rem:invertible}
+Let $F$ be a Zorich map, let $A(y',y_d)=(0,y_d)$, and let $b=(b',0)$ where $b'\in Q$ is the point which $h$ maps to $(0,\dots,0,1)$. Then $f=A\circ F+b$ maps $\R^d$ into the line $\{b'\}\times\R$, and $f(b',t)=(b',e^t)$. So $I(f)=\R^d$.
+\end{remark}
+
+In the rest of this section we prove Theorem~\ref{thm:general}. We write $e(y)=e^{2\pi iy}$ and $\omega(y)=(1+y^2)^{-1}$ for $y\in\R$. The constants $C$ depend only on $n$ in Section~\ref{sec:equi}. Later they may also depend on $K$, $h_1$, $p$ and $b$, but not on $E$.
+
+\subsection{Equidistribution on average}\label{sec:equi}
+Let $\mu$ be the image of Lebesgue measure on $P^+$ under $V$. Then $\mu(\R^n)=p$ and $\mu\le KW\dd v$ by \ref{H2}. We show that for most $s$ the image of $\mu$ under $v\mapsto sv$ is close to $p$ times Lebesgue measure when it is considered modulo $\Z^n$.
+
+\begin{lemma}\label{lem:lattice}
+For $S\ge1$ and $u\in\R^n$
+\[
+  \int_S^{2S}\sum_{\kappa\in\Z^n\setminus\{0\}}\,\prod_{i=1}^n\omega(s\kappa_i-u_i)\dd s\le C .
+\]
+\end{lemma}
+
+\begin{proof}
+For $s\ge1$ and $a\in\R$ we have $\sum_{k\in\Z}\omega(sk-a)\le C$, because the points $sk$ have mutual distance at least $1$. Every $\kappa\ne0$ has a coordinate which is not zero, so the sum is at most $C\sum_i\sum_{k\ne0}\omega(sk-u_i)$. Hence it suffices to bound $\int_S^{2S}\sum_{k\ge1}\omega(sk-a)\dd s$ for $a\in\R$; for $k\le-1$ replace $a$ by $-a$. Substituting $y=sk$ we get
+\[
+  \sum_{k\ge1}\int_S^{2S}\omega(sk-a)\dd s=\sum_{k\ge1}\frac1k\int_{Sk}^{2Sk}\omega(y-a)\dd y=\int_S^\infty \omega(y-a)\sum_{y/(2S)\le k\le y/S}\frac1k\dd y .
+\]
+The inner sum has at most $y/(2S)+1$ terms, each at most $2S/y$. For $y\ge S$ it is therefore at most $3$, and the integral is at most $3\pi$.
+\end{proof}
+
+\begin{lemma}\label{lem:sieve}
+Let $S\ge1$, let $\mathcal K\subset\Z^n\setminus\{0\}$ be finite, and let $b_\kappa$, $\kappa\in\mathcal K$, be bounded measurable functions on $(S,2S]$. Put $J(v)=\int_S^{2S}\sum_\kappa b_\kappa(s)e(s\kappa\cdot v)\dd s$. Then
+\[
+  \int_{\R^n}W(v)\abs{J(v)}^2\dd v\le C\int_S^{2S}\sum_\kappa\abs{b_\kappa(s)}^2\dd s .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $N$ be the integral on the right. For $r>0$ the Fourier transform of $e^{-r\abs v^2}$ is $g_r(u)=(\pi/r)^{n/2}e^{-\pi^2\abs u^2/r}$. We expand the square, integrate over $v$, and use $\abs{b\bar b'}\le\frac12(\abs b^2+\abs{b'}^2)$. This gives
+\begin{align*}
+  \int_{\R^n}e^{-r\abs v^2}\abs{J(v)}^2\dd v
+  &=\int_S^{2S}\!\!\int_S^{2S}\sum_{\kappa,\kappa'}b_\kappa(s)\overline{b_{\kappa'}(s')}\,g_r(s\kappa-s'\kappa')\dd s\dd s'\\
+  &\le N\,\sup_{u\in\R^n}\int_S^{2S}\sum_{\kappa\ne0}g_r(s\kappa-u)\dd s .
+\end{align*}
+Now $e^{-\pi^2y^2/r}\le(1+\pi^2y^2/r)^{-1}\le(1+r)\omega(y)$ for $y\in\R$. By Lemma~\ref{lem:lattice} the right side is at most $C(\pi/r)^{n/2}(1+r)^nN$. Finally
+\[
+  W(v)=\frac1{\Gamma(\frac{n+1}2)}\int_0^\infty r^{(n-1)/2}e^{-r}\,e^{-r\abs v^2}\dd r,
+\]
+and $\int_0^\infty r^{(n-1)/2}e^{-r}r^{-n/2}(1+r)^n\dd r<\infty$.
+\end{proof}
+
+\begin{lemma}\label{lem:mod}
+There is a constant $C_n$ such that $\int G(sv)\dd\mu(v)\le C_nK\int_PG\dd x$ for all $s\ge1$ and all measurable $\Z^n$-periodic functions $G\colon\R^n\to[0,\infty]$.
+\end{lemma}
+
+\begin{proof}
+We have $\int G(sv)\dd\mu(v)\le K\int G(sv)W(v)\dd v=K\int_PG(x)\sum_{\gamma\in\Z^n}s^{-n}W((x+\gamma)/s)\dd x$. Since $W(v)\le CW(v')$ for $\abs{v-v'}\le\sqrt n$, the sum is at most $C\sum_\gamma\int_{\gamma+P}s^{-n}W(y/s)\dd y=C\int W\dd v$.
+\end{proof}
+
+This is the constant $C_n$ in Theorem~\ref{thm:general}.
+
+\begin{proposition}\label{prop:equi}
+Let $S\ge1$, $B>0$, and let $G\colon(S,2S]\times\R^n\to[-B,B]$ be measurable and $\Z^n$-periodic in the second variable. Then
+\[
+  \biggl|\int_S^{2S}\!\!\int_{\R^n}G(s,sv)\dd\mu(v)\dd s-p\int_S^{2S}\!\!\int_PG(s,x)\dd x\dd s\biggr|\le CKB\sqrt S .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $b_\kappa(s)=\int_PG(s,x)e(-\kappa\cdot x)\dd x$ be the Fourier coefficients of $G(s,\cdot)$, and for $N\in\N$ let $G_N(s,x)$ be the sum of $b_\kappa(s)e(\kappa\cdot x)$ over all $\kappa\in\Z^n$ with $\abs\kappa\le N$. The term with $\kappa=0$ contributes the same amount to the two integrals. Let $J_N$ be the function of Lemma~\ref{lem:sieve} for the other terms. By the Cauchy--Schwarz inequality, Lemma~\ref{lem:sieve} and Parseval's identity
+\begin{align*}
+  \Bigl|\int J_N\dd\mu\Bigr|&\le K\int\abs{J_N}W\dd v\le K\Bigl(\int W\dd v\Bigr)^{1/2}\Bigl(\int\abs{J_N}^2W\dd v\Bigr)^{1/2}\\
+  &\le CK\Bigl(\int_S^{2S}\!\!\int_P\abs G^2\dd x\dd s\Bigr)^{1/2}\le CKB\sqrt S .
+\end{align*}
+This proves the claim for $G_N$. By Lemma~\ref{lem:mod} both integrals change by at most $CK\int_S^{2S}\int_P\abs{G-G_N}\dd x\dd s$ when $G$ is replaced by $G_N$; for the second one note that $p\le K\int W\dd v$. This tends to $0$ as $N\to\infty$.
+\end{proof}
+
+\subsection{The transfer inequality}
+From now on $M$ and $E$ are as in Theorem~\ref{thm:general}. Let $G_E(s,x)=\one_E(x+b',s+b_d)$ and
+\[
+  a(s)=\int_PG_E(s,x)\dd x=\abs{\{x\in P:(x,s+b_d)\in E\}}\in[0,1] .
+\]
+The two expressions for $a(s)$ agree since $E$ is periodic. We have $a(s)=0$ for $s<M-b_d$, and in particular for $s\le1$. For $1\le T\le\infty$ let $\mathcal V(T)=\int_1^Ta(s)\dd s$. Then $\mathcal V(\infty)=\abs{E\cap(P\times\R)}$ and $\mathcal V(T)\le T$. Put $\eta=\max\{1,h_1e^{b_d}\}$.
+
+\begin{lemma}\label{lem:transfer}
+For $1\le T\le\infty$
+\[
+  \mathcal V(T)\le\int_{M-b_d}^{\eta e^T}\frac1s\int_{\R^n}G_E(s,sv)\dd\mu(v)\dd s .
+\]
+\end{lemma}
+
+\begin{proof}
+The left side is the measure of the set of all $(x,t)\in E$ with $x\in P$ and $1<t-b_d\le T$. Let $(x,t)$ be in this set and put $s=e^tH_d(x)$. Since $f(x,t)\in E$, we have $s+b_d\ge M$. So $s>0$, $x\in P^+$ and $f(x,t)=(sV(x)+b',s+b_d)$, which means $G_E(s,sV(x))=1$. Moreover $s\le h_1e^{T+b_d}\le \eta e^T$. For fixed $x\in P^+$ we substitute $s$ for $t$. Then $\dd t=\dd s/s$, and the claim follows by integration over $x\in P^+$. The functions which occur here are measurable even if $E$ is only Lebesgue measurable, because by \ref{H2} the preimages of null sets under $(x,s)\mapsto(sV(x)+b',s+b_d)$ are null sets.
+\end{proof}
+
+\subsection{The volume is finite}
+
+\begin{proposition}\label{prop:finite}
+$\mathcal V(\infty)<\infty$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1.} We show that
+\begin{equation}\label{eq:rec}
+  \mathcal V(T)\le p\int_1^{\eta e^T}\frac{a(s)}s\dd s+C\qquad(1\le T<\infty).
+\end{equation}
+Let $X=\eta e^T$. By Lemma~\ref{lem:transfer}, $\mathcal V(T)$ is at most the sum over $i\ge0$ of the integrals of $G(s,sv)$ over $(2^i,2^{i+1}]\times\R^n$ with respect to $\dd s\dd\mu(v)$, where $G(s,x)=s^{-1}\one_{\{s\le X\}}G_E(s,x)$. On $(2^i,2^{i+1}]$ we have $0\le G\le2^{-i}$. So by Proposition~\ref{prop:equi} we may replace $\dd\mu(v)$ by $p$ times the mean over $P$, with an error of at most $CK2^{-i}2^{i/2}$. The sum of these errors is finite.
+
+\emph{Step 2.} Integration by parts gives, for $X\ge1$,
+\begin{equation}\label{eq:parts}
+  \int_1^X\frac{a(s)}s\dd s=\frac{\mathcal V(X)}X+\int_1^X\frac{\mathcal V(u)}{u^2}\dd u\le1+\int_1^X\frac{\mathcal V(u)}{u^2}\dd u .
+\end{equation}
+Fix $s_0\ge1$ and let $\beta=\sup_{T\ge s_0}\mathcal V(T)/T$. Then $\beta\le1$. Let $T\ge s_0$. We use \eqref{eq:rec} and \eqref{eq:parts} with $X=\eta e^T$, and we estimate $\mathcal V(u)\le u$ for $u\le s_0$ and $\mathcal V(u)\le\beta u$ for $u\ge s_0$. This gives
+\[
+  \mathcal V(T)\le p\bigl(1+\log s_0+\beta(T+\log\eta)\bigr)+C\le p\beta T+\log s_0+C .
+\]
+We divide by $T$ and take the supremum over $T\ge s_0$. The result is $(1-p)\beta\le(\log s_0+C)/s_0$. In particular
+\[
+  \mathcal V(s_0)\le\beta s_0\le\frac{\log s_0+C}{1-p}\qquad(s_0\ge1).
+\]
+
+\emph{Step 3.} By Step 2 the integral $\int_1^\infty \mathcal V(u)u^{-2}\dd u$ is finite. So \eqref{eq:rec} and \eqref{eq:parts} show that $\mathcal V$ is bounded.
+\end{proof}
+
+\subsection{The volume is zero}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+We use Lemma~\ref{lem:transfer} with $T=\infty$. By Lemma~\ref{lem:mod} the inner integral is at most $C_nK\,a(s)$ for $s\ge1$. Hence
+\[
+  \mathcal V(\infty)\le\int_{M-b_d}^\infty\frac{C_nK}s\,a(s)\dd s\le\frac{C_nK}{M-b_d}\,\mathcal V(\infty).
+\]
+The factor $C_nK/(M-b_d)$ is less than $1$, and $\mathcal V(\infty)<\infty$ by Proposition~\ref{prop:finite}. Hence $\mathcal V(\infty)=0$. Since $E$ is periodic, $\abs E=0$.
+\end{proof}
+
+\begin{remark}
+Condition \ref{H3} cannot be omitted. If $H_d\ge c$ for some $c>0$, then $f$ maps $(x,t)$ to a point of height at least $ce^t+b_d$, and so the set $E=\R^n\times[M,\infty)$ satisfies $f(E)\subset E$ if $M$ is large. In the proof \ref{H3} is used only to show $\mathcal V(\infty)<\infty$.
+\end{remark}
+
+\begin{remark}
+The error in Proposition~\ref{prop:equi} is smaller than the trivial bound by a factor $\sqrt S$. An estimate for each single $s$ is not to be expected, since the density of $\mu$ is only a bounded measurable function times $W$. The mean over $s$ replaces smoothness.
+\end{remark}
+
+\section{Sums of exponentials}\label{sec:expsum}
+
+Let $f$ be as in Theorem~\ref{thm:expsum}. In this section constants depend only on $f$.
+
+\subsection{Preparations}
+Put $\mathfrak h(\theta)=\max_j\re(b_je^{i\theta})$. We claim that $\mathfrak h<0$ on the set of directions of $S$. If $\mathfrak h(\theta)>0$ for such a direction, then after a small change of $\theta$ the maximum is attained for one $j$ only, and $\abs{f(re^{i\theta})}\to\infty$ as $r\to\infty$, a contradiction. If $\mathfrak h(\theta)=0$, then $\re(b_je^{i\theta})=0$ for some $j$. Since $b_j\ne0$, this is positive for directions close to $\theta$ on one side, and we are in the first case.
+
+Conjugating $f$ with a rotation, which changes $a_j$ and $b_j$ but not their number, we may assume that the negative real axis is a direction in $S$. Then $\re b_j>0$ for all $j$. Put $\beta=\min_j\re b_j>0$ and $\beta_1=\max_j\abs{b_j}$, and let
+\[
+  L(z)=\max_j\bigl(\re(b_jz)+\log\abs{a_j}\bigr).
+\]
+Then $\abs f\le qe^L$, the function $L$ is Lipschitz with constant $\beta_1$, and for each $y$ the function $x\mapsto L(x+iy)$ increases with slope at least $\beta$. In particular, for $r>0$ and $u<v$,
+\begin{equation}\label{eq:strip}
+  \abs{\{z\in D(0,r):u\le L(z)\le v\}}\le\frac{2r(v-u)}\beta .
+\end{equation}
+Fix $\alpha>0$ such that $\abs f<1$ on $\{z:\abs{\arg(-z)}<2\alpha,\ \abs z>R_1\}$ for some $R_1$, and let $S'=\{z\neq0:\abs{\arg(-z)}<\alpha\}$.
+
+Let $\FF$ be the set of all functions $g(\zeta)=\sum_jc_je^{b_j\zeta}$ with $\max_j\abs{c_j}=1$. It is compact for locally uniform convergence. For every $z\in\C$ we have
+\begin{equation}\label{eq:gz}
+  f(z+\zeta)=e^{L(z)}g_z(\zeta)\quad\text{with }g_z\in\FF .
+\end{equation}
+The functions $1,e^{b_1\zeta},\dots,e^{b_q\zeta}$ are linearly independent solutions of a linear differential equation of order $q+1$ with constant coefficients. So for $g\in\FF$ and $w\in\C$ the function $g-w$ is not identically zero, and its zeros have multiplicity at most $q$. We shall use the following consequences of compactness.
+
+\begin{lemma}\label{lem:compact}
+There are $\rho\ge1$, $t_0\in(0,1]$, $\delta_1,\theta,c>0$ and $C$ such that for all $g\in\FF$ the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item\label{ca} $\abs{\{\zeta\in D(0,\rho):g(\zeta)\in S',\ \abs{g(\zeta)}>\theta\}}\ge\theta\,\abs{D(0,\rho)}$.
+\item\label{cb} $\abs{\{\zeta\in D(0,\rho+1):\abs{g'(\zeta)}<\eps\}}\le C\eps^c$ for $\eps>0$.
+\item\label{cc} $\abs{\{\zeta\in D(0,\rho+1):g(\zeta)\in X\}}\le C\abs X^c$ for measurable $X\subset\C$.
+\item\label{cd} $\abs{\{\zeta\in D(0,\rho):g(\zeta)\in X\}}\le\abs{\{\zeta\in D(0,\rho):g(\zeta)+\tau\in X\}}+C\abs\tau^c$ for measurable $X\subset\C$ and $\tau\in\C$.
+\item\label{ce} For every $w\in\C$ the function $g-w$ has at most $q$ zeros in $D(0,t_0)$, counted with multiplicity.
+\item\label{cf} There is $t\in(0,t_0)$ with $\abs{g(\zeta)-g(0)}\ge\delta_1$ for $\abs\zeta=t$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\ref{ca} Every $g\in\FF$ is a non-constant entire function, so $g(\C)$ is dense and $g$ takes a value in the open set $S'$. The measure of $\{\zeta\in D(0,r):g(\zeta)\in S',\abs{g(\zeta)}>\theta\}$ is lower semicontinuous in $g$, so a finite covering of $\FF$ gives $\rho$ and $\theta$.
+
+\ref{cb} Let $g_0\in\FF$. Choose $r\in(\rho+1,\rho+2)$ such that $g_0'$ has no zero on $\abs\zeta=r$, and let $k$ be the number of its zeros in $D(0,r)$. For $g\in\FF$ near $g_0$, $g'$ also has $k$ zeros $\zeta_1,\dots,\zeta_k$ in $D(0,r)$, and by the minimum principle $\abs{g'(\zeta)}\ge c\prod_i\abs{\zeta-\zeta_i}$ there. So $\abs{g'}<\eps$ implies $\abs{\zeta-\zeta_i}\le C\eps^{1/k}$ for some $i$. If $k=0$, then $\abs{g'}\ge c$. Use compactness.
+
+\ref{cc} The number of solutions of $g(\zeta)=w$ in $D(0,\rho+1)$ is bounded, uniformly in $g$ and $w$, by compactness. So the measure in question is at most $C\eps^c+C\eps^{-2}\abs X$ for all $\eps>0$. Take $\eps=\abs X^{1/4}$ if $\abs X\le1$; for $\abs X>1$ the claim is trivial.
+
+\ref{cd} Replacing $X$ by $X+\tau$ and $\tau$ by $-\tau$, we see that it is equivalent to prove that $\abs{\{g+\tau\in X\}}\le\abs{\{g\in X\}}+C\abs\tau^c$. We may assume that $\abs\tau$ is small. Let $\eps=\abs\tau^{1/4}$ and $G=\{\zeta\in D(0,\rho):\abs{g'(\zeta)}\ge\eps\}$. Since $\abs{g''}\le C$ on $D(0,\rho+1)$, there is $c'>0$ such that for $\zeta\in G$ the function $g$ is injective on $D(\zeta,c'\eps)$ and the image of $D(\zeta,C\abs\tau/\eps)$ contains $g(\zeta)+\tau$. Let $\zeta^*$ be the point in this disc with $g(\zeta^*)=g(\zeta)+\tau$. The map $\zeta\mapsto\zeta^*$ is locally holomorphic with derivative $g'(\zeta)/g'(\zeta^*)=1+O(\abs\tau\eps^{-2})$. It is injective on $G$: if $\zeta_1^*=\zeta_2^*$, then $g(\zeta_1)=g(\zeta_2)$ and $\abs{\zeta_1-\zeta_2}\le2C\abs\tau/\eps<c'\eps$, so $\zeta_1=\zeta_2$. Therefore
+\begin{align*}
+  \abs{\{\zeta\in G:g(\zeta)+\tau\in X\}}&\le(1+C\abs\tau\eps^{-2})\,\abs{\{\zeta\in D(0,\rho+C\abs\tau/\eps):g(\zeta)\in X\}}\\
+  &\le\abs{\{\zeta\in D(0,\rho):g(\zeta)\in X\}}+C\abs\tau^{1/2}.
+\end{align*}
+Finally $\abs{D(0,\rho)\setminus G}\le C\abs\tau^{c/4}$ by \ref{cb}.
+
+\ref{ce} Let $g_0\in\FF$ and $w_0\in\C$. There is $r>0$ such that $g_0-w_0$ has no zeros in $\overline{D(0,r)}$ except possibly at $0$, where the multiplicity is at most $q$. By Hurwitz's theorem $g-w$ has at most $q$ zeros in $D(0,r)$ for $(g,w)$ near $(g_0,w_0)$. For $w$ outside a compact set there are no zeros in $D(0,1)$. Use compactness.
+
+\ref{cf} For $g_0\in\FF$ choose $t\in(0,t_0)$ such that $g_0-g_0(0)$ has no zero on $\abs\zeta=t$, and use compactness.
+\end{proof}
+
+\subsection{The set of points that stay large has small density}
+Let $R\ge q$ and
+\[
+  E=\{z\in\C:\abs{f^k(z)}\ge R\text{ for all }k\ge0\}.
+\]
+This is a closed set with $f(E)\subset E$. For $z\in\C$ let
+\[
+  \varrho(z)=\frac{\abs{E\cap D(z,\rho)}}{\abs{D(0,\rho)}},\qquad\sigma(\ell)=\sup\{\varrho(z):L(z)\ge\ell\}.
+\]
+
+\begin{proposition}\label{prop:density}
+There are $c>0$ and $C$ with $\sigma(\ell)\le Ce^{-c\ell}$ for all $\ell\ge0$.
+\end{proposition}
+
+\begin{proof}
+Let $z\in\C$ with $\ell=L(z)$ large, and put $\Lambda=e^\ell$ and $g=g_z$. If $z+\zeta\in E$ then $\Lambda g(\zeta)=f(z+\zeta)\in E$. We apply Lemma~\ref{lem:compact}\ref{cd} with $X=\Lambda^{-1}E$ and $\tau=\tau'/\Lambda$, and average over $\tau'\in D(0,\rho)$. This gives
+\[
+  \abs{E\cap D(z,\rho)}\le\abs{\{\zeta\in D(0,\rho):\Lambda g(\zeta)\in E\}}\le\int_{D(0,\rho)}\varrho(\Lambda g(\zeta))\dd\zeta+C\Lambda^{-c}.
+\]
+We divide $D(0,\rho)$ into three parts, according to the position of $w=\Lambda g(\zeta)$.
+
+(1) $g(\zeta)\in S'$ and $\abs{g(\zeta)}>\theta$. By Lemma~\ref{lem:compact}\ref{ca} this part has measure at least $\theta\abs{D(0,\rho)}$. If $\Lambda$ is large, then $D(w,\rho)\subset\{\abs{\arg(-z)}<2\alpha,\abs z>R_1\}$. There $\abs f<1\le R$, so $D(w,\rho)$ does not meet $E$ and $\varrho(w)=0$.
+
+(2) $L(w)\le\Lambda^{1/2}$ and we are not in case (1). If $\varrho(w)\ne0$, then $D(w,\rho)$ contains a point $w'$ with $q\le R\le\abs{f(w')}\le qe^{L(w')}$, and so $L(w)\ge-\beta_1\rho$. Also $\abs w\le C\Lambda$. By \eqref{eq:strip} the set of these $w$ has area at most $C\Lambda^{3/2}$, and by Lemma~\ref{lem:compact}\ref{cc} the corresponding $\zeta$ form a set of measure at most $C\Lambda^{-c/2}$.
+
+(3) $L(w)>\Lambda^{1/2}$. Then $\varrho(w)\le\sigma(\Lambda^{1/2})$.
+
+Altogether $\varrho(z)\le(1-\theta)\sigma(e^{\ell/2})+Ce^{-c\ell}$ with a new $c>0$. Since $\sigma$ is non-increasing, it follows that $\sigma(\ell)\le(1-\theta)\sigma(e^{\ell/2})+Ce^{-c\ell}$ for $\ell\ge\ell_1$, where $\ell_1$ is such that also $e^{\ell/2}\ge2\ell$ for $\ell\ge\ell_1$. Iterating $\sigma(\ell)\le(1-\theta)\sigma(2\ell)+Ce^{-c\ell}$ we obtain $\sigma(\ell)\le C\theta^{-1}e^{-c\ell}$ for $\ell\ge\ell_1$. For $\ell<\ell_1$ use $\sigma\le1$.
+\end{proof}
+
+\subsection{Pulling back small sets by maps of large degree}
+
+\begin{lemma}\label{lem:proper}
+There are absolute constants $c>0$ and $C$ with the following property. Let $U\subset\C$ be a bounded simply connected domain, $z_0\in U$, and let $\varphi\colon U\to\D$ be a proper holomorphic map of degree $k$ with $\varphi(z_0)=0$. Then there is $r>0$ with $D(z_0,r)\subset U$ such that for every measurable $X\subset\D$ with $\abs X<1$
+\[
+  \abs{\varphi^{-1}(X)\cap D(z_0,r)}\le C\abs X^{c/k}\,r^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+If $\abs X=0$ then $\varphi^{-1}(X)$ is a null set. So let $\abs X>0$. Let $\psi\colon\D\to U$ be conformal with $\psi(0)=z_0$, and let $r=\abs{\psi'(0)}/32$. By Koebe's theorems $D(z_0,r)\subset\psi(D(0,\frac18))$ and $\abs{\psi'}\le C\abs{\psi'(0)}$ on $D(0,\frac18)$. Let $\mathcal B=\varphi\circ\psi$. It is a finite Blaschke product of degree $k$ with $\mathcal B(0)=0$. It suffices to show that
+\[
+  Y=\{\zeta\in D(0,\tfrac18):\mathcal B(\zeta)\in X\}\quad\text{satisfies}\quad\abs Y\le C\abs X^{c/k}.
+\]
+
+First we show that for $0<\delta<1$
+\begin{equation}\label{eq:cartan}
+  \abs{\{\zeta\in D(0,\tfrac18):\abs{\mathcal B'(\zeta)}<\delta\}}\le C\delta^{c/k}.
+\end{equation}
+For $a\in\D$ the mean of $\log\abs{(\zeta-a)/(1-\bar a\zeta)}$ over the circle $\abs\zeta=\frac18$ is $\max(\log\frac18,\log\abs a)\ge\log\frac18$. Hence the mean of $\log\abs{\mathcal B}$ over this circle is at least $-k\log8$, and $\abs{\mathcal B}\ge8^{-k}$ at some point of the circle. Since $\mathcal B(0)=0$, we have $\abs{\mathcal B'}\ge8\cdot8^{-k}$ at some point of the closed radius to this point, and so there is $\zeta_0\in D(0,\frac18)$ with $\abs{\mathcal B'(\zeta_0)}\ge8^{-k}$. On $D(0,\frac12)\supset D(\zeta_0,\frac38)$ we have $\abs{\mathcal B'}\le\frac43$. By Jensen's formula $\mathcal B'$ has $N\le Ck$ zeros $a_1,\dots,a_N$ in $D'=D(\zeta_0,\frac5{16})$. Write $\mathcal B'=\mathcal B_1\,\kappa$, where $\mathcal B_1$ is the Blaschke product for the disc $D'$ with these zeros. Then $\kappa$ has no zeros in $D'$, $\abs\kappa\le\frac43$, and $\abs{\kappa(\zeta_0)}\ge8^{-k}$. By Harnack's inequality for $\log(4/(3\abs\kappa))$ we have $\abs\kappa\ge e^{-Ck}$ on $D(\zeta_0,\frac14)\supset D(0,\frac18)$. Moreover $\abs{\mathcal B_1(\zeta)}\ge\prod_i\abs{\zeta-a_i}$, because the radius of $D'$ is less than $\frac12$. So $\abs{\mathcal B'(\zeta)}<\delta$ implies $\prod_i\abs{\zeta-a_i}<e^{Ck}\delta$. If $e^{Ck}\delta\ge1$, then $\delta^{c/k}$ is bounded below and \eqref{eq:cartan} is trivial. If $e^{Ck}\delta<1$, then there is nothing to show for $N=0$, and for $N\ge1$ Cartan's lemma \cite[Lecture~11]{Levin} bounds the measure by $C(e^{Ck}\delta)^{2/N}$. This is at most $C\delta^{c/k}$, because $N\le Ck$ and $e^{Ck}\delta<1$.
+
+Every value is taken by $\mathcal B$ at most $k$ times, so $\int_Y\abs{\mathcal B'}^2\le k\abs X$. Together with \eqref{eq:cartan} for $\delta=\abs X^{1/4}$ this gives
+\[
+  \abs Y\le C\abs X^{c/(4k)}+k\abs X^{1/2}.
+\]
+If $\log(1/\abs X)\ge k$, then $k\abs X^{1/2}\le C\abs X^{1/4}$. Otherwise $\abs X^{c/k}$ is bounded below and the claim is trivial.
+\end{proof}
+
+\begin{remark}
+The example $\varphi(z)=z^k$ shows that the exponent $c/k$ has the right order. For monic polynomials $p$ of degree $k$ Crane \cite{Crane} proved the sharp inequality $\abs{p^{-1}(X)}\le\pi(\abs X/\pi)^{1/k}$ for all measurable sets $X$, and he asked for the sharp analogue for Blaschke products. Kalaj \cite{Kalaj} proved $\abs{\{z\in\D:\abs{\mathcal B(z)}<t\}}\le\pi t^{2/k}$ for Blaschke products $\mathcal B$ of degree $k$. Lemma~\ref{lem:proper} is not sharp, but it holds for all sets $X$ and all proper maps.
+\end{remark}
+
+\subsection{Proof of Theorem~\ref{thm:expsum}}
+We fix $R\ge q$ so large that $L(z)\ge\log(R/q)$ implies $e^{L(z)}>t_0/\delta_1$, with the constants of Lemma~\ref{lem:compact}. Let $z\in E$ be a Lebesgue density point of $E$, and put $z_i=f^i(z)$. Since $\abs{z_{i+1}}\ge R$, we have $L(z_i)\ge\log(R/q)$ for all $i\ge0$. We claim that
+\begin{equation}\label{eq:claim}
+  \limsup_{n\to\infty}q^{-n}L(z_n)<\infty .
+\end{equation}
+
+Fix $n$. Let $U_n=D(z_n,t_0)$, and for $i=n-1,\dots,0$ let $U_i$ be the component of $f^{-1}(U_{i+1})$ that contains $z_i$. We show by induction that $U_i\subset D(z_i,t_0)$, that $U_i$ is simply connected, and that $f\colon U_i\to U_{i+1}$ is proper of degree at most $q$. In the coordinate $\zeta$ given by \eqref{eq:gz} with $z=z_i$, the set $U_i$ corresponds to a connected subset of $\{\abs{g(\zeta)-g(0)}<t_0e^{-L(z_i)}\}$ which contains $0$, because $U_{i+1}\subset D(z_{i+1},t_0)$. Since $t_0e^{-L(z_i)}<\delta_1$, Lemma~\ref{lem:compact}\ref{cf} shows that it is contained in a disc $D(0,t)$ with $t<t_0$. So $U_i$ is relatively compact in $D(z_i,t_0)$ and $f\colon U_i\to U_{i+1}$ is proper. It has degree at most $q$ by \ref{ce}. To see that $U_i$ is simply connected, let $\gamma\subset U_i$ be a Jordan curve with interior $G$. The bounded open set $f(G)$ has its boundary in $f(\gamma)$. So it is contained in the union of $f(\gamma)$ and the bounded components of $\C\setminus f(\gamma)$, and this union is contained in $U_{i+1}$ since $U_{i+1}$ is simply connected. Hence $G\subset U_i$.
+
+Hence $f^n\colon U_0\to D(z_n,t_0)$ is proper of degree $k\le q^n$. Since $f^n(E)\subset E$, Lemma~\ref{lem:proper} applied to $\varphi=(f^n-z_n)/t_0$ and $X=\{(w-z_n)/t_0:w\in E\cap D(z_n,t_0)\}$ gives $r_n\le1$ with
+\[
+  \frac{\abs{E\cap D(z,r_n)}}{r_n^2}\le C\Bigl(\frac{\abs{E\cap D(z_n,t_0)}}{t_0^2}\Bigr)^{c/q^n}\le C\exp\bigl(-c\,q^{-n}L(z_n)\bigr)
+\]
+if $L(z_n)$ is large, with new constants $c$ and $C$. Here we have used Proposition~\ref{prop:density} and $t_0\le\rho$. If $L(z_n)$ is large then $\abs X<1$, and so we may replace $c/k$ by the smaller exponent $c/q^n$. If \eqref{eq:claim} fails, then the right side tends to $0$ along a sequence of values of $n$. Passing to a subsequence we may assume that $r_n\to r_\infty\in[0,1]$. If $r_\infty=0$, this contradicts the assumption that $z$ is a density point. If $r_\infty>0$, then $\abs{E\cap D(z,r_\infty/2)}=0$, which contradicts this as well. So \eqref{eq:claim} holds.
+
+If $z\in I(f)$, then $f^k(z)\in E$ for some $k$. Preimages of null sets under $f$ are null sets, so for almost every $z\in I(f)$ there is $k$ such that $f^k(z)$ is a density point of $E$ in $E$. For these $z$ we have $\log\abs{f^{n+1}(z)}\le\log q+L(f^n(z))=O(q^n)$.
+
+Finally, $A(f)\subset I(f)$. There is $c>0$ with $\log M(r,f)\ge cr$ for large $r$, so $\log M^n(R_0,f)$ grows faster than $q^{n+\ell}$ for every $\ell$. Hence $\log\abs{f^n(z)}=O(q^n)$ fails for every $z\in A(f)$, and $\meas A(f)=0$.\qed
+
+\begin{remark}\label{rem:chain}
+Let $z$ be as in the proof and suppose in addition that $z\in I(f)$. Then $L(z_n)\to\infty$, and the proof shows that the degree of $f^n\colon U_0\to D(z_n,t_0)$ tends to $\infty$. If $U_i$ contains no critical point of $f$, then $f\colon U_i\to U_{i+1}$ is injective. So as $n\to\infty$, the number of $i<n$ for which $U_i$ contains a critical point $c_i$ of $f$ tends to infinity. The orbit of $c_i$ then follows the orbit of $z_i$, with distance less than $t_0$, up to time $n$. So an example with $\meas I(f)>0$ must have critical orbits which pass close to a large number of further critical points, further and further out. If no critical point $c$ with $L(c)$ large exists, for instance if all $b_j$ have the same argument, we get $\meas I(f)=0$. This case is known: the critical values of such a function $f$ are bounded, and there are only finitely many asymptotic values because $f$ has order one. So $f$ is in the Eremenko--Lyubich class. For $q=1$ we recover the known fact that $\meas I(\lambda e^z)=0$.
+\end{remark}
+
+\begin{question}
+Is $\meas I(f)=0$ for every $f$ as in Theorem~\textup{\ref{thm:expsum}}? Is this true for $q=2$?
+\end{question}
+
+\section*{How this paper was made}
+This paper was written by Claude (Anthropic), an AI system, in a working session directed by the author; the author did not write the mathematics. No human expert has checked it. Two further instances of Claude refereed an earlier version, separately and without being told how it was made. They found no error in the theorems or their proofs, and their corrections are included. Remark~\ref{rem:wider} was written after these reports.
+
+Theorems~\ref{thm:zorich} and~\ref{thm:general} have also been proved in Lean~4 with Mathlib, by the argument of Section~\ref{sec:zorich}. There the definition of a Zorich map is written out with $h$ bi-Lipschitz from $[-\rho,\rho]^n$ onto the closed upper hemisphere and with the reflections as above. It is checked that the exponential map is an example for $d=2$, so that the known fact $\meas I(\lambda e^z+b)=0$ is included. Corollary~\ref{cor:basin} and Theorem~\ref{thm:expsum} have not been formalised. The Lean files are in \cite{Repo}. Theorem~\ref{thm:zorich} is also posted on Prove2Me \cite{P2M}, where the proof was checked again.
+
+\begin{thebibliography}{99}
+\bibitem{Bergweiler} W. Bergweiler, \emph{Karpi\'nska's paradox in dimension 3}, Duke Math. J. 154 (2010), no. 3, 599--630.
+\bibitem{BC} W. Bergweiler and W. Cui, \emph{Entire functions of small order with escaping sets of measure zero}, arXiv:2612.04909.
+\bibitem{BD} W. Bergweiler and J. Ding, \emph{Non-escaping points of Zorich maps}, Israel J. Math. 243 (2021), no. 1, 27--43.
+\bibitem{Bowen} R. Bowen, \emph{A horseshoe with positive measure}, Invent. Math. 29 (1975), no. 3, 203--204.
+\bibitem{BR} W. Bergweiler and L. Rempe, \emph{The escaping set in transcendental dynamics}, Jahresber. Dtsch. Math.-Ver. 127 (2025), no. 1--4, 1--141; arXiv:2507.11370.
+\bibitem{Crane} E. Crane, \emph{The areas of polynomial images and pre-images}, Bull. London Math. Soc. 36 (2004), no. 6, 786--792.
+\bibitem{Cui} W. Cui, \emph{Hausdorff dimension of escaping sets of entire functions bounded on a curve tending to infinity}, arXiv:2612.39482.
+\bibitem{EL} A. E. Eremenko and M. Yu. Lyubich, \emph{Dynamical properties of some classes of entire functions}, Ann. Inst. Fourier (Grenoble) 42 (1992), no. 4, 989--1020.
+\bibitem{Kalaj} D. Kalaj, \emph{A sharp estimate of area for sublevel-set of Blaschke products}, arXiv:2407.19539.
+\bibitem{Levin} B. Ya. Levin, \emph{Lectures on entire functions}, Translations of Mathematical Monographs, vol. 150, American Mathematical Society, Providence, RI, 1996.
+\bibitem{McMullen} C. McMullen, \emph{Area and Hausdorff dimension of Julia sets of entire functions}, Trans. Amer. Math. Soc. 300 (1987), no. 1, 329--342.
+\bibitem{P2M} C. Perassi, \emph{The escaping set of a Zorich map has measure zero}, statement and proof in Lean~4 on Prove2Me, 2026, \url{https://prove2.me/theorems/c9a704f9-7378-5da4-99fb-751ae5938827}.
+\bibitem{Repo} C. Perassi, \emph{The measure of escaping sets}, source of this paper and Lean files, 2026, \url{https://github.com/carlok/escaping-set-measure}.
+\bibitem{Tsantaris} A. Tsantaris, \emph{Julia sets of Zorich maps}, Ergodic Theory Dynam. Systems 43 (2023), no. 2, 692--728.
+\bibitem{Zorich} V. A. Zorich, \emph{A theorem of M. A. Lavrent'ev on quasiconformal space maps}, Mat. Sb. 74 (1967), 417--433.
+\end{thebibliography}
+
+\end{document}

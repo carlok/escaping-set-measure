@@ -1,0 +1,8 @@
+.DS_Store
+.lake/
+local-packages.json
+paper/*.aux
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out

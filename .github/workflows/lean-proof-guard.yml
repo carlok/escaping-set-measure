@@ -1,0 +1,46 @@
+# Checks of the Lean files, configured by lean-proof-guard.toml. The same full commit of
+# carlok/lean-proof-guard is used in all three places below.
+name: lean-proof-guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    uses: carlok/lean-proof-guard/.github/workflows/guard.yml@a971190cdf4d5f727f3fbd7a7e44608f48c46d2a
+    with:
+      guard_ref: a971190cdf4d5f727f3fbd7a7e44608f48c46d2a
+
+  statements:
+    name: Proved statements match Theorems/
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: carlok/lean-proof-guard
+          ref: a971190cdf4d5f727f3fbd7a7e44608f48c46d2a
+          path: .lean-proof-guard-src
+          persist-credentials: false
+      - name: Move lean-proof-guard out of the project
+        run: mv .lean-proof-guard-src "$RUNNER_TEMP/lean-proof-guard"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: lean
+          build: true
+      - name: Compare each proof with its statement
+        working-directory: lean
+        run: sh check-statements.sh "$RUNNER_TEMP/lean-proof-guard/src/lean_proof_guard/gate.py"

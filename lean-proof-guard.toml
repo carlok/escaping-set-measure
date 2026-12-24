@@ -1,0 +1,20 @@
+# Configuration of the lean-proof-guard checks (.github/workflows/lean-proof-guard.yml);
+# every key and default: https://github.com/carlok/lean-proof-guard/blob/a971190cdf4d5f727f3fbd7a7e44608f48c46d2a/examples/lean-proof-guard.toml
+
+[project]
+lake_package_directory = "lean"
+
+[env_audit]
+# Every declaration of the definitions and of the proofs is audited. Theorems/ is left out on purpose:
+# it holds the statement, with `sorry` as its proof.
+roots = ["Solutions.Zorich.TheoremA", "Solutions.Zorich.Example"]
+module_prefixes = ["Definitions", "Solutions"]
+headline_audit_file = "Audit.lean"
+
+# Both need Lean v4.35 or later. This project stays on v4.33.1, the version Prove2Me uses.
+# check-statements.sh compares the proved statement with the one in Theorems/ instead.
+[comparator]
+enabled = false
+
+[kernel_check]
+enabled = false
