@@ -1,0 +1,30 @@
+# Looks for false, contradictory or broken statements in lean/Theorems. It only reads the
+# repository. The same full commit of carlok/lean-janitor is used in both places below.
+name: lean-janitor
+
+on:
+  pull_request:
+    paths:
+      - "lean/Theorems/**"
+      - "lean/Definitions/**"
+      - "lean/lakefile.toml"
+      - "lean/lean-toolchain"
+      - ".github/workflows/lean-janitor.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  janitor:
+    uses: carlok/lean-janitor/.github/workflows/janitor.yml@3b489567213279fe5879bbe8a6bbf6cda62d213e
+    with:
+      janitor_ref: 3b489567213279fe5879bbe8a6bbf6cda62d213e
+      directory: lean
+      files: "lean/Theorems/*.lean"
+      options: autoImplicit=false
+      changed-only: false
