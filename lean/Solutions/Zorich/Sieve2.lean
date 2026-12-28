@@ -55,7 +55,7 @@ lemma weight_schur (b : α → ℂ) (hb : Measurable b) {B : ℝ} (hB : ∀ x, �
         (continuous_q.measurable.comp (((measurable_pi_apply i).comp hξ).sub_const _)).aestronglyMeasurable) 1
         (Filter.Eventually.of_forall fun x => ?_)
       rw [Real.norm_of_nonneg (Finset.prod_nonneg fun i _ => q_nonneg _)]
-      exact Finset.prod_le_one (fun i _ => q_nonneg _) fun i _ => q_le_one _
+      exact Finset.prod_le_one₀ (fun i _ => q_nonneg _) fun i _ => q_le_one _
     calc ∫ x, gHat r (ξ x - u) ∂ν ≤ ∫ x, (π / r) ^ ((Fintype.card ι : ℝ) / 2) * (1 + r) ^ Fintype.card ι *
           ∏ i, q (ξ x i - u i) ∂ν :=
           integral_mono_of_nonneg (Filter.Eventually.of_forall fun x => gHat_nonneg hr _)
@@ -95,7 +95,7 @@ lemma weight_schur (b : α → ℂ) (hb : Measurable b) {B : ℝ} (hB : ∀ x, �
             (r ^ (hd ι - 1) * rexp (-((1 + sq v) * r)) * ‖J v‖ ^ 2) := by
           refine lintegral_lintegral_swap ?_
           refine Measurable.aemeasurable ?_
-          refine ENNReal.measurable_ofReal.comp (((measurable_snd.pow_const _).mul ?_).mul ?_)
+          refine ENNReal.measurable_ofReal.comp (((measurable_snd.pow_const _).fun_mul ?_).fun_mul ?_)
           · exact Real.measurable_exp.comp
               (((measurable_const.add (hsqm.comp measurable_fst)).mul measurable_snd).neg)
           · exact (hmJ.measurable.norm.pow_const 2).comp measurable_fst

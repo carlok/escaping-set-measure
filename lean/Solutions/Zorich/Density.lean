@@ -181,7 +181,7 @@ lemma volume_Zc {r : ℝ} (hr : 0 ≤ r) {X : Set (ι → ℝ)} (hX : Measurable
                 rw [← ENNReal.ofReal_mul (by positivity), ← ENNReal.ofReal_mul (by positivity), ← W_eq v]
                 congr 1; rw [hc, ← hn]; simp only [mul_pow, pow_succ]; ring
         · rw [indicator_of_notMem hv]
-          have : ∀ s, F (s, v) = 0 := fun s => indicator_of_notMem (fun h => hv h.1) _
+          have : ∀ s, F (s, v) = 0 := fun s => indicator_of_notMem (show (s, v) ∉ D from fun h => hv h.1) _
           simp [this]
     _ = _ := by
         have hWm : Measurable (fun v : ι → ℝ => ENNReal.ofReal (W v)) :=

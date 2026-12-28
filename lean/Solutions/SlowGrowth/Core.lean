@@ -189,7 +189,8 @@ theorem core (hf : Differentiable ℂ f) (h0 : f 0 ≠ 0) {C : ℝ} {b : ℕ} (h
     · exact absurd hb (not_lt.mpr h4.2)
   have hpull' : ∀ E, MeasurableSet E → la {z | Real.exp m ≤ ‖z‖ ∧ z ∉ pit f a q ∧ f z ∈ E} ≤
       ENNReal.ofReal (1 / (2 * β ^ (q + 1))) * la E := fun E hE =>
-    (measure_mono (show _ ⊆ {z | Real.exp m ≤ ‖z‖ ∧ z ∉ bad f a (1 / 10) ∧ f z ∈ E} from
+    (measure_mono (show {z | Real.exp m ≤ ‖z‖ ∧ z ∉ pit f a q ∧ f z ∈ E} ⊆
+        {z | Real.exp m ≤ ‖z‖ ∧ z ∉ bad f a (1 / 10) ∧ f z ∈ E} from
       fun z hz => ⟨hz.1, hbp z hz.1 hz.2.1, hz.2.2⟩)).trans (hpull m (by linarith) E hE)
   intro S hS
   have := hits (P := fun S => C * (1 + S) ^ b + S + 1) (ℓ := ℓ) (β := β ^ (q + 1)) (κ := 1 / (2 * β ^ (q + 1)))

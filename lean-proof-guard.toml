@@ -13,7 +13,7 @@ roots = ["Solutions.Zorich.TheoremA", "Solutions.Zorich.Corollary", "Solutions.Z
 module_prefixes = ["Definitions", "Solutions"]
 headline_audit_file = "Audit.lean"
 
-# Both need Lean v4.35 or later. This project stays on v4.33.1, the version Prove2Me uses.
+# Both need Lean v4.35 or later. This project is on v4.37.1 but has not been set up for them.
 # check-statements.sh compares the proved statements with those in Theorems/ instead.
 [comparator]
 enabled = false

@@ -43,7 +43,7 @@ lemma quot_log {f : ℂ → ℂ} (hf : Differentiable ℂ f) (h0 : f 0 ≠ 0) (F
     have hz' : ‖z‖ = 4 * ρ := by simpa using hz
     have h1 : 1 ≤ ‖∏ y ∈ F, (1 - z / (y:ℂ)) ^ analyticOrderNatAt f y‖ := by
       rw [norm_prod]
-      refine (Finset.prod_const_one (s := F)).symm.le.trans (Finset.prod_le_prod (fun _ _ => zero_le_one) fun y hy => ?_)
+      refine (Finset.prod_const_one (s := F)).symm.le.trans (Finset.prod_le_prod₀ (fun _ _ => zero_le_one) fun y hy => ?_)
       rw [norm_pow]
       refine one_le_pow₀ ?_
       have h2 : 4 ≤ ‖z / (y:ℂ)‖ := by
@@ -261,9 +261,9 @@ theorem factored (hf : Differentiable ℂ f) (h0 : f 0 ≠ 0) (hC : 1 ≤ C) (H 
       have hLd : DifferentiableAt ℂ (L n) z := (hL n).differentiableAt (isOpen_ball.mem_nhds hz1)
       have h8 : logDeriv f z = ∑ i ∈ levJ hf h0 n, (z - root i)⁻¹ + deriv (L n) z := by
         rw [logDeriv_apply, h7.deriv_eq, h7.eq_of_nhds, ← logDeriv_apply,
-          logDeriv_mul (f := fun w => f 0 * (∏ i ∈ levJ hf h0 n, (1 - w / root i))) (g := fun w => exp (L n w)) z
+          logDeriv_fun_mul (f := fun w => f 0 * (∏ i ∈ levJ hf h0 n, (1 - w / root i))) (g := fun w => exp (L n w)) z
             (mul_ne_zero h0 h6) (Complex.exp_ne_zero _) (by fun_prop) hLd.cexp,
-          logDeriv_const_mul _ _ h0, logDeriv_prod (fun i _ => hne1 z hz i) (fun i _ => by fun_prop)]
+          logDeriv_const_mul _ _ h0, logDeriv_fun_prod (fun i _ => hne1 z hz i) (fun i _ => by fun_prop)]
         congr 1
         · refine Finset.sum_congr rfl fun i _ => ?_
           have h9 : deriv (fun w => 1 - w / root i) z = -(root i)⁻¹ := by

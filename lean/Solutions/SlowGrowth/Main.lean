@@ -57,9 +57,11 @@ lemma la_translate (p : ℂ) (B : Set ℂ) : la {z | ‖p‖ ≤ ‖z‖ ∧ 0 <
   have hBm : MeasurableSet B' := measurableSet_toMeasurable _ _
   set A := {z : ℂ | (‖p‖ ≤ ‖z‖ ∧ 0 < ‖z‖ ∧ 0 < ‖z - p‖) ∧ z - p ∈ B'} with hA
   have hAm : MeasurableSet A :=
-    ((measurableSet_le measurable_const measurable_norm).inter ((measurableSet_lt measurable_const measurable_norm).inter
-      (measurableSet_lt measurable_const (measurable_id.sub_const p).norm))).inter ((measurable_id.sub_const p) hBm)
-  refine (measure_mono (show _ ⊆ A from fun z hz => ⟨⟨hz.1, hz.2.1, hz.2.2.1⟩, subset_toMeasurable _ _ hz.2.2.2⟩)).trans ?_
+    ((measurableSet_le (measurable_const (a := ‖p‖)) measurable_norm).inter
+      ((measurableSet_lt (measurable_const (a := (0:ℝ))) measurable_norm).inter
+        (measurableSet_lt (measurable_const (a := (0:ℝ))) (measurable_id.sub_const p).norm))).inter
+          ((measurable_id.sub_const p) hBm)
+  refine (measure_mono (show {z | ‖p‖ ≤ ‖z‖ ∧ 0 < ‖z‖ ∧ 0 < ‖z - p‖ ∧ z - p ∈ B} ⊆ A from fun z hz => ⟨⟨hz.1, hz.2.1, hz.2.2.1⟩, subset_toMeasurable _ _ hz.2.2.2⟩)).trans ?_
   rw [← measure_toMeasurable B, ← hB']
   unfold la
   rw [withDensity_apply _ hAm, withDensity_apply _ hBm]

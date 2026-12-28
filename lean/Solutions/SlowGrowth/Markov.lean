@@ -78,7 +78,7 @@ theorem markov (ha : ∀ i, a i ≠ 0) (h : Summable fun i => ‖a i‖⁻¹) (h
     · simp only [if_pos h1, if_pos h1.2, if_neg (not_le.mpr h1.1), sub_zero, ENNReal.ofReal_one, mul_one]
       exact lint_la_inv (a i) s
     · simp [if_neg h1]
-  have hm : Measurable fun z => ∑' i, ENNReal.ofReal (ker a s z i) := Measurable.ennreal_tsum hkm
+  have hm : Measurable fun z => ∑' i, ENNReal.ofReal (ker a s z i) := Measurable.tsum hkm
   have h2 := mul_meas_ge_le_lintegral (μ := la.restrict (ann s (s + 1))) hm (ENNReal.ofReal t)
   have h3 : la {z | z ∈ ann s (s + 1) ∧ t ≤ G a s z} ≤
       (la.restrict (ann s (s + 1))) {z | ENNReal.ofReal t ≤ ∑' i, ENNReal.ofReal (ker a s z i)} := by

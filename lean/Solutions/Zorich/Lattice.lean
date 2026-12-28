@@ -17,7 +17,7 @@ lemma q_le_one (y : ℝ) : q y ≤ 1 := by
 lemma q_neg (y : ℝ) : q (-y) = q y := by unfold q; simp
 lemma continuous_q : Continuous q := by
   unfold q
-  exact continuous_const.div (by fun_prop) (fun y => by positivity)
+  exact Continuous.div (g := fun y : ℝ => 1 + y ^ 2) continuous_const (by fun_prop) (fun y => by positivity)
 
 lemma summable_q_int : Summable (fun k : ℤ => q k) := by
   have h : Summable (fun k : ℤ => 1 / |(k : ℝ)| ^ (2 : ℝ)) :=
@@ -242,7 +242,7 @@ lemma sum_integral_prod [DecidableEq ι] {S : ℝ} (hS : 1 ≤ S) (u : ι → �
           calc ∏ j ∈ Finset.univ.erase i, ∑ k ∈ Function.update (fun _ => A) i (A.erase 0) j,
                 q (s * (k : ℝ) - u j)
               ≤ ∏ j ∈ Finset.univ.erase i, C1 :=
-                Finset.prod_le_prod (fun j _ => Finset.sum_nonneg fun k _ => q_nonneg _)
+                Finset.prod_le_prod₀ (fun j _ => Finset.sum_nonneg fun k _ => q_nonneg _)
                   (fun j _ => sum_q_le hs1 _ _)
             _ ≤ C1 ^ Fintype.card ι := by
                 rw [Finset.prod_const]
