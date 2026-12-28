@@ -21,8 +21,10 @@ lemma average {B : Set ℂ} (hB : MeasurableSet B) (w : ℂ) {T s : ℝ} (hs : 0
       ≤ ∫⁻ ζ in closedBall w (T + s), volume (B ∩ closedBall ζ s) := by
   set Z : Set (ℂ × ℂ) := {x | x.1 ∈ closedBall w (T + s) ∧ x.2 ∈ B ∧ dist x.2 x.1 ≤ s} with hZ
   have hZm : MeasurableSet Z := by
-    refine (measurable_fst measurableSet_closedBall).inter ((measurable_snd hB).inter ?_)
-    exact (isClosed_le (continuous_snd.dist continuous_fst) continuous_const).measurableSet
+    have h1 : MeasurableSet (Prod.fst ⁻¹' closedBall w (T + s) : Set (ℂ × ℂ)) := measurable_fst measurableSet_closedBall
+    have h2 : MeasurableSet (Prod.snd ⁻¹' B : Set (ℂ × ℂ)) := measurable_snd hB
+    have h3 : IsClosed {x : ℂ × ℂ | dist x.2 x.1 ≤ s} := isClosed_le (continuous_snd.dist continuous_fst) continuous_const
+    exact h1.inter (h2.inter h3.measurableSet)
   have h1 : (volume.prod volume) Z = ∫⁻ ζ in closedBall w (T + s), volume (B ∩ closedBall ζ s) := by
     rw [Measure.prod_apply hZm, ← lintegral_indicator measurableSet_closedBall]
     refine lintegral_congr fun ζ => ?_

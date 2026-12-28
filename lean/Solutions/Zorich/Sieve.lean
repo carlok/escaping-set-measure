@@ -222,7 +222,7 @@ lemma W_pos (v : ι → ℝ) : 0 < W v := by
 lemma continuous_W : Continuous (W : (ι → ℝ) → ℝ) := by
   unfold W
   refine Continuous.rpow_const ?_ (fun v => Or.inr hd_pos.le)
-  exact continuous_const.div (continuous_const.add continuous_sq)
+  exact Continuous.div (g := fun v : ι → ℝ => 1 + sq v) continuous_const (continuous_const.add continuous_sq)
     (fun v => by have := sq_nonneg' v; positivity)
 
 lemma norm_sq_le_sq (v : ι → ℝ) : ‖v‖ ^ 2 ≤ sq v := by
@@ -272,7 +272,7 @@ lemma gHat_le {r : ℝ} (hr : 0 < r) (u : ι → ℝ) :
   have h2 : (1 + r) ^ Fintype.card ι * ∏ i, q (u i) = ∏ i, ((1 + r) * q (u i)) := by
     rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ]
   rw [h1, h2]
-  refine Finset.prod_le_prod (fun i _ => (Real.exp_pos _).le) fun i _ => ?_
+  refine Finset.prod_le_prod₀ (fun i _ => (Real.exp_pos _).le) fun i _ => ?_
   have h3 : 0 ≤ π ^ 2 * u i ^ 2 / r := by positivity
   have h4 : rexp (-(π ^ 2 * u i ^ 2 / r)) ≤ 1 / (1 + π ^ 2 * u i ^ 2 / r) := by
     rw [Real.exp_neg, ← one_div]

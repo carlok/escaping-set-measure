@@ -282,7 +282,8 @@ theorem exists_scale {b : Fin p → ℂ} (hb : Function.Injective b) (hp : 0 < p
           _ = _ := by rw [h3]; field_simp
       · refine ContinuousOn.circleIntegrable hR0.le ((continuous_es b c).continuousOn.mul ?_)
         exact continuousOn_finsetProd _ fun i _ => (continuousOn_id.sub continuousOn_const).inv₀ fun ξ hξ => hne' ξ hξ i
-      · refine ContinuousOn.circleIntegrable hR0.le (ContinuousOn.mul (by fun_prop) ?_)
+      · refine ContinuousOn.circleIntegrable hR0.le (ContinuousOn.mul
+          (continuous_finsetSum _ fun m _ => continuous_const.mul (continuous_pow m)).continuousOn ?_)
         exact (continuousOn_id.pow _).inv₀ fun ξ hξ => pow_ne_zero _ (hne ξ hξ)
     have h6 := norm_sub_norm_le (tc b c k) (tc b c k - ∑ i, es b c (s i) * wt s i)
     rw [sub_sub_cancel, norm_sub_rev (tc b c k) _] at h6

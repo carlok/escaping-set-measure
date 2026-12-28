@@ -44,7 +44,7 @@ lemma measurable_aff_F : Measurable (fun y : ι → ℝ => F (aff ρ y, 0)) := b
   rw [h1]
   obtain ⟨hc, hco⟩ := hF.continuousOn_box
   refine (hco.measurable_piecewise continuousOn_const hc.measurableSet).comp (continuous_aff.measurable.comp ?_)
-  exact measurable_pi_lambda _ fun i => measurable_fract.comp (measurable_pi_apply i)
+  exact Measurable.of_eval fun i => measurable_fract.comp (measurable_pi_apply i)
 
 omit hF [DecidableEq ι] in
 lemma abs_snd_le_N (w : (ι → ℝ) × ℝ) : |w.2| ≤ N w := by
@@ -259,7 +259,7 @@ theorem exists_null_high [Nonempty ι] (A : ((ι → ℝ) × ℝ) ≃L[ℝ] ((ι
         (volume : Measure ((ι → ℝ) × ℝ)) volume := by
       rw [Measure.volume_eq_prod]
       exact MeasureTheory.QuasiMeasurePreserving.prodMap h5 (Measure.QuasiMeasurePreserving.id _)
-    exact h6.preimage_null hnull
+    exact MeasureTheory.QuasiMeasurePreserving.preimage_null h6 hnull
   exact hE'0
 
 /-- Preimages of null sets under `A F + b` are null sets. -/

@@ -1,6 +1,6 @@
 # Lean files
 
-Lean v4.33.1 with Mathlib `0df444a3`, the version Prove2Me uses. The namespaces are `ZorichMap`, `ExpSum` and `SlowGrowth`. For Zorich maps the space ℝᵈ is `(ι → ℝ) × ℝ` with a finite index type `ι`, so d = |ι| + 1, and the norm is the maximum norm.
+Lean v4.37.1 with Mathlib v4.37.1 (`58f6e1ab`). The proofs on Prove2Me were accepted with Lean v4.33.1 and Mathlib `0df444a3`, the version it uses. The namespaces are `ZorichMap`, `ExpSum` and `SlowGrowth`. For Zorich maps the space ℝᵈ is `(ι → ℝ) × ℝ` with a finite index type `ι`, so d = |ι| + 1, and the norm is the maximum norm.
 
 | File | Content | `sorry` |
 |---|---|---|

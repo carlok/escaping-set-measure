@@ -62,7 +62,8 @@ theorem pull_back {b : Fin q → ℂ} (hb : Function.Injective b) (hb0 : ∀ j, 
       _ ≤ ‖c‖ * (κ * t₀ ^ (q - 1) * t₀) := hz
       _ = t₀ * (κ * ‖c‖ * t₀ ^ (q - 1)) := by ring
       _ ≤ _ := by gcongr
-  obtain ⟨r, ⟨hr0, hrt⟩, hr⟩ := intermediate_value_Icc ht0.le (f := fun r => r * M r) (by fun_prop)
+  obtain ⟨r, ⟨hr0, hrt⟩, hr⟩ := intermediate_value_Icc ht0.le (f := fun r => r * M r)
+    (continuous_id'.mul hMc).continuousOn
     (show s ∈ Icc _ _ from ⟨by simpa using hs.le, hend⟩)
   have hr' : r * M r = s := hr
   have hrpos : 0 < r := by

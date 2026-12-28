@@ -25,7 +25,7 @@ lemma norm_wt_le {k : ℕ} {s : Fin (k + 1) → ℂ} {d : ℝ} (hd : 0 < d) (hs 
   unfold wt
   rw [norm_prod]
   calc _ ≤ ∏ _j ∈ Finset.univ.erase i, d⁻¹ := by
-        refine Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun j hj => ?_
+        refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun j hj => ?_
         rw [norm_inv]
         exact inv_anti₀ hd (hs i j (Finset.ne_of_mem_erase hj).symm)
     _ = _ := by simp

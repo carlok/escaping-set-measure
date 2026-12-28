@@ -71,7 +71,7 @@ lemma average (hE : D.Inv E M) {X : ℝ} (hX : 1 ≤ X) :
     obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt X (by norm_num : (1:ℝ) < 2)
     exact ⟨N, hN.le⟩
   have hvan : ∀ s ∈ Ioc X ((2:ℝ) ^ N), w s = 0 := fun s hs =>
-    indicator_of_notMem (fun h => absurd h.2 (not_le.mpr hs.1)) _
+    indicator_of_notMem (fun h : s ∈ Ioc 1 X => absurd h.2 (not_le.mpr hs.1)) _
   have hLHS : ∫ s in Ioc 1 X, ∫ v, s⁻¹ * G D E (s, tor (s • v)) ∂D.μ = ∫ s in (1:ℝ)..(2:ℝ) ^ N, Ψ s := by
     rw [← intervalIntegral.integral_add_adjacent_intervals (hΨi 1 X) (hΨi X _)]
     have h2 : ∫ s in X..(2:ℝ) ^ N, Ψ s = 0 := by

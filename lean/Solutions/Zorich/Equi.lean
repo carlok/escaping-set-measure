@@ -62,7 +62,7 @@ lemma trig [IsFiniteMeasure μ] (hK : 0 ≤ K) (Λ : Finset (ι → ℤ)) (h0 : 
   have hbB : ∀ x, ‖b x‖ ≤ B := fun x => hB _ _
   set ξ : Λ × ℝ → ι → ℝ := fun p i => p.2 * (p.1.1 i : ℝ) with hξ
   have hξm : Measurable ξ := measurable_from_prod_countable_right fun κ => by
-    refine measurable_pi_lambda _ fun i => ?_
+    refine Measurable.of_eval fun i => ?_
     simp only [hξ]; fun_prop
   have hdot : ∀ (κ : Λ) (s : ℝ) (v : ι → ℝ),
       UnitAddTorus.mFourier κ.1 (tor (s • v)) = e (dot (ξ (κ, s)) v) := by
@@ -77,7 +77,7 @@ lemma trig [IsFiniteMeasure μ] (hK : 0 ≤ K) (Λ : Finset (ι → ℤ)) (h0 : 
         (continuous_q.measurable.comp (((measurable_pi_apply i).comp hξm).sub_const _)).aestronglyMeasurable) 1
         (Filter.Eventually.of_forall fun x => ?_)
       rw [Real.norm_of_nonneg (Finset.prod_nonneg fun i _ => q_nonneg _)]
-      exact Finset.prod_le_one (fun i _ => q_nonneg _) fun i _ => q_le_one _
+      exact Finset.prod_le_one₀ (fun i _ => q_nonneg _) fun i _ => q_le_one _
     rw [hνintR _ hqi]
     refine le_trans (le_of_eq ?_) (sum_integral_prod hS u Λ h0)
     rw [← Finset.sum_coe_sort Λ]
